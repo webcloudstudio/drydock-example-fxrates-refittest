@@ -1,0 +1,352 @@
+{
+  "blueprints": {
+    "02ca5f68-5861-4260-98ae-5594c6f10726": {
+      "core_id": "02ca5f68-5861-4260-98ae-5594c6f10726",
+      "lifecycle": "Active",
+      "path": "blueprint/FEATURE-Database-Init.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "84c1c552d82606e3a0399953d26ea2da5f6875ca323f3a5126c1ef5468eb414c"
+    },
+    "0eb18ef8-52e5-43f4-8b2e-d5d21e203d7f": {
+      "core_id": "0eb18ef8-52e5-43f4-8b2e-d5d21e203d7f",
+      "lifecycle": "Active",
+      "path": "blueprint/VERIFICATION.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "159ca90e19672f13cd33b6138b60664b06bc2a5808e9d89154cf66826ba4a689"
+    },
+    "279bb521-d2f0-4273-841f-0f4bedaeffcf": {
+      "core_id": "279bb521-d2f0-4273-841f-0f4bedaeffcf",
+      "lifecycle": "Active",
+      "path": "blueprint/DATABASE.md",
+      "readiness": "",
+      "revision": 2,
+      "role": "core",
+      "source_sha256": "0a318bf8ec0d132556d45d360f85b40535623c5e55f7e0233f1f70c15e52c2f6"
+    },
+    "29275f15-84ea-45d4-8c93-8ab75c80dd31": {
+      "core_id": "29275f15-84ea-45d4-8c93-8ab75c80dd31",
+      "lifecycle": "Active",
+      "path": "blueprint/FEATURE-ECB-Loader.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "a4e1747d2b1379f8fdb6b561bb5fee693ecb2cd102d492cff0c7db37697c3503"
+    },
+    "377b9beb-0a65-405d-86c7-8cdc50bff783": {
+      "core_id": "377b9beb-0a65-405d-86c7-8cdc50bff783",
+      "lifecycle": "Active",
+      "path": "blueprint/FEATURE-API-Currencies.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "23e2b6bf121c2e210cc7e8e1299d23c6312fdbd1cb5c4348c10f182075be91a0"
+    },
+    "3ac2d9e4-01ef-45ac-9a2a-3f9e70b16732": {
+      "core_id": "3ac2d9e4-01ef-45ac-9a2a-3f9e70b16732",
+      "lifecycle": "Active",
+      "path": "blueprint/FEATURE-ECB-Fetch.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "7826200fe0f1c62e61b9ee172d6a763c60ffb2614d602ad81ff97dfce2682ecc"
+    },
+    "41c17409-8257-4a84-841c-65520d1b9cdd": {
+      "core_id": "77903acf-e43a-4627-a14b-2f312530ced1",
+      "lifecycle": "LOGICAL_DELETE",
+      "path": "blueprint/FEATURE-ECB-Load-Command_refit_001.md",
+      "readiness": "READY_TO_BUILD",
+      "revision": 1,
+      "role": "ticket",
+      "source_sha256": "c4483caa9021d2d190cbf2e65c22ba507808f2b632affdc88456239361e02fa8"
+    },
+    "476c787a-b4fe-4dde-9c74-271f51639e7f": {
+      "core_id": "377b9beb-0a65-405d-86c7-8cdc50bff783",
+      "lifecycle": "Active",
+      "path": "blueprint/changes/TICKET-001-Uat-Currencies-Prefix.md",
+      "readiness": "READY_TO_BUILD",
+      "revision": 1,
+      "role": "ticket",
+      "source_sha256": "c0e880c6cd0e7bf85acf213a320e58a7abaf045b9940c7adc53b39bea555dd2f"
+    },
+    "4788fa59-d332-4ee2-b8e6-4fdb7bc67b38": {
+      "core_id": "4788fa59-d332-4ee2-b8e6-4fdb7bc67b38",
+      "lifecycle": "Active",
+      "path": "blueprint/FEATURE-API-Health-Stats.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "6bfd809e61dba05705b6114199364d6ffee28f47a7cd2655af53ac2f912b32c6"
+    },
+    "4caff0b8-a7b0-422c-a42c-5821ee59c2d5": {
+      "core_id": "4caff0b8-a7b0-422c-a42c-5821ee59c2d5",
+      "lifecycle": "Active",
+      "path": "blueprint/FEATURE-CLI-Foundation.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "90e02f25a62e47206f32e957ec1d418d3bb040519e7b4a05b30e144ca109b7c3"
+    },
+    "5b25bcbe-3a8b-4e47-857c-82a0732eb644": {
+      "core_id": "5b25bcbe-3a8b-4e47-857c-82a0732eb644",
+      "lifecycle": "Active",
+      "path": "blueprint/FEATURE-API-Convert.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "0361cb31ef4961fe08c3378e0917830ae8f9c5d3235d2f37cbc228e3a61b6c0b"
+    },
+    "5dd0576c-59e9-439d-94a8-d0994fd8b37f": {
+      "core_id": "5dd0576c-59e9-439d-94a8-d0994fd8b37f",
+      "lifecycle": "Active",
+      "path": "blueprint/FEATURE-API-Rates.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "ca485cb56eb78c50d3559e62408672f3d2c8c5e6d9053637a13c0eeb520cbf0d"
+    },
+    "77903acf-e43a-4627-a14b-2f312530ced1": {
+      "core_id": "77903acf-e43a-4627-a14b-2f312530ced1",
+      "lifecycle": "Active",
+      "path": "blueprint/FEATURE-ECB-Load-Command.md",
+      "readiness": "",
+      "revision": 2,
+      "role": "core",
+      "source_sha256": "dc29c3032f664953b438883688f3f922f540674f2faf56dd041bf59d56cfeb88"
+    },
+    "99293ea3-3d76-4af6-a9b5-599a9e42a1d5": {
+      "core_id": "99293ea3-3d76-4af6-a9b5-599a9e42a1d5",
+      "lifecycle": "Active",
+      "path": "blueprint/FEATURE-API-History.md",
+      "readiness": "",
+      "revision": 2,
+      "role": "core",
+      "source_sha256": "b51639e22cd170672ac945ddea060ff6b4cefa9df5d7265e86033fb75c70b726"
+    },
+    "994da6cb-f1b6-4add-a920-e3e7f4e968e1": {
+      "core_id": "994da6cb-f1b6-4add-a920-e3e7f4e968e1",
+      "lifecycle": "Active",
+      "path": "blueprint/FEATURE-Test-Suite.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "48db1f1cec642fec0696cae5fdd98d6e8a5b1110e9c8db2220a06483ba2f0a49"
+    },
+    "a039fddb-5168-43eb-b93f-8cb9b0bdb486": {
+      "core_id": "a039fddb-5168-43eb-b93f-8cb9b0bdb486",
+      "lifecycle": "Active",
+      "path": "blueprint/ARCHITECTURE.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "afd7c8d62e33a5327807931fbd3bae11f0bd6243c425c083b05f8dbd50a0e4ba"
+    }
+  },
+  "ownership": {
+    "02ca5f68-5861-4260-98ae-5594c6f10726": {
+      "consumes": [
+        "cli.main",
+        "persistence.initialize_database"
+      ],
+      "description": "Implements explicit repeatable initialization of the configured rate database.",
+      "path": "blueprint/FEATURE-Database-Init.md",
+      "provides": [
+        "fxrates init"
+      ],
+      "revision": 1,
+      "routes": []
+    },
+    "0eb18ef8-52e5-43f4-8b2e-d5d21e203d7f": {
+      "consumes": [
+        "fxrates init",
+        "fxrates load",
+        "fxrates serve",
+        "GET /health",
+        "GET /stats",
+        "GET /currencies",
+        "GET /rates/{date}",
+        "GET /rates/latest",
+        "GET /convert",
+        "GET /history/{code}"
+      ],
+      "description": "Runs the supplied FxRates grader as the terminal full-suite acceptance gate.",
+      "path": "blueprint/VERIFICATION.md",
+      "provides": [
+        "supplied grader verification"
+      ],
+      "revision": 1,
+      "routes": []
+    },
+    "279bb521-d2f0-4273-841f-0f4bedaeffcf": {
+      "consumes": [],
+      "description": "Persistence contract for ECB currency rates.",
+      "path": "blueprint/DATABASE.md",
+      "provides": [
+        "rates.get",
+        "rates.list",
+        "rates.upsert"
+      ],
+      "revision": 2,
+      "routes": []
+    },
+    "29275f15-84ea-45d4-8c93-8ab75c80dd31": {
+      "consumes": [
+        "rates.upsert"
+      ],
+      "description": "Validates ECB history CSV files completely before atomically replacing stored rates.",
+      "path": "blueprint/FEATURE-ECB-Loader.md",
+      "provides": [
+        "load_ecb_file"
+      ],
+      "revision": 1,
+      "routes": []
+    },
+    "377b9beb-0a65-405d-86c7-8cdc50bff783": {
+      "consumes": [
+        "app_server.create_app",
+        "rates.list"
+      ],
+      "description": "Lists currencies represented by stored rates.",
+      "path": "blueprint/FEATURE-API-Currencies.md",
+      "provides": [
+        "GET /currencies"
+      ],
+      "revision": 1,
+      "routes": []
+    },
+    "3ac2d9e4-01ef-45ac-9a2a-3f9e70b16732": {
+      "consumes": [
+        "cli.main",
+        "load_ecb_file"
+      ],
+      "description": "Downloads extracts validates and loads the ECB history archive.",
+      "path": "blueprint/FEATURE-ECB-Fetch.md",
+      "provides": [
+        "fxrates fetch"
+      ],
+      "revision": 1,
+      "routes": []
+    },
+    "4788fa59-d332-4ee2-b8e6-4fdb7bc67b38": {
+      "consumes": [
+        "app_server.create_app",
+        "rates.list"
+      ],
+      "description": "Provides service health and stored-rate statistics endpoints.",
+      "path": "blueprint/FEATURE-API-Health-Stats.md",
+      "provides": [
+        "GET /health",
+        "GET /stats"
+      ],
+      "revision": 1,
+      "routes": []
+    },
+    "4caff0b8-a7b0-422c-a42c-5821ee59c2d5": {
+      "consumes": [
+        "\u2014"
+      ],
+      "description": "Establishes the root executable and in-process CLI entry points for FxRates.",
+      "path": "blueprint/FEATURE-CLI-Foundation.md",
+      "provides": [
+        "cli.main",
+        "cli.testing.cli_runner",
+        "fxrates executable"
+      ],
+      "revision": 1,
+      "routes": []
+    },
+    "5b25bcbe-3a8b-4e47-857c-82a0732eb644": {
+      "consumes": [
+        "app_server.create_app",
+        "rates.list"
+      ],
+      "description": "Converts amounts between currencies using effective ECB rates.",
+      "path": "blueprint/FEATURE-API-Convert.md",
+      "provides": [
+        "GET /convert"
+      ],
+      "revision": 1,
+      "routes": []
+    },
+    "5dd0576c-59e9-439d-94a8-d0994fd8b37f": {
+      "consumes": [
+        "app_server.create_app",
+        "rates.list"
+      ],
+      "description": "Returns rates for an effective publication date or the latest publication.",
+      "path": "blueprint/FEATURE-API-Rates.md",
+      "provides": [
+        "GET /rates/latest",
+        "GET /rates/{date}"
+      ],
+      "revision": 1,
+      "routes": []
+    },
+    "77903acf-e43a-4627-a14b-2f312530ced1": {
+      "consumes": [
+        "cli.main",
+        "load_ecb_file"
+      ],
+      "description": "Loads a validated ECB CSV file through the command line.",
+      "path": "blueprint/FEATURE-ECB-Load-Command.md",
+      "provides": [
+        "fxrates load"
+      ],
+      "revision": 2,
+      "routes": []
+    },
+    "99293ea3-3d76-4af6-a9b5-599a9e42a1d5": {
+      "consumes": [
+        "app_server.create_app",
+        "rates.list"
+      ],
+      "description": "Returns a currency's stored rate history and summary statistics.",
+      "path": "blueprint/FEATURE-API-History.md",
+      "provides": [
+        "GET /history/{code}"
+      ],
+      "revision": 2,
+      "routes": []
+    },
+    "994da6cb-f1b6-4add-a920-e3e7f4e968e1": {
+      "consumes": [
+        "fxrates init",
+        "fxrates load",
+        "fxrates fetch",
+        "GET /health",
+        "GET /stats",
+        "GET /currencies",
+        "GET /rates/{date}",
+        "GET /rates/latest",
+        "GET /convert",
+        "GET /history/{code}"
+      ],
+      "description": "Provides an offline pytest suite and a POSIX test runner for FxRates.",
+      "path": "blueprint/FEATURE-Test-Suite.md",
+      "provides": [
+        "bin/test.sh",
+        "pytest suite"
+      ],
+      "revision": 1,
+      "routes": []
+    },
+    "a039fddb-5168-43eb-b93f-8cb9b0bdb486": {
+      "consumes": [
+        "rates.list"
+      ],
+      "description": "Defines the application API command and persistence boundaries for the FxRates service.",
+      "path": "blueprint/ARCHITECTURE.md",
+      "provides": [
+        "app_server.create_app",
+        "app_server.main:app",
+        "app_server.testing.web_client"
+      ],
+      "revision": 1,
+      "routes": []
+    }
+  },
+  "schema_version": 1
+}

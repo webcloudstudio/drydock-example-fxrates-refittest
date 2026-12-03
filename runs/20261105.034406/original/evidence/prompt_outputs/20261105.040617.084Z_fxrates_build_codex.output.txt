@@ -1,0 +1,23 @@
+<reusable-compact filename="DATABASE.md">
+- Rates are stored as text and preserve the ECB’s exact spelling. The unique key is `(date, currency)`.
+- Application access uses `persistence.open_database(dsn)` and generated `db.rates.get(date=..., currency=...)`, `db.rates.list(...)`, and `db.rates.upsert(date=..., currency=..., rate=...)` operations. Do not access the database driver directly or author SQL.
+- Resolve the database from `DATABASE_URL`, then `DATABASE_PATH`, then `data/app.db`.
+- Explicit initialization uses `persistence.initialize_database(dsn)`, preserves existing data, and requires closing the returned database handle. Ordinary opens do not initialize the schema.
+</reusable-compact>
+
+RESULT: SUCCESS
+
+FILES CHANGED:
+- `services/__init__.py`
+- `services/ecb_loader.py`
+- `app_server/main.py`
+- `cli/parser.py`
+- `cli/commands.py`
+- `cli/__init__.py`
+- `tests/test_service_block.py`
+- `tests/test_cli_foundation.py`
+
+SUMMARY:
+Implemented complete-file ECB CSV validation and loading, rates, currencies, health, stats, conversion, and history routes, plus `init`, `load`, and `serve` command handling. Updated the existing CLI test for the usage exit code.
+
+Checks run: `pytest -q` passed (18 tests); `sh sources/run.sh` passed (35/35). Restart required — run the start script or equivalent. No known blockers.

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates/persistence/builder.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates/persistence/builder.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/FxRates/persistence/builder.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Builder entry points: snapshot, restore and reset the store.
+
+Shipped by Drydock and copied into the build unchanged. Do not edit it here.
+
+These are builder operations, not Blueprint operations: no ``db.&lt;table&gt;.&lt;op&gt;`` reaches them and
+the application never calls them. Only Drydock&#x27;s build harness invokes them::
+
+    python -m persistence.builder snapshot &lt;file&gt;
+    python -m persistence.builder restore &lt;file&gt;
+    python -m persistence.builder reset
+
+The store is the one the application opens: ``DATABASE_URL``, else ``DATABASE_PATH``, else
+``data/app.db``. Exit 0 on success, 1 on a refused or failed operation, 2 on a usage error.
+&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import os
+import sys
+from pathlib import Path
+
+from .db import PersistenceError, reset_store, restore_store, snapshot_store
+from .schema import SCHEMA
+
+USAGE = &quot;usage: python -m persistence.builder snapshot &lt;file&gt;|restore &lt;file&gt;|reset&quot;
+
+
+def main(argv: list[str]) -&gt; int:
+    dsn = os.environ.get(&quot;DATABASE_URL&quot;) or os.environ.get(&quot;DATABASE_PATH&quot;) or &quot;data/app.db&quot;
+    if argv[:1] in ([&quot;snapshot&quot;], [&quot;restore&quot;]) and len(argv) == 2:
+        action = snapshot_store if argv[0] == &quot;snapshot&quot; else restore_store
+        arguments: tuple = (dsn, argv[1])
+    elif argv == [&quot;reset&quot;]:
+        sql = (Path(__file__).resolve().parent.parent / &quot;schema.sql&quot;).read_text(encoding=&quot;utf-8&quot;)
+        action, arguments = reset_store, (dsn, SCHEMA, sql)
+    else:
+        print(USAGE, file=sys.stderr)
+        return 2
+    try:
+        action(*arguments)
+    except (PersistenceError, OSError) as exc:
+        print(f&quot;{argv[0]} failed: {exc}&quot;, file=sys.stderr)
+        return 1
+    except Exception as exc:  # noqa: BLE001 - a driver error is reported, not raised
+        print(f&quot;{argv[0]} failed: {exc}&quot;, file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main(sys.argv[1:]))
+</pre></article>
+</main>
+</body>
+</html>

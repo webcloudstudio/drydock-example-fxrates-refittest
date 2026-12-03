@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/blueprint/FEATURE-Database-Init.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/blueprint/FEATURE-Database-Init.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/FxRates/blueprint/FEATURE-Database-Init.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: 02ca5f68-5861-4260-98ae-5594c6f10726 drydock_core_id: 02ca5f68-5861-4260-98ae-5594c6f10726</p>
+<hr>
+<h1>FEATURE: Database Initialization</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261105 V1</td></tr><tr><td>Description</td><td>Implements explicit, repeatable initialization of the configured rate database.</td></tr><tr><td>Depends On</td><td>ARCHITECTURE.md, FEATURE-CLI-Foundation.md, DATABASE.md</td></tr><tr><td>Provides</td><td>fxrates init</td></tr><tr><td>Consumes</td><td>cli.main, persistence.initialize_database</td></tr></tbody></table></div>
+<h2>Purpose</h2>
+<p><code>fxrates init</code> creates missing schema objects in the selected database through the generated persistence initializer, then closes the returned database handle. It is safe to run repeatedly and preserves existing rates.</p>
+<h2>Behavior</h2>
+<ul><li>Resolve the configured location from <code>DATABASE_URL</code>, then <code>DATABASE_PATH</code>, then <code>data/app.db</code>.</li><li>Call <code>persistence.initialize_database(dsn)</code> and close the returned database.</li><li>Do not author SQL, read the schema file directly, reset the store, or delete existing rates.</li><li>On success, write nothing to standard output and return exit code 0.</li></ul>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC init-uses-selected-store ===<br>Intent: The explicit init command creates a newly selected database store and succeeds again when repeated.<br>Requires: python-package=pytest; scope=test</p>
+<p>from pathlib import Path from drydock_acceptance import database_environment from cli.testing import cli_runner</p>
+<p>with database_environment(url=&quot;sqlite://selected.db&quot;) as root: code, out, err = cli_runner(&quot;init&quot;) assert code == 0 assert out == &quot;&quot; assert (root / &quot;selected.db&quot;).exists() code, out, err = cli_runner(&quot;init&quot;) assert code == 0 === END AC init-uses-selected-store ===</p>
+<p>=== AC init-preserves-existing-rate ===<br>Intent: Reinitialization preserves an existing rate in the selected database.<br>Requires: python-package=pytest; scope=test</p>
+<p>from drydock_acceptance import database_environment from cli.testing import cli_runner from persistence import open_database</p>
+<p>with database_environment(url=&quot;sqlite://selected.db&quot;) as root: code, out, err = cli_runner(&quot;init&quot;) assert code == 0 db = open_database(str(root / &quot;selected.db&quot;)) try: date = &quot;2099-01-02&quot; currency = &quot;ZZZ&quot; rate = &quot;0.943&quot; db.rates.upsert(date=date, currency=currency, rate=rate) finally: db.close() code, out, err = cli_runner(&quot;init&quot;) assert code == 0 db = open_database(str(root / &quot;selected.db&quot;)) try: row = db.rates.get(date=date, currency=currency) finally: db.close() assert row is not None assert row.rate == rate === END AC init-preserves-existing-rate ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>Initialization must go through <code>persistence.initialize_database(dsn)</code>.</li><li>Do not reset or delete data, author SQL, or initialize during ordinary application startup.</li><li>Close every database handle returned by the initializer.</li></ul></article>
+</main>
+</body>
+</html>

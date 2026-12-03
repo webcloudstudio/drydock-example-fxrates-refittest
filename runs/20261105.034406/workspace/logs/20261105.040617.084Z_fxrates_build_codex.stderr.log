@@ -1,0 +1,1 @@
+2026-11-05T04:07:39.179667Z ERROR codex_core::tools::router: error=apply_patch verification failed: invalid hunk at line 15, Update file hunk for path 'tests/test_cli_foundation.py' is empty

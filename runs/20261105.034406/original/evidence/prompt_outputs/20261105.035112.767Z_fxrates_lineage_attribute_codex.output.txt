@@ -1,0 +1,14 @@
+<unattached story="application-foundation"/>
+<unattached story="persistence-foundation"/>
+<unattached story="cli-foundation"/>
+<unattached story="ecb-loader"/>
+<unattached story="api-currencies"/>
+<unattached story="api-foundation"/>
+<unattached story="api-rates"/>
+<unattached story="api-convert"/>
+<unattached story="api-history"/>
+<unattached story="init-command"/>
+<unattached story="fetch-command"/>
+<unattached story="load-command"/>
+<unattached story="automated-tests"/>
+<unattached story="full-verification"/>

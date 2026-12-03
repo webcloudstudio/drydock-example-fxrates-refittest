@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates/tests/test_api_contract.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates/tests/test_api_contract.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/FxRates/tests/test_api_contract.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;HTTP status and parsed response contracts for the public API.&quot;&quot;&quot;
+
+from datetime import date, timedelta
+
+from app_server.testing import web_client
+from persistence.testing import committed_session
+
+
+def _seed(date, currency, rate):
+    with committed_session() as db:
+        db.rates.upsert(date=date, currency=currency, rate=rate)
+
+
+def test_stats_and_latest_response_are_query_derived():
+    _seed(&quot;2099-03-01&quot;, &quot;TST&quot;, &quot;1.2500&quot;)
+    client = web_client()
+    stats = client.get(&quot;/stats&quot;)
+    assert stats.status_code == 200
+    assert stats.json()[&quot;last&quot;] &gt;= &quot;2099-03-01&quot;
+    latest = client.get(&quot;/rates/2099-03-01&quot;)
+    assert latest.status_code == 200
+    assert latest.json()[&quot;date&quot;] == &quot;2099-03-01&quot;
+    assert latest.json()[&quot;rates&quot;][&quot;TST&quot;] == &quot;1.2500&quot;
+
+
+def test_rate_effective_date_before_first_publication_is_not_found():
+    response = web_client().get(&quot;/rates/1900-01-01&quot;)
+    assert response.status_code == 404
+
+
+def test_convert_requires_parameters_and_rejects_unknown_codes():
+    client = web_client()
+    assert client.get(&quot;/convert&quot;).status_code == 422
+    assert client.get(
+        &quot;/convert&quot;, params={&quot;from&quot;: &quot;EUR&quot;, &quot;to&quot;: &quot;NOPE&quot;, &quot;amount&quot;: &quot;1&quot;}
+    ).status_code == 404
+    assert client.get(
+        &quot;/convert&quot;, params={&quot;from&quot;: &quot;EUR&quot;, &quot;to&quot;: &quot;EUR&quot;, &quot;amount&quot;: &quot;-1&quot;}
+    ).status_code == 422
+
+
+def test_history_empty_range_and_invalid_end_date():
+    _seed(&quot;2099-04-01&quot;, &quot;RNG&quot;, &quot;2.00&quot;)
+    client = web_client()
+    empty = client.get(&quot;/history/RNG&quot;, params={&quot;start&quot;: &quot;2099-04-02&quot;})
+    assert empty.status_code == 200
+    assert empty.json() == {
+        &quot;currency&quot;: &quot;RNG&quot;, &quot;base&quot;: &quot;EUR&quot;, &quot;count&quot;: 0,
+        &quot;min&quot;: None, &quot;max&quot;: None, &quot;mean&quot;: None, &quot;points&quot;: [],
+    }
+    assert client.get(&quot;/history/RNG&quot;, params={&quot;end&quot;: &quot;bad&quot;}).status_code == 422
+
+
+def test_history_unknown_currency_is_not_found():
+    assert web_client().get(&quot;/history/ZZQ&quot;).status_code == 404
+
+
+def test_unbounded_history_returns_newest_100_points_in_ascending_order():
+    first = date(2098, 1, 1)
+    with committed_session() as db:
+        for offset in range(101):
+            db.rates.upsert(
+                date=(first + timedelta(days=offset)).isoformat(),
+                currency=&quot;LIM&quot;,
+                rate=&quot;2&quot;,
+            )
+
+    response = web_client().get(&quot;/history/LIM&quot;)
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body[&quot;count&quot;] == 100
+    assert body[&quot;points&quot;][0][&quot;date&quot;] == (first + timedelta(days=1)).isoformat()
+    assert body[&quot;points&quot;][-1][&quot;date&quot;] == (first + timedelta(days=100)).isoformat()
+    assert body[&quot;points&quot;] == sorted(body[&quot;points&quot;], key=lambda point: point[&quot;date&quot;])
+</pre></article>
+</main>
+</body>
+</html>

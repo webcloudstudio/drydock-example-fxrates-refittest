@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>result.json</title>
+<link rel="stylesheet" href="../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>result.json</h1><div class="filenav"><a href="../index.html">&larr; Report</a><a href="../result.json">Raw file</a></div></header>
+<article class="doc"><pre>{
+  &quot;acceptance_status&quot;: &quot;PASS&quot;,
+  &quot;assertions&quot;: {
+    &quot;defect_ownership_undetermined&quot;: 0,
+    &quot;failed&quot;: 0,
+    &quot;passed&quot;: 28,
+    &quot;unverified&quot;: 0
+  },
+  &quot;attestations&quot;: [],
+  &quot;build_passes&quot;: 1,
+  &quot;commands&quot;: [
+    {
+      &quot;argv&quot;: [
+        &quot;python3&quot;,
+        &quot;/home/barlo/projects/drydock/uat/FxRates_RefitTest/tests/scenario.py&quot;,
+        &quot;change&quot;
+      ],
+      &quot;cwd&quot;: &quot;build/FxRates&quot;,
+      &quot;elapsed_ms&quot;: 364,
+      &quot;label&quot;: &quot;01-refit-F01-1-oracle&quot;,
+      &quot;llm_executions&quot;: [],
+      &quot;purpose&quot;: &quot;Write every change: Blueprint edit, ticket, plain-text request, database edit&quot;,
+      &quot;returncode&quot;: 0,
+      &quot;stderr_path&quot;: &quot;evidence/commands/01-refit-F01-1-oracle.stderr.log&quot;,
+      &quot;stdout_path&quot;: &quot;evidence/commands/01-refit-F01-1-oracle.stdout.log&quot;
+    },
+    {
+      &quot;argv&quot;: [
+        &quot;/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python&quot;,
+        &quot;-m&quot;,
+        &quot;drydock&quot;,
+        &quot;refit&quot;,
+        &quot;FxRates&quot;
+      ],
+      &quot;cwd&quot;: &quot;workspace&quot;,
+      &quot;elapsed_ms&quot;: 26198,
+      &quot;label&quot;: &quot;02-refit-F01-2-drydock&quot;,
+      &quot;llm_executions&quot;: [
+        &quot;20261115.011743.972Z-59035a9f&quot;
+      ],
+      &quot;purpose&quot;: &quot;drydock refit: turn every change into Manifest work&quot;,
+      &quot;returncode&quot;: 0,
+      &quot;stderr_path&quot;: &quot;evidence/commands/02-refit-F01-2-drydock.stderr.log&quot;,
+      &quot;stdout_path&quot;: &quot;evidence/commands/02-refit-F01-2-drydock.stdout.log&quot;
+    },
+    {
+      &quot;argv&quot;: [
+        &quot;/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python&quot;,
+        &quot;-m&quot;,
+        &quot;drydock&quot;,
+        &quot;status&quot;,
+        &quot;FxRates&quot;,
+        &quot;--ready&quot;
+      ],
+      &quot;cwd&quot;: &quot;workspace&quot;,
+      &quot;elapsed_ms&quot;: 186,
+      &quot;label&quot;: &quot;03-refit-F01-3-ready&quot;,
+      &quot;llm_executions&quot;: [],
+      &quot;purpose&quot;: &quot;Ask whether any story is ready to build (status --ready)&quot;,
+      &quot;returncode&quot;: 0,
+      &quot;stderr_path&quot;: &quot;evidence/commands/03-refit-F01-3-ready.stderr.log&quot;,
+      &quot;stdout_path&quot;: &quot;evidence/commands/03-refit-F01-3-ready.stdout.log&quot;
+    },
+    {
+      &quot;argv&quot;: [
+        &quot;/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python&quot;,
+        &quot;-m&quot;,
+        &quot;drydock&quot;,
+        &quot;build&quot;,
+        &quot;FxRates&quot;,
+        &quot;--override&quot;,
+        &quot;--repair-attempts&quot;,
+        &quot;6&quot;
+      ],
+      &quot;cwd&quot;: &quot;workspace&quot;,
+      &quot;elapsed_ms&quot;: 170983,
+      &quot;label&quot;: &quot;04-refit-F01-3-build-1&quot;,
+      &quot;llm_executions&quot;: [
+        &quot;20261115.011815.459Z-d740b353&quot;,
+        &quot;20261115.011924.503Z-e34e9a7a&quot;
+      ],
+      &quot;purpose&quot;: &quot;Build every story that is ready, with repair calls on failed checks&quot;,
+      &quot;returncode&quot;: 0,
+      &quot;stderr_path&quot;: &quot;evidence/commands/04-refit-F01-3-build-1.stderr.log&quot;,
+      &quot;stdout_path&quot;: &quot;evidence/commands/04-refit-F01-3-build-1.stdout.log&quot;
+    },
+    {
+      &quot;argv&quot;: [
+        &quot;/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python&quot;,
+        &quot;-m&quot;,
+        &quot;drydock&quot;,
+        &quot;status&quot;,
+        &quot;FxRates&quot;,
+        &quot;--ready&quot;
+      ],
+      &quot;cwd&quot;: &quot;workspace&quot;,
+      &quot;elapsed_ms&quot;: 151,
+      &quot;label&quot;: &quot;05-refit-F01-3-ready&quot;,
+      &quot;llm_executions&quot;: [],
+      &quot;purpose&quot;: &quot;Ask whether any story is ready to build (status --ready)&quot;,
+      &quot;returncode&quot;: 1,
+      &quot;stderr_path&quot;: &quot;evidence/commands/05-refit-F01-3-ready.stderr.log&quot;,
+      &quot;stdout_path&quot;: &quot;evidence/commands/05-refit-F01-3-ready.stdout.log&quot;
+    },
+    {
+      &quot;argv&quot;: [
+        &quot;/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python&quot;,
+        &quot;-m&quot;,
+        &quot;drydock&quot;,
+        &quot;status&quot;,
+        &quot;FxRates&quot;,
+        &quot;--check&quot;
+      ],
+      &quot;cwd&quot;: &quot;workspace&quot;,
+      &quot;elapsed_ms&quot;: 107,
+      &quot;label&quot;: &quot;06-refit-F01-3-complete&quot;,
+      &quot;llm_executions&quot;: [],
+      &quot;purpose&quot;: &quot;Confirm every story is implemented (status --check)&quot;,
+      &quot;returncode&quot;: 1,
+      &quot;stderr_path&quot;: &quot;evidence/commands/06-refit-F01-3-complete.stderr.log&quot;,
+      &quot;stdout_path&quot;: &quot;evidence/commands/06-refit-F01-3-complete.stdout.log&quot;
+    },
+    {
+      &quot;argv&quot;: [
+        &quot;/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python&quot;,
+        &quot;-m&quot;,
+        &quot;drydock&quot;,
+        &quot;build&quot;,
+        &quot;status&quot;,
+        &quot;FxRates&quot;
+      ],
+      &quot;cwd&quot;: &quot;workspace&quot;,
+      &quot;elapsed_ms&quot;: 144,
+      &quot;label&quot;: &quot;07-after-refit-F01-3-build-status&quot;,
+      &quot;llm_executions&quot;: [],
+      &quot;purpose&quot;: &quot;Status snapshot for the report&quot;,
+      &quot;returncode&quot;: 0,
+      &quot;stderr_path&quot;: &quot;evidence/commands/07-after-refit-F01-3-build-status.stderr.log&quot;,
+      &quot;stdout_path&quot;: &quot;evidence/commands/07-after-refit-F01-3-build-status.stdout.log&quot;
+    },
+    {
+      &quot;argv&quot;: [
+        &quot;/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python&quot;,
+        &quot;-m&quot;,
+        &quot;drydock&quot;,
+        &quot;status&quot;,
+        &quot;FxRates&quot;
+      ],
+      &quot;cwd&quot;: &quot;workspace&quot;,
+      &quot;elapsed_ms&quot;: 198,
+      &quot;label&quot;: &quot;08-after-refit-F01-3-target-status&quot;,
+      &quot;llm_executions&quot;: [],
+      &quot;purpose&quot;: &quot;Status snapshot for the report&quot;,
+      &quot;returncode&quot;: 0,
+      &quot;stderr_path&quot;: &quot;evidence/commands/08-after-refit-F01-3-target-status.stderr.log&quot;,
+      &quot;stdout_path&quot;: &quot;evidence/commands/08-after-refit-F01-3-target-status.stdout.log&quot;
+    },
+    {
+      &quot;argv&quot;: [
+        &quot;/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python&quot;,
+        &quot;-m&quot;,
+        &quot;drydock&quot;,
+        &quot;status&quot;
+      ],
+      &quot;cwd&quot;: &quot;workspace&quot;,
+      &quot;elapsed_ms&quot;: 75,
+      &quot;label&quot;: &quot;09-after-refit-F01-3-workspace-status&quot;,
+      &quot;llm_executions&quot;: [],
+      &quot;purpose&quot;: &quot;Status snapshot for the report&quot;,
+      &quot;returncode&quot;: 0,
+      &quot;stderr_path&quot;: &quot;evidence/commands/09-after-refit-F01-3-workspace-status.stderr.log&quot;,
+      &quot;stdout_path&quot;: &quot;evidence/commands/09-after-refit-F01-3-workspace-status.stdout.log&quot;
+    },
+    {
+      &quot;argv&quot;: [
+        &quot;python3&quot;,
+        &quot;/home/barlo/projects/drydock/uat/FxRates_RefitTest/tests/scenario.py&quot;,
+        &quot;test&quot;
+      ],
+      &quot;cwd&quot;: &quot;build/FxRates&quot;,
+      &quot;elapsed_ms&quot;: 3798,
+      &quot;label&quot;: &quot;10-refit-F01-4-oracle&quot;,
+      &quot;llm_executions&quot;: [],
+      &quot;purpose&quot;: &quot;Test the built application: 35-check suite plus one live check per change&quot;,
+      &quot;returncode&quot;: 0,
+      &quot;stderr_path&quot;: &quot;evidence/commands/10-refit-F01-4-oracle.stderr.log&quot;,
+      &quot;stdout_path&quot;: &quot;evidence/commands/10-refit-F01-4-oracle.stdout.log&quot;
+    },
+    {
+      &quot;argv&quot;: [
+        &quot;python3&quot;,
+        &quot;/home/barlo/projects/drydock/uat/FxRates_RefitTest/tests/scenario.py&quot;,
+        &quot;integrate&quot;
+      ],
+      &quot;cwd&quot;: &quot;build/FxRates&quot;,
+      &quot;elapsed_ms&quot;: 256,
+      &quot;label&quot;: &quot;11-refit-F02-1-oracle&quot;,
+      &quot;llm_executions&quot;: [],
+      &quot;purpose&quot;: &quot;drydock refit integrate: fold the validator ticket into the Load Blueprint&quot;,
+      &quot;returncode&quot;: 0,
+      &quot;stderr_path&quot;: &quot;evidence/commands/11-refit-F02-1-oracle.stderr.log&quot;,
+      &quot;stdout_path&quot;: &quot;evidence/commands/11-refit-F02-1-oracle.stdout.log&quot;
+    },
+    {
+      &quot;argv&quot;: [
+        &quot;/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python&quot;,
+        &quot;-m&quot;,
+        &quot;drydock&quot;,
+        &quot;refit&quot;,
+        &quot;FxRates&quot;
+      ],
+      &quot;cwd&quot;: &quot;workspace&quot;,
+      &quot;elapsed_ms&quot;: 256,
+      &quot;label&quot;: &quot;12-refit-F02-2-drydock&quot;,
+      &quot;llm_executions&quot;: [],
+      &quot;purpose&quot;: &quot;drydock refit: integration must schedule nothing&quot;,
+      &quot;returncode&quot;: 0,
+      &quot;stderr_path&quot;: &quot;evidence/commands/12-refit-F02-2-drydock.stderr.log&quot;,
+      &quot;stdout_path&quot;: &quot;evidence/commands/12-refit-F02-2-drydock.stdout.log&quot;
+    },
+    {
+      &quot;argv&quot;: [
+        &quot;python3&quot;,
+        &quot;/home/barlo/projects/drydock/uat/FxRates_RefitTest/tests/scenario.py&quot;,
+        &quot;nothing-owed&quot;
+      ],
+      &quot;cwd&quot;: &quot;build/FxRates&quot;,
+      &quot;elapsed_ms&quot;: 39,
+      &quot;label&quot;: &quot;13-refit-F02-3-oracle&quot;,
+      &quot;llm_executions&quot;: [],
+      &quot;purpose&quot;: &quot;Check there is nothing to build&quot;,
+      &quot;returncode&quot;: 0,
+      &quot;stderr_path&quot;: &quot;evidence/commands/13-refit-F02-3-oracle.stderr.log&quot;,
+      &quot;stdout_path&quot;: &quot;evidence/commands/13-refit-F02-3-oracle.stdout.log&quot;
+    },
+    {
+      &quot;argv&quot;: [
+        &quot;sh&quot;,
+        &quot;sources/run.sh&quot;
+      ],
+      &quot;cwd&quot;: &quot;build/FxRates&quot;,
+      &quot;elapsed_ms&quot;: 3708,
+      &quot;label&quot;: &quot;14-test&quot;,
+      &quot;llm_executions&quot;: [],
+      &quot;purpose&quot;: &quot;&quot;,
+      &quot;returncode&quot;: 0,
+      &quot;stderr_path&quot;: &quot;evidence/commands/14-test.stderr.log&quot;,
+      &quot;stdout_path&quot;: &quot;evidence/commands/14-test.stdout.log&quot;
+    },
+    {
+      &quot;argv&quot;: [
+        &quot;/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python&quot;,
+        &quot;-m&quot;,
+        &quot;drydock&quot;,
+        &quot;score&quot;,
+        &quot;ac&quot;,
+        &quot;FxRates&quot;
+      ],
+      &quot;cwd&quot;: &quot;workspace&quot;,
+      &quot;elapsed_ms&quot;: 8677,
+      &quot;label&quot;: &quot;15-score-acceptance&quot;,
+      &quot;llm_executions&quot;: [],
+      &quot;purpose&quot;: &quot;&quot;,
+      &quot;returncode&quot;: 0,
+      &quot;stderr_path&quot;: &quot;evidence/commands/15-score-acceptance.stderr.log&quot;,
+      &quot;stdout_path&quot;: &quot;evidence/commands/15-score-acceptance.stdout.log&quot;
+    },
+    {
+      &quot;argv&quot;: [
+        &quot;/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python&quot;,
+        &quot;-m&quot;,
+        &quot;drydock&quot;,
+        &quot;score&quot;,
+        &quot;build&quot;,
+        &quot;FxRates&quot;
+      ],
+      &quot;cwd&quot;: &quot;workspace&quot;,
+      &quot;elapsed_ms&quot;: 147,
+      &quot;label&quot;: &quot;16-score-build-report&quot;,
+      &quot;llm_executions&quot;: [],
+      &quot;purpose&quot;: &quot;&quot;,
+      &quot;returncode&quot;: 0,
+      &quot;stderr_path&quot;: &quot;evidence/commands/16-score-build-report.stderr.log&quot;,
+      &quot;stdout_path&quot;: &quot;evidence/commands/16-score-build-report.stdout.log&quot;
+    },
+    {
+      &quot;argv&quot;: [
+        &quot;/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python&quot;,
+        &quot;-m&quot;,
+        &quot;drydock&quot;,
+        &quot;score&quot;,
+        &quot;release&quot;,
+        &quot;FxRates&quot;
+      ],
+      &quot;cwd&quot;: &quot;workspace&quot;,
+      &quot;elapsed_ms&quot;: 99427,
+      &quot;label&quot;: &quot;17-score-release&quot;,
+      &quot;llm_executions&quot;: [
+        &quot;20261115.012126.140Z-6b066580&quot;
+      ],
+      &quot;purpose&quot;: &quot;&quot;,
+      &quot;returncode&quot;: 0,
+      &quot;stderr_path&quot;: &quot;evidence/commands/17-score-release.stderr.log&quot;,
+      &quot;stdout_path&quot;: &quot;evidence/commands/17-score-release.stdout.log&quot;
+    }
+  ],
+  &quot;degraded&quot;: [],
+  &quot;elapsed_ms&quot;: 314787,
+  &quot;environment&quot;: {
+    &quot;drydock_version&quot;: &quot;0.8.0&quot;,
+    &quot;effort&quot;: &quot;&quot;,
+    &quot;finished_at&quot;: &quot;2026-11-15T01:22:58.117675Z&quot;,
+    &quot;git_commit&quot;: &quot;c47d403ec3f5633a1ca47b0cadbe20d94be412f4&quot;,
+    &quot;model&quot;: &quot;gpt-5.6-luna&quot;,
+    &quot;original_run&quot;: &quot;/home/barlo/projects/drydock/uat/FxRates/runs/20261105.034406&quot;,
+    &quot;plan_model&quot;: &quot;&quot;,
+    &quot;platform&quot;: &quot;Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35&quot;,
+    &quot;provider&quot;: &quot;codex&quot;,
+    &quot;python_version&quot;: &quot;3.12.13&quot;,
+    &quot;requested_model&quot;: &quot;gpt-5.6-luna&quot;,
+    &quot;started_at&quot;: &quot;2026-11-15T01:17:43.324903Z&quot;
+  },
+  &quot;error&quot;: &quot;&quot;,
+  &quot;evidence_dir&quot;: &quot;evidence&quot;,
+  &quot;execution_status&quot;: &quot;PASS&quot;,
+  &quot;expected_verdict&quot;: &quot;PASSED&quot;,
+  &quot;fixture&quot;: &quot;FxRates_RefitTest&quot;,
+  &quot;observed_verdict&quot;: &quot;PASSED&quot;,
+  &quot;output_dir&quot;: &quot;.&quot;,
+  &quot;release_verdict&quot;: &quot;PASSED&quot;,
+  &quot;resumed_from&quot;: &quot;refit&quot;,
+  &quot;run_id&quot;: &quot;20261105.034406&quot;,
+  &quot;score_exit_codes&quot;: {
+    &quot;acceptance&quot;: 0,
+    &quot;build-report&quot;: 0,
+    &quot;release&quot;: 0
+  },
+  &quot;status&quot;: &quot;passed&quot;,
+  &quot;target&quot;: &quot;FxRates&quot;,
+  &quot;usage&quot;: {
+    &quot;cached_input_tokens&quot;: 836864,
+    &quot;calls&quot;: 4,
+    &quot;fresh_input_tokens&quot;: 106977,
+    &quot;input_tokens&quot;: 943841,
+    &quot;invalid_records&quot;: 0,
+    &quot;llm_elapsed_ms&quot;: 271549,
+    &quot;output_tokens&quot;: 12152
+  }
+}
+</pre></article>
+</main>
+</body>
+</html>

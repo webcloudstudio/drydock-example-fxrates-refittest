@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/LINEAGE.json</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/LINEAGE.json</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../workspace/targets/FxRates/LINEAGE.json">Raw file</a></div></header>
+<article class="doc"><pre>{
+  &quot;version&quot;: 1,
+  &quot;import&quot;: {
+    &quot;root&quot;: &quot;/home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/sources&quot;,
+    &quot;format&quot;: &quot;markdown&quot;
+  },
+  &quot;sources&quot;: {
+    &quot;INSTRUCTIONS.md&quot;: {
+      &quot;state&quot;: &quot;current&quot;,
+      &quot;versions&quot;: [
+        {
+          &quot;commit&quot;: &quot;5b7ee10&quot;,
+          &quot;date&quot;: &quot;2026-11-04&quot;,
+          &quot;hash&quot;: &quot;e2f769c79ef323f414be84404dcc583a63db489da16e56e1a87075207a5c5ed8&quot;,
+          &quot;release&quot;: &quot;&quot;,
+          &quot;state&quot;: &quot;consumed&quot;,
+          &quot;via&quot;: &quot;plan&quot;,
+          &quot;ticket&quot;: null,
+          &quot;requirements&quot;: [
+            {
+              &quot;name&quot;: &quot;build-python-service&quot;,
+              &quot;text&quot;: &quot;Implement in Python 3.11 or newer with FastAPI, served by uvicorn, over SQLite. Tests run under pytest, using FastAPI&#x27;s `TestClient` for the API. The product is an executable named `fxrates` at the application root.&quot;,
+              &quot;stories&quot;: [
+                &quot;application-foundation&quot;,
+                &quot;persistence-foundation&quot;,
+                &quot;cli-foundation&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;load-ecb-history&quot;,
+              &quot;text&quot;: &quot;A command-line tool loads the ECB&#x27;s published history file into a local database.&quot;,
+              &quot;stories&quot;: [
+                &quot;ecb-loader&quot;,
+                &quot;load-command&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;serve-json-api&quot;,
+              &quot;text&quot;: &quot;A JSON HTTP API serves the answers.&quot;,
+              &quot;stories&quot;: [
+                &quot;api-foundation&quot;,
+                &quot;api-currencies&quot;,
+                &quot;api-rates&quot;,
+                &quot;api-convert&quot;,
+                &quot;api-history&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;initialize-database&quot;,
+              &quot;text&quot;: &quot;`fxrates init` calls `persistence.initialize_database(dsn)` before any load or server command. Init creates missing tables and indexes by calling the generated `persistence.initialize_database(dsn)` interface, which applies the DATABASE-owned `schema.sql`.&quot;,
+              &quot;stories&quot;: [
+                &quot;init-command&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;load-history-command&quot;,
+              &quot;text&quot;: &quot;`fxrates load &lt;csv&gt;` Loads an ECB history file (rules below).&quot;,
+              &quot;stories&quot;: [
+                &quot;load-command&quot;,
+                &quot;ecb-loader&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;fetch-history&quot;,
+              &quot;text&quot;: &quot;`fxrates fetch` Downloads `https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip`, extracts `eurofxref-hist.csv`, and loads it as `load` does.&quot;,
+              &quot;stories&quot;: [
+                &quot;fetch-command&quot;,
+                &quot;ecb-loader&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;serve-command&quot;,
+              &quot;text&quot;: &quot;`fxrates serve [--port &lt;n&gt;]` Serves the HTTP API on `127.0.0.1:&lt;n&gt;` with uvicorn until stopped. Default port `8000`.&quot;,
+              &quot;stories&quot;: [
+                &quot;cli-foundation&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;validate-ecb-csv&quot;,
+              &quot;text&quot;: &quot;**ECB history file rules.**&quot;,
+              &quot;stories&quot;: [
+                &quot;ecb-loader&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;rejected-load-is-atomic&quot;,
+              &quot;text&quot;: &quot;**A rejected file changes nothing.** The whole file is checked before the first write. A row with the wrong field count, an invalid or repeated date, or an invalid value rejects the file.&quot;,
+              &quot;stories&quot;: [
+                &quot;ecb-loader&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;replace-existing-rate&quot;,
+              &quot;text&quot;: &quot;A rate for a (`date`, `currency`) that is already stored replaces it, so loading the same file twice leaves the database unchanged.&quot;,
+              &quot;stories&quot;: [
+                &quot;ecb-loader&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;report-load-counts&quot;,
+              &quot;text&quot;: &quot;The reported `dates` counts the dates with at least one stored rate, and `rates` counts the rates stored.&quot;,
+              &quot;stories&quot;: [
+                &quot;load-command&quot;,
+                &quot;ecb-loader&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;command-errors-and-exit-codes&quot;,
+              &quot;text&quot;: &quot;A failing command writes nothing to standard output and one diagnostic line to standard error.&quot;,
+              &quot;stories&quot;: [
+                &quot;cli-foundation&quot;,
+                &quot;load-command&quot;,
+                &quot;fetch-command&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;health-route&quot;,
+              &quot;text&quot;: &quot;`GET /health` | `{\&quot;status\&quot;: \&quot;ok\&quot;}`&quot;,
+              &quot;stories&quot;: [
+                &quot;api-foundation&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;stats-route&quot;,
+              &quot;text&quot;: &quot;`GET /stats` | `{\&quot;dates\&quot;: &lt;n&gt;, \&quot;rates\&quot;: &lt;n&gt;, \&quot;first\&quot;: &lt;date&gt;, \&quot;last\&quot;: &lt;date&gt;}`. `first` and `last` are `null` when the table is empty.&quot;,
+              &quot;stories&quot;: [
+                &quot;api-foundation&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;currencies-route&quot;,
+              &quot;text&quot;: &quot;`GET /currencies` | `{\&quot;base\&quot;: \&quot;EUR\&quot;, \&quot;currencies\&quot;: [&lt;code&gt;, ...]}`: every currency with at least one stored rate, ascending.&quot;,
+              &quot;stories&quot;: [
+                &quot;api-currencies&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;rates-routes&quot;,
+              &quot;text&quot;: &quot;`GET /rates/{date}` | `{\&quot;date\&quot;: &lt;effective date&gt;, \&quot;requested\&quot;: &lt;date&gt;, \&quot;base\&quot;: \&quot;EUR\&quot;, \&quot;rates\&quot;: {&lt;code&gt;: &lt;rate&gt;, ...}}`: every currency with a rate on the effective date.\n`GET /rates/latest` | As `/rates/{date}` for the latest publication date, with `\&quot;requested\&quot;: \&quot;latest\&quot;`.&quot;,
+              &quot;stories&quot;: [
+                &quot;api-rates&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;effective-date&quot;,
+              &quot;text&quot;: &quot;**Effective date.** The ECB publishes on working days only. A request for date `D` uses the latest publication date on or before `D`. If none exists, the response is `404`.&quot;,
+              &quot;stories&quot;: [
+                &quot;api-rates&quot;,
+                &quot;api-convert&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;convert-route&quot;,
+              &quot;text&quot;: &quot;`GET /convert?from=&lt;code&gt;&amp;to=&lt;code&gt;&amp;amount=&lt;amount&gt;[&amp;date=&lt;date&gt;]` | `{\&quot;date\&quot;: &lt;effective date&gt;, \&quot;from\&quot;: &lt;code&gt;, \&quot;to\&quot;: &lt;code&gt;, \&quot;amount\&quot;: &lt;amount&gt;, \&quot;rate\&quot;: &lt;rate&gt;, \&quot;result\&quot;: &lt;result&gt;}`. Without `date`, the latest publication date is used.&quot;,
+              &quot;stories&quot;: [
+                &quot;api-convert&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;convert-values&quot;,
+              &quot;text&quot;: &quot;- `/convert` `amount` matches `[0-9]+(\\.[0-9]+)?` and is echoed as given, as a JSON string.\n- `/convert` `rate` is `rate(to) / rate(from)`, computed exactly and rounded half to even to six decimal places, written with exactly six decimals, as a JSON string: `\&quot;161.770000\&quot;`.\n- `/convert` `result` is `amount \u00d7 rate(to) / rate(from)`, computed exactly from the stored rates (not from the rounded `rate`) and rounded half to even to two decimal places, written with exactly two decimals, as a JSON string: `\&quot;82.01\&quot;`.&quot;,
+              &quot;stories&quot;: [
+                &quot;api-convert&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;history-route&quot;,
+              &quot;text&quot;: &quot;`GET /history/{code}[?start=&lt;date&gt;][&amp;end=&lt;date&gt;]` | `{\&quot;currency\&quot;: &lt;code&gt;, \&quot;base\&quot;: \&quot;EUR\&quot;, \&quot;count\&quot;: &lt;n&gt;, \&quot;min\&quot;: &lt;rate&gt;, \&quot;max\&quot;: &lt;rate&gt;, \&quot;mean\&quot;: &lt;mean&gt;, \&quot;points\&quot;: [{\&quot;date\&quot;: &lt;date&gt;, \&quot;rate\&quot;: &lt;rate&gt;}, ...]}` for the publication dates from `start` through `end` inclusive, ascending. Both bounds are optional. With no points, `count` is `0`, `min`, `max`, and `mean` are `null`, and `points` is `[]`.&quot;,
+              &quot;stories&quot;: [
+                &quot;api-history&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;history-values&quot;,
+              &quot;text&quot;: &quot;- `&lt;rate&gt;` in `/rates`, `min`, `max`, and `points` is the stored text, as a JSON string.\n- `/history` `min` and `max` are the stored text of the smallest and largest rate by value.\n- `mean` is the exact mean rounded half to even to six decimal places, written with exactly six decimals, as a JSON string.&quot;,
+              &quot;stories&quot;: [
+                &quot;api-history&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;http-errors&quot;,
+              &quot;text&quot;: &quot;| Status | Condition |\n|---|---|\n| `404` | No publication on or before the requested date; a `/convert` currency other than EUR with no rate on the effective date; a `/history` currency with no stored rate at all (including `EUR`). |\n| `422` | A malformed date in the path or query, a malformed `amount`, or a missing required query parameter. FastAPI&#x27;s request validation produces this status. |&quot;,
+              &quot;stories&quot;: [
+                &quot;api-rates&quot;,
+                &quot;api-convert&quot;,
+                &quot;api-history&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;test-suite&quot;,
+              &quot;text&quot;: &quot;The completed application provides a POSIX-compatible `bin/test.sh` that runs its own pytest suite from the application root and exits zero only when every test passes.&quot;,
+              &quot;stories&quot;: [
+                &quot;automated-tests&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;grader-verification&quot;,
+              &quot;text&quot;: &quot;Pass the supplied FxRates grader against a fresh initialized store.&quot;,
+              &quot;stories&quot;: [
+                &quot;full-verification&quot;
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    &quot;eurofxref-hist_2025-01.csv&quot;: {
+      &quot;state&quot;: &quot;current&quot;,
+      &quot;versions&quot;: [
+        {
+          &quot;commit&quot;: &quot;5b7ee10&quot;,
+          &quot;date&quot;: &quot;2026-11-04&quot;,
+          &quot;hash&quot;: &quot;a77de17e0b3c0b73f16805c200496298dae39e44c01bf6726f6c413d1634decf&quot;,
+          &quot;release&quot;: &quot;&quot;,
+          &quot;state&quot;: &quot;consumed&quot;,
+          &quot;via&quot;: &quot;plan&quot;,
+          &quot;ticket&quot;: null,
+          &quot;requirements&quot;: []
+        }
+      ]
+    },
+    &quot;eurofxref-hist_2025-02-03_04.csv&quot;: {
+      &quot;state&quot;: &quot;current&quot;,
+      &quot;versions&quot;: [
+        {
+          &quot;commit&quot;: &quot;5b7ee10&quot;,
+          &quot;date&quot;: &quot;2026-11-04&quot;,
+          &quot;hash&quot;: &quot;91c942eee600dc1dccaffd15bd2917625813d2050487be5de720ead2fc3e0d05&quot;,
+          &quot;release&quot;: &quot;&quot;,
+          &quot;state&quot;: &quot;consumed&quot;,
+          &quot;via&quot;: &quot;plan&quot;,
+          &quot;ticket&quot;: null,
+          &quot;requirements&quot;: []
+        }
+      ]
+    },
+    &quot;eurofxref-hist_bad.csv&quot;: {
+      &quot;state&quot;: &quot;current&quot;,
+      &quot;versions&quot;: [
+        {
+          &quot;commit&quot;: &quot;5b7ee10&quot;,
+          &quot;date&quot;: &quot;2026-11-04&quot;,
+          &quot;hash&quot;: &quot;91c5c0ffeacc455ee6e2e4f6c33996985d91f8a1bb6a1f35897660f3037d7b5e&quot;,
+          &quot;release&quot;: &quot;&quot;,
+          &quot;state&quot;: &quot;consumed&quot;,
+          &quot;via&quot;: &quot;plan&quot;,
+          &quot;ticket&quot;: null,
+          &quot;requirements&quot;: []
+        }
+      ]
+    },
+    &quot;run.sh&quot;: {
+      &quot;state&quot;: &quot;current&quot;,
+      &quot;versions&quot;: [
+        {
+          &quot;commit&quot;: &quot;5b7ee10&quot;,
+          &quot;date&quot;: &quot;2026-11-04&quot;,
+          &quot;hash&quot;: &quot;532a4f2189afd3e1fd33fec1e6ac3f210a233d7330a4b74e248559f236a1d1fc&quot;,
+          &quot;release&quot;: &quot;&quot;,
+          &quot;state&quot;: &quot;consumed&quot;,
+          &quot;via&quot;: &quot;plan&quot;,
+          &quot;ticket&quot;: null,
+          &quot;requirements&quot;: [
+            {
+              &quot;name&quot;: &quot;initialized-database&quot;,
+              &quot;text&quot;: &quot;Init owns schema creation for this new test store; never run a build or DDL here.&quot;,
+              &quot;stories&quot;: [
+                &quot;init-command&quot;,
+                &quot;persistence-foundation&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;load-ecb-files&quot;,
+              &quot;text&quot;: &quot;Loads the supplied ECB files from the command line,&quot;,
+              &quot;stories&quot;: [
+                &quot;ecb-loader&quot;,
+                &quot;load-command&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;cli-exit-and-output&quot;,
+              &quot;text&quot;: &quot;compares every command&#x27;s exit code and standard output,&quot;,
+              &quot;stories&quot;: [
+                &quot;cli-foundation&quot;,
+                &quot;init-command&quot;,
+                &quot;load-command&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;serve-local-http&quot;,
+              &quot;text&quot;: &quot;starts `./fxrates serve` on a free local port,&quot;,
+              &quot;stories&quot;: [
+                &quot;api-foundation&quot;,
+                &quot;api-currencies&quot;,
+                &quot;api-rates&quot;,
+                &quot;api-convert&quot;,
+                &quot;api-history&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;http-response-matching&quot;,
+              &quot;text&quot;: &quot;and compares every HTTP response&#x27;s status and JSON body, with the known answer below.&quot;,
+              &quot;stories&quot;: [
+                &quot;api-foundation&quot;,
+                &quot;api-currencies&quot;,
+                &quot;api-rates&quot;,
+                &quot;api-convert&quot;,
+                &quot;api-history&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;initialize-database-command&quot;,
+              &quot;text&quot;: &quot;check A1 0 init &lt; /dev/null&quot;,
+              &quot;stories&quot;: [
+                &quot;init-command&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;load-command-valid-csv&quot;,
+              &quot;text&quot;: &quot;check A2 0 load \&quot;$DATA/eurofxref-hist_2025-01.csv\&quot; &lt;&lt;&#x27;EOF&#x27;\ndates,rates\n22,176\nEOF&quot;,
+              &quot;stories&quot;: [
+                &quot;load-command&quot;,
+                &quot;ecb-loader&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;load-command-repeat&quot;,
+              &quot;text&quot;: &quot;check A3 0 load \&quot;$DATA/eurofxref-hist_2025-01.csv\&quot; &lt;&lt;&#x27;EOF&#x27;\ndates,rates\n22,176\nEOF&quot;,
+              &quot;stories&quot;: [
+                &quot;load-command&quot;,
+                &quot;ecb-loader&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;load-command-invalid-csv&quot;,
+              &quot;text&quot;: &quot;check A4 3 load \&quot;$DATA/eurofxref-hist_bad.csv\&quot; &lt; /dev/null&quot;,
+              &quot;stories&quot;: [
+                &quot;load-command&quot;,
+                &quot;ecb-loader&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;load-command-missing-file&quot;,
+              &quot;text&quot;: &quot;check A5 1 load \&quot;$WORK/no-such-file.csv\&quot; &lt; /dev/null&quot;,
+              &quot;stories&quot;: [
+                &quot;load-command&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;cli-usage-errors&quot;,
+              &quot;text&quot;: &quot;check U1 2 &lt; /dev/null\ncheck U2 2 frobnicate &lt; /dev/null\ncheck U3 2 load &lt; /dev/null\ncheck U4 2 serve --port notaport &lt; /dev/null&quot;,
+              &quot;stories&quot;: [
+                &quot;cli-foundation&quot;,
+                &quot;load-command&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;health-route&quot;,
+              &quot;text&quot;: &quot;http H1 200 &#x27;/health&#x27; &lt;&lt;&#x27;EOF&#x27;\n{\&quot;status\&quot;:\&quot;ok\&quot;}\nEOF&quot;,
+              &quot;stories&quot;: [
+                &quot;api-foundation&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;stats-route&quot;,
+              &quot;text&quot;: &quot;http H2 200 &#x27;/stats&#x27; &lt;&lt;&#x27;EOF&#x27;\n{\&quot;dates\&quot;:22,\&quot;rates\&quot;:176,\&quot;first\&quot;:\&quot;2025-01-02\&quot;,\&quot;last\&quot;:\&quot;2025-01-31\&quot;}\nEOF&quot;,
+              &quot;stories&quot;: [
+                &quot;api-foundation&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;currency-list-route&quot;,
+              &quot;text&quot;: &quot;http H3 200 &#x27;/currencies&#x27; &lt;&lt;&#x27;EOF&#x27;\n{\&quot;base\&quot;:\&quot;EUR\&quot;,\&quot;currencies\&quot;:[\&quot;AUD\&quot;,\&quot;CAD\&quot;,\&quot;CHF\&quot;,\&quot;CNY\&quot;,\&quot;GBP\&quot;,\&quot;JPY\&quot;,\&quot;SEK\&quot;,\&quot;USD\&quot;]}\nEOF&quot;,
+              &quot;stories&quot;: [
+                &quot;api-currencies&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;rates-route&quot;,
+              &quot;text&quot;: &quot;http H4 200 &#x27;/rates/2025-01-17&#x27; &lt;&lt;&#x27;EOF&#x27;\n{\&quot;date\&quot;:\&quot;2025-01-17\&quot;,\&quot;requested\&quot;:\&quot;2025-01-17\&quot;,\&quot;base\&quot;:\&quot;EUR\&quot;,\&quot;rates\&quot;:{\&quot;AUD\&quot;:\&quot;1.6646\&quot;,\&quot;CAD\&quot;:\&quot;1.4864\&quot;,\&quot;CHF\&quot;:\&quot;0.9394\&quot;,\&quot;CNY\&quot;:\&quot;7.5474\&quot;,\&quot;GBP\&quot;:\&quot;0.84453\&quot;,\&quot;JPY\&quot;:\&quot;160.23\&quot;,\&quot;SEK\&quot;:\&quot;11.506\&quot;,\&quot;USD\&quot;:\&quot;1.0298\&quot;}}\nEOF\nhttp H5 200 &#x27;/rates/2025-01-18&#x27; &lt;&lt;&#x27;EOF&#x27;\n{\&quot;date\&quot;:\&quot;2025-01-17\&quot;,\&quot;requested\&quot;:\&quot;2025-01-18\&quot;,\&quot;base\&quot;:\&quot;EUR\&quot;,\&quot;rates\&quot;:{\&quot;AUD\&quot;:\&quot;1.6646\&quot;,\&quot;CAD\&quot;:\&quot;1.4864\&quot;,\&quot;CHF\&quot;:\&quot;0.9394\&quot;,\&quot;CNY\&quot;:\&quot;7.5474\&quot;,\&quot;GBP\&quot;:\&quot;0.84453\&quot;,\&quot;JPY\&quot;:\&quot;160.23\&quot;,\&quot;SEK\&quot;:\&quot;11.506\&quot;,\&quot;USD\&quot;:\&quot;1.0298\&quot;}}\nEOF\nhttp H6 404 &#x27;/rates/2024-12-31&#x27; &lt; /dev/null\nhttp H7 422 &#x27;/rates/2025-13-01&#x27; &lt; /dev/null\nhttp H8 200 &#x27;/rates/latest&#x27; &lt;&lt;&#x27;EOF&#x27;\n{\&quot;date\&quot;:\&quot;2025-01-31\&quot;,\&quot;requested\&quot;:\&quot;latest\&quot;,\&quot;base\&quot;:\&quot;EUR\&quot;,\&quot;rates\&quot;:{\&quot;AUD\&quot;:\&quot;1.6702\&quot;,\&quot;CAD\&quot;:\&quot;1.5035\&quot;,\&quot;CHF\&quot;:\&quot;0.9449\&quot;,\&quot;CNY\&quot;:\&quot;7.5363\&quot;,\&quot;GBP\&quot;:\&quot;0.83608\&quot;,\&quot;JPY\&quot;:\&quot;160.99\&quot;,\&quot;SEK\&quot;:\&quot;11.474\&quot;,\&quot;USD\&quot;:\&quot;1.0393\&quot;}}\n&lt;/EOF&quot;,
+              &quot;stories&quot;: [
+                &quot;api-rates&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;convert-route&quot;,
+              &quot;text&quot;: &quot;http H9 200 &#x27;/convert?from=USD&amp;to=GBP&amp;amount=100&amp;date=2025-01-17&#x27; &lt;&lt;&#x27;EOF&#x27;\n{\&quot;date\&quot;:\&quot;2025-01-17\&quot;,\&quot;from\&quot;:\&quot;USD\&quot;,\&quot;to\&quot;:\&quot;GBP\&quot;,\&quot;amount\&quot;:\&quot;100\&quot;,\&quot;rate\&quot;:\&quot;0.820091\&quot;,\&quot;result\&quot;:\&quot;82.01\&quot;}\nEOF\nhttp H10 200 &#x27;/convert?from=EUR&amp;to=JPY&amp;amount=250.25&amp;date=2025-01-05&#x27; &lt;&lt;&#x27;EOF&#x27;\n{\&quot;date\&quot;:\&quot;2025-01-03\&quot;,\&quot;from\&quot;:\&quot;EUR\&quot;,\&quot;to\&quot;:\&quot;JPY\&quot;,\&quot;amount\&quot;:\&quot;250.25\&quot;,\&quot;rate\&quot;:\&quot;161.770000\&quot;,\&quot;result\&quot;:\&quot;40482.94\&quot;}\nEOF\nhttp H11 200 &#x27;/convert?from=GBP&amp;to=EUR&amp;amount=1000&#x27; &lt;&lt;&#x27;EOF&#x27;\n{\&quot;date\&quot;:\&quot;2025-01-31\&quot;,\&quot;from\&quot;:\&quot;GBP\&quot;,\&quot;to\&quot;:\&quot;EUR\&quot;,\&quot;amount\&quot;:\&quot;1000\&quot;,\&quot;rate\&quot;:\&quot;1.196058\&quot;,\&quot;result\&quot;:\&quot;1196.06\&quot;}\nEOF\nhttp H12 200 &#x27;/convert?from=SEK&amp;to=CNY&amp;amount=12345.67&amp;date=2025-01-20&#x27; &lt;&lt;&#x27;EOF&#x27;\n{\&quot;date\&quot;:\&quot;2025-01-20\&quot;,\&quot;from\&quot;:\&quot;SEK\&quot;,\&quot;to\&quot;:\&quot;CNY\&quot;,\&quot;amount\&quot;:\&quot;12345.67\&quot;,\&quot;rate\&quot;:\&quot;0.656236\&quot;,\&quot;result\&quot;:\&quot;8101.67\&quot;}\nEOF\nhttp H13 404 &#x27;/convert?from=USD&amp;to=XXX&amp;amount=1&#x27; &lt; /dev/null\nhttp H14 422 &#x27;/convert?from=USD&amp;to=GBP&#x27; &lt; /dev/null\nhttp H15 422 &#x27;/convert?from=USD&amp;to=GBP&amp;amount=abc&#x27; &lt; /dev/null\nhttp H16 404 &#x27;/convert?from=USD&amp;to=GBP&amp;amount=10&amp;date=2024-12-01&#x27; &lt; /dev/null&quot;,
+              &quot;stories&quot;: [
+                &quot;api-convert&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;history-route&quot;,
+              &quot;text&quot;: &quot;http H17 200 &#x27;/history/USD?start=2025-01-20&amp;end=2025-01-24&#x27; &lt;&lt;&#x27;EOF&#x27;\n{\&quot;currency\&quot;:\&quot;USD\&quot;,\&quot;base\&quot;:\&quot;EUR\&quot;,\&quot;count\&quot;:5,\&quot;min\&quot;:\&quot;1.0316\&quot;,\&quot;max\&quot;:\&quot;1.0472\&quot;,\&quot;mean\&quot;:\&quot;1.039840\&quot;,\&quot;points\&quot;:[{\&quot;date\&quot;:\&quot;2025-01-20\&quot;,\&quot;rate\&quot;:\&quot;1.0316\&quot;},{\&quot;date\&quot;:\&quot;2025-01-21\&quot;,\&quot;rate\&quot;:\&quot;1.0357\&quot;},{\&quot;date\&quot;:\&quot;2025-01-22\&quot;,\&quot;rate\&quot;:\&quot;1.0443\&quot;},{\&quot;date\&quot;:\&quot;2025-01-23\&quot;,\&quot;rate\&quot;:\&quot;1.0404\&quot;},{\&quot;date\&quot;:\&quot;2025-01-24\&quot;,\&quot;rate\&quot;:\&quot;1.0472\&quot;}]}\nEOF\nhttp H18 200 &#x27;/history/CHF?start=2025-01-27&#x27; &lt;&lt;&#x27;EOF&#x27;\n{\&quot;currency\&quot;:\&quot;CHF\&quot;,\&quot;base\&quot;:\&quot;EUR\&quot;,\&quot;count\&quot;:5,\&quot;min\&quot;:\&quot;0.943\&quot;,\&quot;max\&quot;:\&quot;0.9453\&quot;,\&quot;mean\&quot;:\&quot;0.944280\&quot;,\&quot;points\&quot;:[{\&quot;date\&quot;:\&quot;2025-01-27\&quot;,\&quot;rate\&quot;:\&quot;0.9453\&quot;},{\&quot;date\&quot;:\&quot;2025-01-28\&quot;,\&quot;rate\&quot;:\&quot;0.9441\&quot;},{\&quot;date\&quot;:\&quot;2025-01-29\&quot;,\&quot;rate\&quot;:\&quot;0.943\&quot;},{\&quot;date\&quot;:\&quot;2025-01-30\&quot;,\&quot;rate\&quot;:\&quot;0.9441\&quot;},{\&quot;date\&quot;:\&quot;2025-01-31\&quot;,\&quot;rate\&quot;:\&quot;0.9449\&quot;}]}\nEOF\nhttp H19 404 &#x27;/history/HRK&#x27; &lt; /dev/null\nhttp H20 200 &#x27;/history/USD?start=2025-02-01&#x27; &lt;&lt;&#x27;EOF&#x27;\n{\&quot;currency\&quot;:\&quot;USD\&quot;,\&quot;base\&quot;:\&quot;EUR\&quot;,\&quot;count\&quot;:0,\&quot;min\&quot;:null,\&quot;max\&quot;:null,\&quot;mean\&quot;:null,\&quot;points\&quot;:[]}\nEOF\nhttp H21 422 &#x27;/history/GBP?start=2025-01-31-x&#x27; &lt; /dev/null&quot;,
+              &quot;stories&quot;: [
+                &quot;api-history&quot;
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+</pre></article>
+</main>
+</body>
+</html>

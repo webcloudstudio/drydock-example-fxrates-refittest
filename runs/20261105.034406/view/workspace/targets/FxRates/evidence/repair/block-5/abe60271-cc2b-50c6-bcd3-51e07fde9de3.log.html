@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/evidence/repair/block-5/abe60271-cc2b-50c6-bcd3-51e07fde9de3.log</title>
+<link rel="stylesheet" href="../../../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/evidence/repair/block-5/abe60271-cc2b-50c6-bcd3-51e07fde9de3.log</h1><div class="filenav"><a href="../../../../../../../index.html">&larr; Report</a><a href="../../../../../../../workspace/targets/FxRates/evidence/repair/block-5/abe60271-cc2b-50c6-bcd3-51e07fde9de3.log">Raw file</a></div></header>
+<article class="doc"><pre>.........................................FF..                            [100%]
+=================================== FAILURES ===================================
+_________________ test_foundation_routes_and_currency_listing __________________
+
+    def test_foundation_routes_and_currency_listing():
+        with committed_session() as db:
+            db.rates.upsert(date=&quot;2099-01-02&quot;, currency=&quot;ZZZ&quot;, rate=&quot;0.943&quot;)
+            db.rates.upsert(date=&quot;2099-01-02&quot;, currency=&quot;YYY&quot;, rate=&quot;1.5&quot;)
+        client = web_client()
+        assert client.get(&quot;/health&quot;).json() == {&quot;status&quot;: &quot;ok&quot;}
+&gt;       assert client.get(&quot;/currencies&quot;).json() == {&quot;base&quot;: &quot;EUR&quot;, &quot;currencies&quot;: [&quot;YYY&quot;, &quot;ZZZ&quot;]}
+E       AssertionError: assert {&#x27;base&#x27;: &#x27;EUR..., &#x27;JPY&#x27;, ...]} == {&#x27;base&#x27;: &#x27;EUR...&#x27;YYY&#x27;, &#x27;ZZZ&#x27;]}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {&#x27;currencies&#x27;: [&#x27;AUD&#x27;, &#x27;CAD&#x27;, &#x27;CHF&#x27;, &#x27;CNY&#x27;, &#x27;GBP&#x27;, &#x27;JPY&#x27;, ...]} != {&#x27;currencies&#x27;: [&#x27;YYY&#x27;, &#x27;ZZZ&#x27;]}
+E         Use -v to get more diff
+
+tests/test_service_block.py:34: AssertionError
+_________________ test_effective_rates_and_decimal_conversion __________________
+
+    def test_effective_rates_and_decimal_conversion():
+        with committed_session() as db:
+            db.rates.upsert(date=&quot;2099-01-02&quot;, currency=&quot;ZZZ&quot;, rate=&quot;2&quot;)
+            db.rates.upsert(date=&quot;2099-01-02&quot;, currency=&quot;YYY&quot;, rate=&quot;5&quot;)
+        client = web_client()
+        body = client.get(&quot;/rates/2099-01-03&quot;).json()
+        assert (body[&quot;date&quot;], body[&quot;requested&quot;], body[&quot;rates&quot;][&quot;ZZZ&quot;]) == (&quot;2099-01-02&quot;, &quot;2099-01-03&quot;, &quot;2&quot;)
+        converted = client.get(&quot;/convert&quot;, params={&quot;from&quot;: &quot;ZZZ&quot;, &quot;to&quot;: &quot;YYY&quot;, &quot;amount&quot;: &quot;2.00&quot;}).json()
+&gt;       assert converted[&quot;rate&quot;] == &quot;2.500000&quot; and converted[&quot;result&quot;] == &quot;5.00&quot;
+               ^^^^^^^^^^^^^^^^^
+E       KeyError: &#x27;rate&#x27;
+
+tests/test_service_block.py:48: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_service_block.py::test_foundation_routes_and_currency_listing
+FAILED tests/test_service_block.py::test_effective_rates_and_decimal_conversion
+2 failed, 43 passed in 16.49s
+
+--- stderr ---
+--- drydock: progress ---
+cases: pass=43 fail=2 total=45 from=result.stdout
+--- drydock: end progress ---
+--- drydock: values at failure ---
+  result = CompletedProcess(args=[&#x27;sh&#x27;, &#x27;bin/test.sh&#x27;], returncode=1, stdout=&#x27;.........................................FF..                            [100%]\n=================================== FAILURES ===================================\n_________________ test_foundation_routes_and_currency_listing __________________\n\n    def test_foundation_routes_and_currency_listing():\n        with committed_session… (+1883 chars)
+--- drydock: end values ---
+Traceback (most recent call last):
+  File &quot;abe60271-cc2b-50c6-bcd3-51e07fde9de3.py&quot;, line 6, in &lt;module&gt;
+    assert result.returncode == 0
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+</pre></article>
+</main>
+</body>
+</html>

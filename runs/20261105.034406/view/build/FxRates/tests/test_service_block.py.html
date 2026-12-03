@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates/tests/test_service_block.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates/tests/test_service_block.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/FxRates/tests/test_service_block.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Behavioral coverage for the ECB loader and HTTP service.&quot;&quot;&quot;
+import pytest
+
+from app_server.testing import web_client
+from persistence.testing import committed_session
+from services.ecb_loader import load_ecb_file
+
+
+def test_loader_preserves_text_and_replaces_existing(tmp_path):
+    with committed_session() as db:
+        db.rates.upsert(date=&quot;2099-01-02&quot;, currency=&quot;ZZZ&quot;, rate=&quot;0.9430&quot;)
+    path = tmp_path / &quot;history.csv&quot;
+    path.write_text(&quot;Date,ZZZ,\n2099-01-02,0.943,\n&quot;, encoding=&quot;utf-8&quot;)
+    assert load_ecb_file(path) == (1, 1)
+    with committed_session() as db:
+        assert db.rates.get(date=&quot;2099-01-02&quot;, currency=&quot;ZZZ&quot;).rate == &quot;0.943&quot;
+
+
+def test_loader_rejects_complete_file_before_writing(tmp_path):
+    path = tmp_path / &quot;bad.csv&quot;
+    path.write_text(&quot;Date,ZZZ,\n2099-01-03,1.25,\n2099-01-04,1.0x,\n&quot;, encoding=&quot;utf-8&quot;)
+    with pytest.raises(ValueError):
+        load_ecb_file(path)
+    with committed_session() as db:
+        assert db.rates.get(date=&quot;2099-01-03&quot;, currency=&quot;ZZZ&quot;) is None
+
+
+def test_foundation_routes_and_currency_listing():
+    with committed_session() as db:
+        db.rates.upsert(date=&quot;2099-01-02&quot;, currency=&quot;ZZZ&quot;, rate=&quot;0.943&quot;)
+        db.rates.upsert(date=&quot;2099-01-02&quot;, currency=&quot;YYY&quot;, rate=&quot;1.5&quot;)
+    client = web_client()
+    assert client.get(&quot;/health&quot;).json() == {&quot;status&quot;: &quot;ok&quot;}
+    currencies = client.get(&quot;/currencies&quot;).json()
+    assert currencies[&quot;base&quot;] == &quot;EUR&quot;
+    assert {&quot;YYY&quot;, &quot;ZZZ&quot;}.issubset(currencies[&quot;currencies&quot;])
+    stats = client.get(&quot;/stats&quot;).json()
+    assert stats[&quot;dates&quot;] &gt;= 1 and stats[&quot;rates&quot;] &gt;= 2
+    assert stats[&quot;first&quot;] &lt;= &quot;2099-01-02&quot; &lt;= stats[&quot;last&quot;]
+
+
+def test_effective_rates_and_decimal_conversion():
+    with committed_session() as db:
+        db.rates.upsert(date=&quot;2099-01-02&quot;, currency=&quot;ZZZ&quot;, rate=&quot;2&quot;)
+        db.rates.upsert(date=&quot;2099-01-02&quot;, currency=&quot;YYY&quot;, rate=&quot;5&quot;)
+    client = web_client()
+    body = client.get(&quot;/rates/2099-01-03&quot;).json()
+    assert (body[&quot;date&quot;], body[&quot;requested&quot;], body[&quot;rates&quot;][&quot;ZZZ&quot;]) == (&quot;2099-01-02&quot;, &quot;2099-01-03&quot;, &quot;2&quot;)
+    converted = client.get(&quot;/convert&quot;, params={&quot;from&quot;: &quot;ZZZ&quot;, &quot;to&quot;: &quot;YYY&quot;, &quot;amount&quot;: &quot;2.00&quot;, &quot;date&quot;: &quot;2099-01-02&quot;}).json()
+    assert converted[&quot;rate&quot;] == &quot;2.500000&quot; and converted[&quot;result&quot;] == &quot;5.00&quot;
+    assert converted[&quot;amount&quot;] == &quot;2.00&quot;
+
+
+def test_history_bounds_and_exact_summary():
+    with committed_session() as db:
+        db.rates.upsert(date=&quot;2099-02-01&quot;, currency=&quot;HIS&quot;, rate=&quot;1&quot;)
+        db.rates.upsert(date=&quot;2099-02-02&quot;, currency=&quot;HIS&quot;, rate=&quot;2&quot;)
+    body = web_client().get(&quot;/history/HIS&quot;, params={&quot;start&quot;: &quot;2099-02-02&quot;}).json()
+    assert body[&quot;count&quot;] == 1 and body[&quot;min&quot;] == body[&quot;max&quot;] == &quot;2&quot;
+    assert body[&quot;mean&quot;] == &quot;2.000000&quot;
+    assert body[&quot;points&quot;] == [{&quot;date&quot;: &quot;2099-02-02&quot;, &quot;rate&quot;: &quot;2&quot;}]
+
+
+def test_routes_report_declared_error_statuses():
+    client = web_client()
+    assert client.get(&quot;/rates/1999-01-01&quot;).status_code == 404
+    assert client.get(&quot;/rates/2099-13-01&quot;).status_code == 422
+    assert client.get(&quot;/history/ABSENT&quot;).status_code == 404
+    assert client.get(&quot;/history/HIS&quot;, params={&quot;start&quot;: &quot;bad-date&quot;}).status_code == 422
+    assert client.get(&quot;/convert&quot;, params={&quot;from&quot;: &quot;ZZZ&quot;, &quot;to&quot;: &quot;YYY&quot;, &quot;amount&quot;: &quot;1x&quot;}).status_code == 422
+</pre></article>
+</main>
+</body>
+</html>

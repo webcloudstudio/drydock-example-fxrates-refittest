@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/refit/traces/099d9512-a3fd-4588-8549-14c332275de8/bootstrap/_drydock_measurement.py</title>
+<link rel="stylesheet" href="../../../../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/refit/traces/099d9512-a3fd-4588-8549-14c332275de8/bootstrap/_drydock_measurement.py</h1><div class="filenav"><a href="../../../../../../../../index.html">&larr; Report</a><a href="../../../../../../../../workspace/targets/FxRates/refit/traces/099d9512-a3fd-4588-8549-14c332275de8/bootstrap/_drydock_measurement.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Subscription-independent application tracing, loaded by a private sitecustomize.
+
+Only structural observations are recorded: no arguments, locals, returned values or credentials.
+This is measurement, not a sandbox. Uninstrumented services/native code remain unknown.
+&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import atexit
+import json
+import os
+import sys
+import threading
+from pathlib import Path
+
+
+def start():
+    directory = os.environ.get(&quot;DRYDOCK_MEASUREMENT_DIRECTORY&quot;)
+    root = os.environ.get(&quot;DRYDOCK_MEASUREMENT_ROOT&quot;)
+    if not directory or not root:
+        return
+    root = Path(root).resolve()
+    root_prefix = str(root) + os.sep
+    elements = set()
+    interactions = set()
+    active = True
+    process = str(os.getpid())
+
+    excluded = {&quot;.git&quot;, &quot;.venv&quot;, &quot;venv&quot;, &quot;__pycache__&quot;, &quot;.drydock-tests&quot;}
+    resolved = {}
+
+    def relative(filename):
+        # The tracer runs on every Python call, and resolving a path stats each component. Decide
+        # each file once, and reject the environment inside the root without touching the disk.
+        try:
+            return resolved[filename]
+        except KeyError:
+            result = resolved[filename] = locate(filename)
+            return result
+
+    def locate(filename):
+        if filename.startswith(&quot;&lt;&quot;):
+            return None
+        if os.path.isabs(filename):
+            if not filename.startswith(root_prefix):
+                return None
+            if excluded.intersection(filename[len(root_prefix) :].split(os.sep)):
+                return None
+        try:
+            path = Path(filename).resolve().relative_to(root)
+        except (ValueError, OSError):
+            return None
+        if excluded.intersection(path.parts):
+            return None
+        return path.as_posix()
+
+    def element(frame):
+        path = relative(frame.f_code.co_filename)
+        return (path, frame.f_code.co_qualname, frame.f_code.co_firstlineno) if path else None
+
+    def trace(frame, event, arg):
+        item = element(frame)
+        if item:
+            elements.add(item)
+            if event == &quot;line&quot;:
+                elements.add((item[0], item[1], frame.f_lineno))
+            if event == &quot;call&quot; and frame.f_back is not None:
+                parent = element(frame.f_back)
+                if parent:
+                    interactions.add((&quot;call&quot;, parent, item))
+        return trace if item else None
+
+    def audit(event, args):
+        if not active or event != &quot;open&quot; or not args or not isinstance(args[0], (str, bytes)):
+            return
+        path = relative(os.fsdecode(args[0]))
+        if path:
+            flags = args[2] if len(args) &gt; 2 and isinstance(args[2], int) else 0
+            mode = args[1] if len(args) &gt; 1 and isinstance(args[1], str) else &quot;&quot;
+            if any(char in mode for char in &quot;wax+&quot;) or flags &amp; (os.O_WRONLY | os.O_RDWR):
+                interactions.add((&quot;file-write&quot;, (&quot;&lt;process&gt;&quot;, &quot;&quot;, 0), (path, &quot;&lt;file&gt;&quot;, 0)))
+
+    def finish():
+        nonlocal active
+        active = False
+        sys.settrace(None)
+        threading.settrace(None)
+        row = {
+            &quot;schema_version&quot;: 1,
+            &quot;producer&quot;: &quot;drydock.python&quot;,
+            &quot;producer_version&quot;: &quot;1&quot;,
+            &quot;process_id&quot;: process,
+            &#x27;run_id&#x27;: os.environ.get(&#x27;DRYDOCK_MEASUREMENT_CORRELATION&#x27;, &#x27;&#x27;),
+            &#x27;build_id&#x27;: os.environ.get(&#x27;DRYDOCK_MEASUREMENT_BUILD&#x27;, &#x27;&#x27;),
+            &#x27;criterion_id&#x27;: os.environ.get(&#x27;DRYDOCK_MEASUREMENT_CRITERION&#x27;, &#x27;&#x27;),
+            &#x27;revision_sha256&#x27;: os.environ.get(&#x27;DRYDOCK_MEASUREMENT_REVISION&#x27;, &#x27;&#x27;),
+            &#x27;application_commit&#x27;: os.environ.get(&#x27;DRYDOCK_MEASUREMENT_COMMIT&#x27;, &#x27;&#x27;),
+            &quot;parent_process_id&quot;: str(os.getppid()),
+            &quot;service_correlation&quot;: os.environ.get(&quot;DRYDOCK_MEASUREMENT_CORRELATION&quot;, &quot;&quot;),
+            &quot;elements&quot;: [
+                {&quot;path&quot;: path, &quot;symbol&quot;: symbol, &quot;line&quot;: line}
+                for path, symbol, line in sorted(elements)
+            ],
+            &quot;interactions&quot;: [
+                {&quot;kind&quot;: kind, &quot;source&quot;: list(source), &quot;target&quot;: list(target)}
+                for kind, source, target in sorted(interactions)
+            ],
+            &quot;coverage&quot;: {
+                &quot;python&quot;: &quot;observed&quot;,
+                &quot;threads&quot;: &quot;observed&quot;,
+                &quot;child_processes&quot;: &quot;partial&quot;,
+                &quot;services&quot;: &quot;unknown&quot;,
+                &quot;native&quot;: &quot;unavailable&quot;,
+                &quot;file_writes&quot;: &quot;partial&quot;,
+            },
+            &quot;errors&quot;: [],
+            &quot;complete&quot;: True,
+        }
+        Path(directory).mkdir(parents=True, exist_ok=True)
+        path = Path(directory) / f&quot;python-{process}.jsonl&quot;
+        with path.open(&quot;a&quot;, encoding=&quot;utf-8&quot;) as stream:
+            stream.write(json.dumps(row, sort_keys=True) + &quot;\n&quot;)
+
+    sys.addaudithook(audit)
+    sys.settrace(trace)
+    threading.settrace(trace)
+    atexit.register(finish)
+</pre></article>
+</main>
+</body>
+</html>

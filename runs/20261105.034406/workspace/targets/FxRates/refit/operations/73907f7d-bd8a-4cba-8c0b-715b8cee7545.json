@@ -1,0 +1,111 @@
+{
+  "events": [
+    {
+      "file": "criteria.jsonl",
+      "record": {
+        "blueprint_id": "41c17409-8257-4a84-841c-65520d1b9cdd",
+        "criterion_id": "8388e9a9-e6b3-54b4-821a-80d0619189e2",
+        "environment_commit": "5b7ee106c1a4ced9c149f65e667ff6afaf812630",
+        "environment_sha256": "130dc8709b01aedf520c8a73a8b855513ca53eb6c87bb7834b9573c485190eac",
+        "event": "criterion",
+        "event_id": "8ee64e3c-ef68-42ea-b90c-ba612e17a628",
+        "kind": "verification",
+        "recorded_at": "2026-11-15T01:17:43.547936+00:00",
+        "revision_sha256": "263b8d6cb7934de0134e78b36d4f72aa23e4dcbd47e49cf34e7f58f28be7d102",
+        "schema_version": 1,
+        "source_commit": "51b055983a73485cea2326b858b519299d969c7c",
+        "specification_revision": 1,
+        "status": "VALID"
+      }
+    },
+    {
+      "file": "criteria.jsonl",
+      "record": {
+        "blueprint_id": "41c17409-8257-4a84-841c-65520d1b9cdd",
+        "criterion_id": "5d329c3e-8ab3-5075-92e8-652191b2808c",
+        "environment_commit": "5b7ee106c1a4ced9c149f65e667ff6afaf812630",
+        "environment_sha256": "130dc8709b01aedf520c8a73a8b855513ca53eb6c87bb7834b9573c485190eac",
+        "event": "criterion",
+        "event_id": "2fc97ddd-90fb-4846-89d4-4a33b008dd6d",
+        "kind": "verification",
+        "recorded_at": "2026-11-15T01:17:43.550460+00:00",
+        "revision_sha256": "37c5e015bdb7046acd1bb799c82e6b5dd55dfb20bd47d6ab45c4b30434a48de3",
+        "schema_version": 1,
+        "source_commit": "51b055983a73485cea2326b858b519299d969c7c",
+        "specification_revision": 1,
+        "status": "VALID"
+      }
+    },
+    {
+      "file": "criteria.jsonl",
+      "record": {
+        "blueprint_id": "41c17409-8257-4a84-841c-65520d1b9cdd",
+        "criterion_id": "d1696129-c193-530b-8fe3-ebcc2f415765",
+        "environment_commit": "5b7ee106c1a4ced9c149f65e667ff6afaf812630",
+        "environment_sha256": "130dc8709b01aedf520c8a73a8b855513ca53eb6c87bb7834b9573c485190eac",
+        "event": "criterion",
+        "event_id": "6d79720e-52b9-4677-93e8-630e2671881c",
+        "kind": "verification",
+        "recorded_at": "2026-11-15T01:17:43.552970+00:00",
+        "revision_sha256": "e761de58b577c20139379a64eb9d41ce6ffcb9eafb17ed2ab34e80b9290fe6a9",
+        "schema_version": 1,
+        "source_commit": "51b055983a73485cea2326b858b519299d969c7c",
+        "specification_revision": 1,
+        "status": "VALID"
+      }
+    },
+    {
+      "file": "criteria.jsonl",
+      "record": {
+        "blueprint_id": "41c17409-8257-4a84-841c-65520d1b9cdd",
+        "criterion_id": "f4321828-510a-5074-a428-ba35607a8aa3",
+        "environment_commit": "5b7ee106c1a4ced9c149f65e667ff6afaf812630",
+        "environment_sha256": "130dc8709b01aedf520c8a73a8b855513ca53eb6c87bb7834b9573c485190eac",
+        "event": "criterion",
+        "event_id": "4d16f0dd-4fb6-44d0-8ea8-955a5d7bbf63",
+        "kind": "verification",
+        "recorded_at": "2026-11-15T01:17:43.555205+00:00",
+        "revision_sha256": "8b5edc339cd84b8b62e4eeaf1df1e5c95bfcecac30ba3098d03a0a05990ab8de",
+        "schema_version": 1,
+        "source_commit": "51b055983a73485cea2326b858b519299d969c7c",
+        "specification_revision": 1,
+        "status": "VALID"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "41c17409-8257-4a84-841c-65520d1b9cdd",
+        "event": "readiness",
+        "event_id": "73907f7d-bd8a-4cba-8c0b-715b8cee7545:0",
+        "operation_id": "73907f7d-bd8a-4cba-8c0b-715b8cee7545",
+        "reason": "criteria verified",
+        "revision": 1,
+        "schema_version": 1,
+        "state": "READY_TO_BUILD"
+      }
+    }
+  ],
+  "expected_head": "62ec7b21d3e2bb8206129047b17c58c6288709ed",
+  "kind": "readiness",
+  "message": "Record FEATURE-ECB-Load-Command_refit_001.md readiness READY_TO_BUILD",
+  "operation_id": "73907f7d-bd8a-4cba-8c0b-715b8cee7545",
+  "payload": {
+    "blueprint": "FEATURE-ECB-Load-Command",
+    "evidence_paths": [
+      "MANIFEST.md"
+    ],
+    "payload_sha256": "816feec59c659beada299b94f053e9654c94e0e5a3d714d4e24c73521b6cc129",
+    "request_id": "6f1d2c1e-3b0a-4c55-9a51-0c6f3d8e7a02",
+    "story": {
+      "blueprint": "FEATURE-ECB-Load-Command.md",
+      "filename": "FEATURE-ECB-Load-Command_refit_001.md",
+      "title": "Read-only CSV validator"
+    },
+    "ticket_id": "41c17409-8257-4a84-841c-65520d1b9cdd"
+  },
+  "phase": "complete",
+  "schema_version": 1,
+  "source_commit": "62ec7b21d3e2bb8206129047b17c58c6288709ed",
+  "writes": {}
+}

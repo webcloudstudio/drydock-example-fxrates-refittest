@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>inputs/F02-Validator.md</title>
+<link rel="stylesheet" href="../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Project document</div><h1>inputs/F02-Validator.md</h1><div class="filenav"><a href="../../index.html">&larr; Report</a><a href="../../inputs/F02-Validator.md">Raw file</a></div></header>
+<article class="doc"><h1>Read-only CSV validator</h1>
+<p>Add <code>./fxrates validate &lt;csv&gt;</code> to the existing command line. This belongs to FEATURE-Load.md: it reuses the complete ECB CSV validation rules of load, without invoking the writing loader. The command checks every row before reporting success. It never opens, initializes, creates or changes the configured database, including on failure. All existing load/init/serve commands and HTTP endpoints retain their behavior, including the history limit added by F01.</p>
+<p>Valid input returns exit 0 and exactly <code>dates,rates\n&lt;dates&gt;,&lt;rates&gt;\n</code>, counting dates with at least one rate and non-N/A rates, just as load does. Invalid CSV returns exit 3, empty stdout and a nonempty stderr diagnostic identifying the offending one-based physical CSV row. A missing input file returns exit 1 and empty stdout. Missing required arguments return exit 2. Use existing validation rules for bad dates, invalid/zero/negative rates and malformed rows. For a header plus rows <code>2025-01-02,2,150</code>, <code>2025-01-03,4,160</code>, <code>2025-01-06,6,180</code> under <code>Date,USD,JPY</code>, successful stdout is exactly <code>dates,rates\n3,6\n</code>.</p>
+<p>Provide executable acceptance criteria for valid input, an invalid later row, a missing file, usage, unchanged populated-store bytes and no creation of a nonexistent configured database. Use isolated temporary files. No new persistence operation or schema change is required.</p></article>
+</main>
+</body>
+</html>

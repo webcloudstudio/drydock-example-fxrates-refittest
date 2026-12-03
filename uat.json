@@ -1,0 +1,88 @@
+{
+  "target": "FxRates",
+  "expect": {
+    "verdict": "PASSED"
+  },
+  "sources": [
+    "sources/INSTRUCTIONS.md",
+    "sources/eurofxref-hist_2025-01.csv",
+    "sources/eurofxref-hist_2025-02-03_04.csv",
+    "sources/eurofxref-hist_bad.csv",
+    "bin/run.sh"
+  ],
+  "sea_trials": "inputs/SEA_TRIALS.md",
+  "technology_stack": "inputs/TECHNOLOGY_STACK.md",
+  "compass": "inputs/COMPASS.md",
+  "metadata": "inputs/METADATA.md",
+  "acceptance": {
+    "full": [
+      "sh",
+      "sources/run.sh"
+    ]
+  },
+  "requires_original_run": true,
+  "refit_phases": [
+    {
+      "id": "F01",
+      "title": "All changes in one refit and one build",
+      "steps": [
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "change"
+          ],
+          "purpose": "Write every change: Blueprint edit, ticket, plain-text request, database edit"
+        },
+        {
+          "drydock": [
+            "refit",
+            "{target}"
+          ],
+          "purpose": "drydock refit: turn every change into Manifest work"
+        },
+        {
+          "build": true,
+          "purpose": "Build everything the changes reset, with repair"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "test"
+          ],
+          "purpose": "Test the built application: 35-check suite plus one live check per change"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "title": "Integrate the built ticket into its Blueprint",
+      "steps": [
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "integrate"
+          ],
+          "purpose": "drydock refit integrate: fold the validator ticket into the Load Blueprint"
+        },
+        {
+          "drydock": [
+            "refit",
+            "{target}"
+          ],
+          "purpose": "drydock refit: integration must schedule nothing"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/tests/scenario.py",
+            "nothing-owed"
+          ],
+          "purpose": "Check there is nothing to build"
+        }
+      ]
+    }
+  ]
+}

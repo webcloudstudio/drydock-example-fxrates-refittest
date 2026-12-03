@@ -1,0 +1,12 @@
+{
+  "source_run": "FxRates/runs/20261026.202600",
+  "required_target": "FxRates",
+  "bindings": {
+    "history": "FEATURE-History.md",
+    "validator": "FEATURE-Load.md"
+  },
+  "sha256": {
+    "workspace/targets/FxRates/blueprint/FEATURE-History.md": "6fe2d3dfd1c35dc551888a7ec4870ae23f8f85333e9b69cb5fadf6b3f6c48b62",
+    "workspace/targets/FxRates/blueprint/FEATURE-Load.md": "a841aebcf20cf719019ab128b9e45c751a66da5b926ddc628eb5bb273c442121"
+  }
+}

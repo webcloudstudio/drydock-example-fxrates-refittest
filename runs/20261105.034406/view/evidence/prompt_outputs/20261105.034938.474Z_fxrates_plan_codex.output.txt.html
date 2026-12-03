@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261105.034938.474Z_fxrates_plan_codex.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261105.034938.474Z_fxrates_plan_codex.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261105.034938.474Z_fxrates_plan_codex.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>=== BEGIN ARTIFACT FEATURE-API-History.md ===
+# FEATURE: API Currency History
+
+| Field       | Value |
+|-------------|-------|
+| Version     | 20261105 V1 |
+| Description | Returns a currency&#x27;s stored rate history and summary statistics. |
+| Depends On  | ARCHITECTURE.md, DATABASE.md |
+| Provides    | GET /history/{code} |
+| Consumes    | app_server.create_app, rates.list |
+
+## Questions
+
+- None.
+
+## Purpose
+
+Provide `GET /history/{code}` with optional `start` and `end` date bounds. Bounds are inclusive, and returned points are ordered by date ascending.
+
+## Behavior
+
+- Return `currency`, `base` (`EUR`), `count`, `min`, `max`, `mean`, and `points`.
+- Each point contains the publication `date` and its stored `rate` text.
+- Select minimum and maximum by numeric rate value while returning the original stored text.
+- Compute the mean using `Decimal`, round half-even to six decimal places, and return exactly six decimal places as a JSON string.
+- For a known currency with no points in the requested range, return count zero, null summaries, and an empty points array.
+- Return 404 only if the currency has no stored history at all, including EUR.
+- Return 422 for malformed date bounds.
+
+## Database Interface
+
+- `FEATURE-ECB-002` — read: list rates with optional date and currency filters - supplies: `date`, `currency` - returns: `date`, `currency`, `rate`
+
+## Programmatic Acceptance
+
+=== AC history-range ===
+Intent: The history endpoint returns points within inclusive bounds, in ascending date order, with summaries derived from the stored rate values.
+Requires: python-package=fastapi; scope=test
+Requires: python-package=httpx2; scope=test
+
+from decimal import Decimal, ROUND_HALF_EVEN
+from app_server.testing import web_client
+from persistence.testing import db_session
+
+values = [
+    (&quot;2099-01-03&quot;, &quot;ZZZ&quot;, &quot;1.5&quot;),
+    (&quot;2099-01-02&quot;, &quot;ZZZ&quot;, &quot;0.943&quot;),
+    (&quot;2099-01-04&quot;, &quot;ZZZ&quot;, &quot;7.45&quot;),
+]
+with db_session() as db:
+    for date, currency, rate in values:
+        db.rates.upsert(date=date, currency=currency, rate=rate)
+
+client = web_client()
+response = client.get(&quot;/history/ZZZ&quot;, params={&quot;start&quot;: &quot;2099-01-02&quot;, &quot;end&quot;: &quot;2099-01-04&quot;})
+assert response.status_code == 200
+body = response.json()
+ordered = sorted(values, key=lambda item: item[0])
+rates = [Decimal(rate) for _, _, rate in ordered]
+mean = (sum(rates) / len(rates)).quantize(Decimal(&quot;0.000001&quot;), rounding=ROUND_HALF_EVEN)
+assert body[&quot;points&quot;] == [{&quot;date&quot;: date, &quot;rate&quot;: rate} for date, _, rate in ordered]
+assert body[&quot;min&quot;] == min(zip(rates, [rate for _, _, rate in ordered]))[1]
+assert body[&quot;max&quot;] == max(zip(rates, [rate for _, _, rate in ordered]))[1]
+assert body[&quot;mean&quot;] == f&quot;{mean:.6f}&quot;
+assert body[&quot;count&quot;] == len(ordered)
+=== END AC history-range ===
+
+=== AC history-empty-range ===
+Intent: A known currency with history outside the requested bounds returns the specified empty-range shape rather than 404.
+Requires: python-package=fastapi; scope=test
+Requires: python-package=httpx2; scope=test
+
+from app_server.testing import web_client
+from persistence.testing import db_session
+
+with db_session() as db:
+    db.rates.upsert(date=&quot;2099-02-01&quot;, currency=&quot;ZZZ&quot;, rate=&quot;1.2&quot;)
+
+response = web_client().get(&quot;/history/ZZZ&quot;, params={&quot;start&quot;: &quot;2099-03-01&quot;})
+assert response.status_code == 200
+body = response.json()
+assert body[&quot;count&quot;] == 0
+assert body[&quot;min&quot;] is None and body[&quot;max&quot;] is None and body[&quot;mean&quot;] is None
+assert body[&quot;points&quot;] == []
+=== END AC history-empty-range ===
+
+=== AC history-errors ===
+Intent: Malformed date bounds receive 422, while a currency with no stored history receives 404.
+Requires: python-package=fastapi; scope=test
+Requires: python-package=httpx2; scope=test
+
+from app_server.testing import web_client
+from persistence.testing import db_session
+
+with db_session() as db:
+    db.rates.upsert(date=&quot;2099-04-01&quot;, currency=&quot;ZZZ&quot;, rate=&quot;1&quot;)
+
+client = web_client()
+assert client.get(&quot;/history/ZZZ&quot;, params={&quot;start&quot;: &quot;2099-13-01&quot;}).status_code == 422
+assert client.get(&quot;/history/ZZZ&quot;, params={&quot;end&quot;: &quot;bad-date&quot;}).status_code == 422
+assert client.get(&quot;/history/NOH&quot;).status_code == 404
+=== END AC history-errors ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- Preserve published rate text in points and min/max values.
+- Use exact decimal arithmetic for statistics; do not use floating point.
+- Keep bounds inclusive and points ordered by date ascending.
+- Distinguish an empty bounded range from a currency with no history.
+=== END ARTIFACT ===
+=== BEGIN ARTIFACT FEATURE-Test-Suite.md ===
+# FEATURE: Offline Test Suite
+
+| Field       | Value |
+|-------------|-------|
+| Version     | 20261105 V1 |
+| Description | Provides an offline pytest suite and a POSIX test runner for FxRates. |
+| Depends On  | FEATURE-Database-Init.md, FEATURE-ECB-Fetch.md, FEATURE-ECB-Load-Command.md, FEATURE-API-Health-Stats.md, FEATURE-API-Currencies.md, FEATURE-API-Rates.md, FEATURE-API-Convert.md, FEATURE-API-History.md |
+| Provides    | bin/test.sh, pytest suite |
+| Consumes    | fxrates init, fxrates load, fxrates fetch, GET /health, GET /stats, GET /currencies, GET /rates/{date}, GET /rates/latest, GET /convert, GET /history/{code} |
+
+## Questions
+
+- None.
+
+## Purpose
+
+Supply the project&#x27;s automated verification suite and a POSIX-compatible `bin/test.sh` that runs pytest from the application root. The runner exits zero only when every test passes.
+
+## Test Requirements
+
+- Cover each CLI command, usage behavior, exit code, and output contract.
+- Cover every loader validation rule, atomic rejection, exact rate text storage, and replacement of an existing date/currency rate.
+- Cover all API routes, effective-date resolution, rounding, required and malformed parameters, unknown currencies, and empty history ranges.
+- Cover initialization of a missing store, repeated initialization, and preservation of existing rates.
+- Stub fetch downloads for successful extraction/loading and operational download failure; tests must not access the network.
+- Each test owns its records and uses an isolated initialized database. Initialize through the application init command or generated persistence initializer before table operations.
+- Keep the suite offline and deterministic. Do not delete or replace the configured working application database.
+
+## Programmatic Acceptance
+
+=== AC test-runner-contract ===
+Intent: The project&#x27;s POSIX test runner executes the pytest suite and returns success when the suite passes.
+Requires: executable=sh; scope=test
+
+import subprocess
+
+result = subprocess.run([&quot;sh&quot;, &quot;bin/test.sh&quot;], capture_output=True, text=True)
+print(result.stdout)
+print(result.stderr)
+assert result.returncode == 0
+=== END AC test-runner-contract ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- Fetch tests replace the download with a stub and never use the network.
+- Tests use isolated initialized stores and preserve the configured working database.
+- `bin/test.sh` is POSIX-compatible and reports success only if all tests pass.
+=== END ARTIFACT ===
+=== BEGIN ARTIFACT VERIFICATION.md ===
+# FEATURE: Supplied Grader Verification
+
+| Field       | Value |
+|-------------|-------|
+| Version     | 20261105 V1 |
+| Description | Runs the supplied FxRates grader as the terminal full-suite acceptance gate. |
+| Depends On  | FEATURE-Test-Suite.md |
+| Provides    | supplied grader verification |
+| Consumes    | fxrates init, fxrates load, fxrates serve, GET /health, GET /stats, GET /currencies, GET /rates/{date}, GET /rates/latest, GET /convert, GET /history/{code} |
+
+## Questions
+
+- None.
+
+## Purpose
+
+Run the supplied `sources/run.sh` unfiltered from the completed application root. Its exit status is the full verification verdict. The staged grader and data files remain unchanged.
+
+## Verification
+
+The grader initializes its own fresh database through `fxrates init`, loads the staged ECB files, starts the service, and checks command outputs and HTTP responses. It uses no network beyond localhost. Do not alter or substitute the grader or its input assets.
+
+## Programmatic Acceptance
+
+=== AC supplied-grader ===
+Intent: The completed application passes every check in the supplied FxRates grader.
+Suite: full
+
+import subprocess
+
+result = subprocess.run([&quot;sh&quot;, &quot;sources/run.sh&quot;], capture_output=True, text=True)
+print(result.stdout)
+print(result.stderr)
+assert result.returncode == 0
+=== END AC supplied-grader ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- Do not modify, rewrite, regenerate, or substitute any file under `sources/`.
+- The grader is run unfiltered and its exit status is the sole verdict.
+=== END ARTIFACT ===</pre></article>
+</main>
+</body>
+</html>

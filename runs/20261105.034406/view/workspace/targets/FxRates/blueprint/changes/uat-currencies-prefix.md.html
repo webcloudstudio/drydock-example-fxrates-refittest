@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/blueprint/changes/uat-currencies-prefix.md</title>
+<link rel="stylesheet" href="../../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/blueprint/changes/uat-currencies-prefix.md</h1><div class="filenav"><a href="../../../../../../index.html">&larr; Report</a><a href="../../../../../../workspace/targets/FxRates/blueprint/changes/uat-currencies-prefix.md">Raw file</a></div></header>
+<article class="doc"><h1>Filter currencies by prefix</h1>
+<p>Change GET /currencies: accept an optional <code>prefix</code> query parameter. When it is supplied, return only the currencies whose code starts with that prefix, still ascending. Without it the response is unchanged. <code>base</code> is always <code>EUR</code>.</p>
+<p>=== AC uat-currencies-prefix ===<br>Intent: The prefix query parameter filters the currency list; without it the list is unchanged.<br>Requires: python-package=fastapi; scope=test<br>Requires: python-package=httpx2; scope=test</p>
+<p>from app_server.testing import web_client from persistence.testing import db_session</p>
+<p>with db_session() as db: for currency in (&quot;QQA&quot;, &quot;QQB&quot;, &quot;QXA&quot;): db.rates.upsert(date=&quot;2096-01-02&quot;, currency=currency, rate=&quot;2&quot;) client = web_client() body = client.get(&quot;/currencies?prefix=QQ&quot;).json() assert body[&quot;base&quot;] == &quot;EUR&quot; assert body[&quot;currencies&quot;] == [&quot;QQA&quot;, &quot;QQB&quot;] everything = client.get(&quot;/currencies&quot;).json()[&quot;currencies&quot;] assert {&quot;QQA&quot;, &quot;QQB&quot;, &quot;QXA&quot;} &lt;= set(everything) assert everything == sorted(everything) === END AC uat-currencies-prefix ===</p></article>
+</main>
+</body>
+</html>

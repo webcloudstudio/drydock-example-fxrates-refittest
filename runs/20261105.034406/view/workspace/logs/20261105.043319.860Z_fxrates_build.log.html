@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/logs/20261105.043319.860Z_fxrates_build.log</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/logs/20261105.043319.860Z_fxrates_build.log</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../workspace/logs/20261105.043319.860Z_fxrates_build.log">Raw file</a></div></header>
+<article class="doc"><pre>Drydock 0.8.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Next: (no actionable steps — all done or blocked)
+
+Blueprint: FxRates
+Target: /mnt/c/Users/barlo/projects/drydock/uat/FxRates/runs/20261105.034406/workspace/targets/FxRates
+Rows: &lt;state&gt; &lt;type&gt;  &lt;Name&gt;  [&lt;id&gt;]   — pass [&lt;id&gt;] to --step
+Block: Build Block 1 · Foundational  [block-1]   — [built] story Establish the Python application structure and FastAPI app factory.  [application-foundation] — complete
+
+Block: Build Block 2 · Foundational  [block-2]   — 2/2 stories complete
+  [built]   story  Declare the rates schema and generated persistence operations.  [persistence-foundation]
+  [built]   story  Establish the fxrates executable and in-process CLI runner interface.  [cli-foundation]
+
+Block: Build Block 3 · Service  [block-3]   — 7/7 stories complete
+  [built]   story  Validate complete ECB CSV files and atomically replace stored rates.  [ecb-loader]
+  [built]   story  List currencies represented by stored rates.  [api-currencies]
+  [built]   story  Serve health and database statistics routes.  [api-foundation]
+  [built]   story  Return rates for an effective publication date or the latest publication.  [api-rates]
+  [built]   story  Convert amounts between currencies with exact decimal arithmetic.  [api-convert]
+  [built]   story  Return bounded currency history and exact summary statistics.  [api-history]
+  [built]   story  Initialize the selected database through the persistence initializer.  [init-command]
+
+Block: Build Block 4 · Service  [block-4]   — 2/2 stories complete
+  [built]   story  Fetch, extract, and load ECB history with download failures reported.  [fetch-command]
+  [built]   story  Expose validated ECB file loading through the CLI.  [load-command]
+Block: Build Block 5 · Service  [block-5]   — [built] story Provide an offline pytest suite and POSIX test runner.  [automated-tests] — complete
+Block: Build Block 6 · Service  [block-6]   — [built] story Pass the supplied FxRates grader against a fresh initialized store.  [full-verification] — complete
+
+Steps: 14 total — 0 done, 14 built (await verify), 0 in review, 0 pending, 0 blocked by questions, 0 failed (0% complete)
+Buildable now: (none)
+</pre></article>
+</main>
+</body>
+</html>

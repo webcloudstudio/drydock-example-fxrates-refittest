@@ -1,0 +1,20 @@
+Drydock 0.8.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+2026-11-04 23:35:33 EST  Calling CODEX/gpt-6-luna (score release)...
+  Completed CODEX/gpt-6-luna (score release)  rc=0
+
+FxRates: PASSED — 10 of 10
+
+  st-001  MET       ["sh", "sources/run.sh"] exited 0; sources/run.sh: command exited 0; governed gate: PASS, 35 passed
+  st-002  MET       bin/test.sh; probe: sh bin/test.sh exited 0; 42 passed
+  st-003  MET       services/ecb_loader.py: rows are validated before open_database and upsert; persistence/schema.py: rates upsert accepts and returns rate as str; sources/run.sh: A2, A3, and A4 passed
+  st-004  MET       app_server/main.py: /health returns {"status": "ok"}; sources/run.sh: H1 GET /health passed
+  st-005  MET       app_server/main.py: _effective selects max date <= requested or raises 404; sources/run.sh: H4, H5, and H6 passed
+  st-006  MET       app_server/main.py: Decimal calculations use ROUND_HALF_EVEN; sources/run.sh: H9-H12 and H17-H21 passed
+  st-007  MET       app_server/main.py: malformed dates and amounts raise 422; absent currency rates raise 404; sources/run.sh: H7 and H13-H16 passed
+  st-008  MET       app_server/main.py: database access uses persistence.open_database; services/ecb_loader.py: database_dsn selects DATABASE_URL and calls persistence.open_database; persistence/schema.py: rates operations use str rate values; persistence/db.py: open_database selects the driver from the DSN
+  st-009  MET       ["unshare", "-rn", "sh", "bin/test.sh"] exited 0; unshare -rn sh bin/test.sh: pinned exit code 0; governed observation: 42 passed
+  st-010  MET       tests/test_fetch_load_commands.py: test_fetch_command_extracts_and_loads_stubbed_archive; tests/test_fetch_load_commands.py: test_fetch_download_failure_returns_operational_error; offline test run: 42 passed
+
+Scorecard: /mnt/c/Users/barlo/projects/drydock/uat/FxRates/runs/20261105.034406/workspace/targets/FxRates/SCORECARD.md
+Evidence: /mnt/c/Users/barlo/projects/drydock/uat/FxRates/runs/20261105.034406/workspace/targets/FxRates/evidence/score-release.json
+Target - committed project workspace git store

@@ -1,0 +1,429 @@
+=== BEGIN ARTIFACT ARCHITECTURE.md ===
+# ARCHITECTURE: FxRates
+
+| Field       | Value |
+|-------------|-------|
+| Version     | 20261105 V1 |
+| Description | Defines the application, API, command, and persistence boundaries for the FxRates service. |
+| Depends On  | DATABASE.md |
+| Provides    | app_server.create_app, app_server.main:app, app_server.testing.web_client |
+| Consumes    | rates.list |
+
+## Questions
+
+- None.
+
+## Intent
+
+The application exposes a FastAPI JSON API and the `fxrates` command line over one configured SQLite database. Both paths use the generated persistence package; only that package accesses the database.
+
+## Technology Stack
+
+- Python 3.11 or newer supplies the application and command implementation.
+- FastAPI defines the API application; uvicorn serves it on `127.0.0.1`.
+- SQLite stores ECB rates through the generated persistence library.
+- The CLI provides the root `fxrates` executable.
+- pytest and FastAPI TestClient support the automated suite and API checks.
+- ECB reference-rate files supply published rate history; POSIX shell runs the test and grading scripts.
+
+## Component Boundaries
+
+| Component | Responsibility | Allowed low-level access |
+|---|---|---|
+| `app_server` | Construct the FastAPI application and expose its test client helper. | FastAPI and services; no database driver. |
+| `cli` | Parse command arguments and dispatch commands. | CLI library and application services; no database driver. |
+| Feature services | Validate ECB inputs and implement API behavior. | Declared operations through `persistence`. |
+| `persistence` | Own configured database connections, generated schema operations, and initialization. | Shipped persistence library and SQLite engine. |
+
+`app_server.main` exposes `create_app()` and a module-level `app`. `app_server.testing.web_client()` returns a TestClient for `create_app()`. Feature routes are added by their owning feature stories.
+
+The CLI foundation supplies the root executable and `cli.main(argv: list[str] | None = None) -> int`, with `cli.testing.cli_runner(*args)` returning `(exit_code, stdout, stderr)`. Command behavior belongs to the corresponding command stories.
+
+## Data and Service Flow
+
+The loader parses and validates a complete ECB history file before writing any rate. It then calls `db.rates.upsert` for each validated rate, preserving the published text and replacing a matching date/currency record. API services query rates through the generated `rates.get` and `rates.list` operations.
+
+Database location resolves from `DATABASE_URL`, then `DATABASE_PATH`, then `data/app.db`. Explicit initialization uses `persistence.initialize_database(dsn)`. Ordinary application opens do not initialize the schema.
+
+## Programmatic Acceptance
+
+=== AC app-factory-contract ===
+Intent: The application factory and module-level app are importable, and the published helper creates a FastAPI TestClient.
+Requires: python-package=fastapi; scope=test
+Requires: python-package=httpx2; scope=test
+
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+from app_server.main import app, create_app
+from app_server.testing import web_client
+
+assert isinstance(create_app(), FastAPI)
+assert isinstance(app, FastAPI)
+client = web_client()
+assert isinstance(client, TestClient)
+=== END AC app-factory-contract ===
+
+=== AC factory-is-independent-of-feature-routes ===
+Intent: The foundation factory responds as a FastAPI application before feature routes are added.
+Requires: python-package=fastapi; scope=test
+Requires: python-package=httpx2; scope=test
+
+from app_server.main import create_app
+
+application = create_app()
+assert application.openapi_url is not None
+=== END AC factory-is-independent-of-feature-routes ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- Do not implement feature routes in the application-foundation story.
+- Do not access a database driver outside the shipped persistence library.
+- Resolve the database location from `DATABASE_URL`, then `DATABASE_PATH`, then `data/app.db`.
+- Store published ECB rates as text and use Decimal for arithmetic.
+=== END ARTIFACT ===
+=== BEGIN ARTIFACT FEATURE-CLI-Foundation.md ===
+# FEATURE: CLI Foundation
+
+| Field       | Value |
+|-------------|-------|
+| Version     | 20261105 V1 |
+| Description | Establishes the root executable and in-process CLI entry points for FxRates. |
+| Depends On  | ARCHITECTURE.md |
+| Provides    | fxrates executable, cli.main, cli.testing.cli_runner |
+| Consumes    | — |
+
+## Questions
+
+- None.
+
+## Purpose
+
+Provide the executable and Python interfaces that later command stories use to deliver `init`, `load`, `fetch`, and `serve`. This story establishes those entry points without implementing command behavior.
+
+## Interface
+
+- `./fxrates <command>` is executable from the application root.
+- `cli.main(argv: list[str] | None = None) -> int` is the command dispatcher.
+- `cli.testing.cli_runner(*args: str) -> tuple[int, str, str]` invokes `main` in process and returns exit code, stdout, and stderr.
+- Individual command stories own their commands and responses.
+
+## Programmatic Acceptance
+
+=== AC cli-entrypoints ===
+Intent: The root executable exists and the CLI main and in-process runner expose their declared interfaces.
+Requires: python-package=pytest; scope=test
+
+import os
+from cli import main
+from cli.testing import cli_runner
+
+assert callable(main)
+assert callable(cli_runner)
+assert os.path.isfile("fxrates")
+assert os.access("fxrates", os.X_OK)
+=== END AC cli-entrypoints ===
+
+=== AC cli-runner-tuple ===
+Intent: The in-process runner returns an exit code and captured output streams for a command invocation.
+Requires: python-package=pytest; scope=test
+
+from cli.testing import cli_runner
+
+result = cli_runner("init")
+assert isinstance(result, tuple)
+assert len(result) == 3
+assert isinstance(result[0], int)
+assert isinstance(result[1], str)
+assert isinstance(result[2], str)
+=== END AC cli-runner-tuple ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- Keep command-specific behavior in the stories that implement each command.
+- The executable delegates to the declared `cli.main` entry point.
+- Diagnostics are written to standard error.
+=== END ARTIFACT ===
+=== BEGIN ARTIFACT FEATURE-ECB-Loader.md ===
+# FEATURE: ECB Loader
+
+| Field       | Value |
+|-------------|-------|
+| Version     | 20261105 V1 |
+| Description | Validates ECB history CSV files completely before atomically replacing stored rates. |
+| Depends On  | DATABASE.md, ARCHITECTURE.md |
+| Provides    | load_ecb_file |
+| Consumes    | rates.upsert |
+
+## Questions
+
+- None.
+
+## Purpose
+
+Load ECB history files into the configured rates store. The loader owns parsing, complete-file validation, and the write boundary; the CLI load and fetch commands call this interface.
+
+## Processing Contract
+
+- Read the entire CSV before the first persistence write.
+- The header begins with `Date`; remaining nonempty fields are three-letter uppercase currency codes. Ignore a trailing empty field caused by the ECB's trailing comma.
+- For each row, require a real calendar date in `YYYY-MM-DD` form, unique within the file, and exactly one value per currency after trailing-empty-field handling.
+- Accept `N/A` as an absent rate and do not store it. Every other rate must match `[0-9]+(\.[0-9]+)?` and be nonzero.
+- Reject the whole file if any header, row width, date, duplicate date, or rate is invalid. A rejected file performs no writes.
+- Store accepted rate strings exactly as supplied, replacing existing values for the same date and currency through `rates.upsert`.
+- Report the number of distinct dates with at least one stored rate and the number of rates stored from the file.
+
+## Interface
+
+`load_ecb_file(path)` returns the counts needed by the command layer: dates with at least one non-N/A rate and non-N/A rates in the accepted file. It raises a validation error for rejected content and an operational error when the file cannot be read.
+
+## Programmatic Acceptance
+
+=== AC loader-preserves-text ===
+Intent: The loader stores supplied published rate text without normalization and replaces a matching stored rate.
+Requires: python-package=pytest; scope=test
+
+import csv
+import tempfile
+from pathlib import Path
+from persistence.testing import db_session
+from services.ecb_loader import load_ecb_file
+
+date = "2099-01-02"
+currency = "ZZZ"
+published = "0.943"
+replacement = "0.9430"
+
+with db_session() as db:
+    db.rates.upsert(date=date, currency=currency, rate=replacement)
+
+with tempfile.TemporaryDirectory() as directory:
+    path = Path(directory) / "history.csv"
+    with path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(["Date", currency, ""])
+        writer.writerow([date, published, ""])
+    result = load_ecb_file(path)
+    with db_session() as db:
+        row = db.rates.get(date=date, currency=currency)
+    assert row is not None
+    assert row.rate == published
+
+=== END AC loader-preserves-text ===
+
+=== AC loader-rejects-without-writing ===
+Intent: A malformed rate in any row rejects the complete file before its valid earlier row can be stored.
+Requires: python-package=pytest; scope=test
+
+import csv
+import tempfile
+from pathlib import Path
+from persistence.testing import db_session
+from services.ecb_loader import load_ecb_file
+
+valid_date = "2099-01-03"
+invalid_date = "2099-01-04"
+currency = "ZZZ"
+
+with db_session() as db:
+    before = len(db.rates.list())
+
+with tempfile.TemporaryDirectory() as directory:
+    path = Path(directory) / "history.csv"
+    with path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(["Date", currency, ""])
+        writer.writerow([valid_date, "1.25", ""])
+        writer.writerow([invalid_date, "1.0x", ""])
+    try:
+        load_ecb_file(path)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("invalid file was accepted")
+
+with db_session() as db:
+    rows = db.rates.list()
+    assert not any(row.date in {valid_date, invalid_date} and row.currency == currency for row in rows)
+=== END AC loader-rejects-without-writing ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- Validate the full file before the first write.
+- Do not use floating-point arithmetic or normalize published rate strings.
+- Do not reach SQLite except through the generated persistence package.
+=== END ARTIFACT ===
+=== BEGIN ARTIFACT FEATURE-Database-Init.md ===
+# FEATURE: Database Initialization
+
+| Field       | Value |
+|-------------|-------|
+| Version     | 20261105 V1 |
+| Description | Implements explicit, repeatable initialization of the configured rate database. |
+| Depends On  | ARCHITECTURE.md, FEATURE-CLI-Foundation.md, DATABASE.md |
+| Provides    | fxrates init |
+| Consumes    | cli.main, persistence.initialize_database |
+
+## Questions
+
+- None.
+
+## Purpose
+
+`fxrates init` creates missing schema objects in the selected database through the generated persistence initializer, then closes the returned database handle. It is safe to run repeatedly and preserves existing rates.
+
+## Behavior
+
+- Resolve the configured location from `DATABASE_URL`, then `DATABASE_PATH`, then `data/app.db`.
+- Call `persistence.initialize_database(dsn)` and close the returned database.
+- Do not author SQL, read the schema file directly, reset the store, or delete existing rates.
+- On success, write nothing to standard output and return exit code 0.
+
+## Programmatic Acceptance
+
+=== AC init-uses-selected-store ===
+Intent: The explicit init command creates a newly selected database store and succeeds again when repeated.
+Requires: python-package=pytest; scope=test
+
+from pathlib import Path
+from drydock_acceptance import database_environment
+from cli.testing import cli_runner
+
+with database_environment(url="sqlite://selected.db") as root:
+    code, out, err = cli_runner("init")
+    assert code == 0
+    assert out == ""
+    assert (root / "selected.db").exists()
+    code, out, err = cli_runner("init")
+    assert code == 0
+=== END AC init-uses-selected-store ===
+
+=== AC init-preserves-existing-rate ===
+Intent: Reinitialization preserves an existing rate in the selected database.
+Requires: python-package=pytest; scope=test
+
+from drydock_acceptance import database_environment
+from cli.testing import cli_runner
+from persistence import open_database
+
+with database_environment(url="sqlite://selected.db") as root:
+    code, out, err = cli_runner("init")
+    assert code == 0
+    db = open_database(str(root / "selected.db"))
+    try:
+        date = "2099-01-02"
+        currency = "ZZZ"
+        rate = "0.943"
+        db.rates.upsert(date=date, currency=currency, rate=rate)
+    finally:
+        db.close()
+    code, out, err = cli_runner("init")
+    assert code == 0
+    db = open_database(str(root / "selected.db"))
+    try:
+        row = db.rates.get(date=date, currency=currency)
+    finally:
+        db.close()
+    assert row is not None
+    assert row.rate == rate
+=== END AC init-preserves-existing-rate ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- Initialization must go through `persistence.initialize_database(dsn)`.
+- Do not reset or delete data, author SQL, or initialize during ordinary application startup.
+- Close every database handle returned by the initializer.
+=== END ARTIFACT ===
+=== BEGIN ARTIFACT FEATURE-ECB-Fetch.md ===
+# FEATURE: ECB Fetch
+
+| Field       | Value |
+|-------------|-------|
+| Version     | 20261105 V1 |
+| Description | Downloads, extracts, validates, and loads the ECB history archive. |
+| Depends On  | ARCHITECTURE.md, FEATURE-CLI-Foundation.md, FEATURE-ECB-Loader.md |
+| Provides    | fxrates fetch |
+| Consumes    | cli.main, load_ecb_file |
+
+## Questions
+
+- None.
+
+## Purpose
+
+`fxrates fetch` downloads the ECB history ZIP, extracts `eurofxref-hist.csv`, and passes that file through the same complete validation and atomic loading behavior as `fxrates load`.
+
+## Behavior
+
+- Download `https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip`.
+- Extract the `eurofxref-hist.csv` member and load it using `load_ecb_file`.
+- On success, report the same two-line CSV summary as `fxrates load`.
+- A download failure returns exit code 1, writes no standard output, and writes one diagnostic line to standard error.
+- Tests replace the downloader with a stub; tests never require a network connection.
+
+## Programmatic Acceptance
+
+=== AC fetch-success-with-stub ===
+Intent: Fetch extracts the expected CSV member from a stubbed ZIP download and loads its rates.
+Requires: python-package=pytest; scope=test
+
+import io
+import zipfile
+from unittest.mock import patch
+from cli.testing import cli_runner
+from persistence.testing import db_session
+
+csv_bytes = b"Date,ZZZ,\n2099-01-02,0.943,\n"
+archive = io.BytesIO()
+with zipfile.ZipFile(archive, "w") as zipped:
+    zipped.writestr("eurofxref-hist.csv", csv_bytes)
+payload = archive.getvalue()
+
+with patch("services.ecb_fetch.download_archive", return_value=payload):
+    code, out, err = cli_runner("fetch")
+assert code == 0
+with db_session() as db:
+    row = db.rates.get(date="2099-01-02", currency="ZZZ")
+assert row is not None
+assert row.rate == "0.943"
+=== END AC fetch-success-with-stub ===
+
+=== AC fetch-download-failure ===
+Intent: A failing stubbed download returns the operational failure exit code without writing rate data.
+Requires: python-package=pytest; scope=test
+
+from unittest.mock import patch
+from cli.testing import cli_runner
+
+with patch("services.ecb_fetch.download_archive", side_effect=OSError("offline")):
+    code, out, err = cli_runner("fetch")
+assert code == 1
+assert out == ""
+=== END AC fetch-download-failure ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- Use the same loader validation and atomicity rules as the file-loading command.
+- Do not access the network in automated tests; replace the download with a stub.
+- Extract the named CSV member without modifying staged source assets.
+- Report operational failures through exit code 1 and standard-error diagnostics.
+=== END ARTIFACT

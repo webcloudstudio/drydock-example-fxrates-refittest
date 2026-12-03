@@ -1,0 +1,276 @@
+=== BEGIN ARTIFACT TOPOLOGY.md ===
+## Declarations
+
+## story application-foundation
+summary:      Establish the Python application structure and FastAPI app factory.
+type:         foundational
+kind:         capability
+phase:        1
+implements:   ARCHITECTURE.md
+stack:        common.md, python.md, fastapi.md
+provides:     app_server.create_app, app_server.main:app, app_server.testing.web_client
+consumes:
+acceptance:   yes
+instructions: |
+  Establish the application package and FastAPI factory contract. The app must be importable and
+  expose create_app(), a module-level app, and the published TestClient helper. Do not implement
+  feature routes in this story.
+
+## story persistence-foundation
+summary:      Declare the rates schema and generated persistence operations.
+type:         foundational
+kind:         capability
+phase:        1
+implements:   DATABASE.md
+stack:        persistence.md, sqlite.md
+provides:     rates.get, rates.list, rates.upsert
+consumes:
+acceptance:   yes
+instructions: |
+  Declare the rates table, unique date/currency key, and repository operations required by the
+  loader and API. Preserve published rate text and route all access through the generated library.
+
+## story cli-foundation
+summary:      Establish the fxrates executable and in-process CLI runner interface.
+type:         foundational
+kind:         capability
+phase:        1
+implements:   FEATURE-CLI-Foundation.md
+stack:        common.md, python.md, cli.md
+provides:     fxrates executable, cli.main, cli.testing.cli_runner
+consumes:
+acceptance:   yes
+instructions: |
+  Establish the root executable and the declared CLI main and runner interfaces. Keep command
+  behavior limited to the interface contract; command implementations belong to their owning
+  stories.
+
+## story ecb-loader
+summary:      Validate complete ECB CSV files and atomically replace stored rates.
+type:         service
+kind:         capability
+phase:        2
+implements:   FEATURE-ECB-Loader.md
+covers:       DATA-002
+accepts:      st-003, st-008
+context:       sources/eurofxref-hist_2025-01.csv, sources/eurofxref-hist_2025-02-03_04.csv, sources/eurofxref-hist_bad.csv
+context_roles: |
+  sources/eurofxref-hist_2025-01.csv: asset
+  sources/eurofxref-hist_2025-02-03_04.csv: asset
+  sources/eurofxref-hist_bad.csv: asset
+stack:        common.md, python.md, sqlite.md
+provides:     load_ecb_file
+consumes:     rates.upsert
+depends:      application-foundation, persistence-foundation
+acceptance:   yes
+instructions: |
+  Parse and validate the entire CSV before the first write. Enforce the ECB header, trailing
+  empty-field handling, currency-code, row-width, real unique date, and nonzero decimal-text rate
+  rules. Ignore N/A cells. If any row fails validation, write nothing. Store valid rates exactly
+  as published and replace an existing date/currency rate.
+
+## story init-command
+summary:      Initialize the selected database through the persistence initializer.
+type:         service
+kind:         capability
+phase:        2
+implements:   FEATURE-Database-Init.md
+covers:       DATA-001
+accepts:      st-008
+stack:        common.md, python.md, sqlite.md, cli.md
+provides:     fxrates init
+consumes:     cli.main, persistence.initialize_database
+depends:      cli-foundation, persistence-foundation
+acceptance:   yes
+instructions: |
+  Implement `fxrates init` using the configured database location and
+  persistence.initialize_database(dsn). Close the returned database. Repeated initialization
+  must succeed and preserve existing rates; do not author SQL or delete data.
+
+## story fetch-command
+summary:      Fetch, extract, and load ECB history with download failures reported.
+type:         service
+kind:         integration
+phase:        2
+implements:   FEATURE-ECB-Fetch.md
+covers:       DATA-003
+accepts:      st-010
+stack:        common.md, python.md, sqlite.md, cli.md
+provides:     fxrates fetch
+consumes:     cli.main, load_ecb_file
+depends:      cli-foundation, ecb-loader
+acceptance:   yes
+instructions: |
+  Download the ECB history ZIP, extract eurofxref-hist.csv, then load it using the loader's
+  validation and atomicity rules. Keep fetch tests offline by replacing the download with a stub.
+  A download failure exits 1 and writes its diagnostic to stderr.
+
+## story load-command
+summary:      Expose validated ECB file loading through the CLI.
+type:         service
+kind:         capability
+phase:        2
+implements:   FEATURE-ECB-Load-Command.md
+covers:       CLI-001
+accepts:      st-003
+stack:        common.md, python.md, sqlite.md, cli.md
+provides:     fxrates load
+consumes:     cli.main, load_ecb_file
+depends:      cli-foundation, ecb-loader
+acceptance:   yes
+instructions: |
+  Implement `fxrates load <csv>` and report dates and rates as the specified two-line CSV output.
+  Enforce the specified success, usage, operational, and rejected-file exit codes. Failed commands
+  write no stdout and one diagnostic line to stderr.
+
+## story api-foundation
+summary:      Serve health and database statistics routes.
+type:         service
+kind:         capability
+phase:        2
+implements:   FEATURE-API-Health-Stats.md
+covers:       API-001
+accepts:      st-004
+stack:        common.md, python.md, fastapi.md, sqlite.md
+provides:     GET /health, GET /stats
+consumes:     app_server.create_app, rates.list
+depends:      application-foundation, persistence-foundation
+acceptance:   yes
+instructions: |
+  Implement `/health` with the specified JSON status. Implement `/stats` from stored data,
+  returning publication and rate counts and date bounds, with null bounds for an empty store.
+
+## story api-currencies
+summary:      List currencies represented by stored rates.
+type:         service
+kind:         capability
+phase:        2
+implements:   FEATURE-API-Currencies.md
+covers:       API-002
+stack:        common.md, python.md, fastapi.md, sqlite.md
+provides:     GET /currencies
+consumes:     app_server.create_app, rates.list
+depends:      application-foundation, persistence-foundation
+acceptance:   yes
+instructions: |
+  Implement `/currencies` with EUR as the base and every currency having a stored rate, in
+  ascending order.
+
+## story api-rates
+summary:      Return rates for an effective publication date or the latest publication.
+type:         service
+kind:         capability
+phase:        2
+implements:   FEATURE-API-Rates.md
+covers:       API-003
+accepts:      st-005, st-007
+stack:        common.md, python.md, fastapi.md, sqlite.md
+provides:     GET /rates/{date}, GET /rates/latest
+consumes:     app_server.create_app, rates.list
+depends:      application-foundation, persistence-foundation
+acceptance:   yes
+instructions: |
+  Resolve a requested date to the latest publication on or before it; return 404 when none
+  exists. Validate malformed dates as 422. Return stored rate text and the requested and effective
+  dates in the defined response shape.
+
+## story api-convert
+summary:      Convert amounts between currencies with exact decimal arithmetic.
+type:         service
+kind:         capability
+phase:        2
+implements:   FEATURE-API-Convert.md
+covers:       API-004
+accepts:      st-005, st-006, st-007
+stack:        common.md, python.md, fastapi.md, sqlite.md
+provides:     GET /convert
+consumes:     app_server.create_app, rates.list
+depends:      application-foundation, persistence-foundation
+acceptance:   yes
+instructions: |
+  Validate required inputs, amount syntax, and optional date. Use the effective publication date,
+  derive the cross-rate from exact stored Decimal rates, and compute the result from unrounded
+  source rates. Round rate to six places and result to two places using half-even rounding. Return
+  404 for currencies without an effective rate and 422 for malformed or missing inputs.
+
+## story api-history
+summary:      Return bounded currency history and exact summary statistics.
+type:         service
+kind:         capability
+phase:        2
+implements:   FEATURE-API-History.md
+covers:       API-005
+accepts:      st-006, st-007
+stack:        common.md, python.md, fastapi.md, sqlite.md
+provides:     GET /history/{code}
+consumes:     app_server.create_app, rates.list
+depends:      application-foundation, persistence-foundation
+acceptance:   yes
+instructions: |
+  Return ordered history points within inclusive optional date bounds. Derive min and max by
+  numeric rate value and mean with Decimal arithmetic rounded half-even to six places. Return the
+  specified empty-range shape; return 404 only when the currency has no stored history at all.
+
+## story automated-tests
+summary:      Provide an offline pytest suite and POSIX test runner.
+type:         service
+kind:         test harness
+phase:        3
+implements:   FEATURE-Test-Suite.md
+covers:       TEST-001
+accepts:      st-002, st-009, st-010
+stack:        common.md, python.md
+provides:     bin/test.sh, pytest suite
+consumes:     fxrates init, fxrates load, fxrates fetch, GET /health, GET /stats, GET /currencies, GET /rates/{date}, GET /rates/latest, GET /convert, GET /history/{code}
+depends:      init-command, fetch-command, load-command, api-foundation, api-currencies, api-rates, api-convert, api-history
+acceptance:   yes
+instructions: |
+  Provide a POSIX-compatible `bin/test.sh` that runs the complete pytest suite and exits zero only
+  when all tests pass. Cover command behavior, all loader rules, every endpoint and error status,
+  initialization and preservation, exact arithmetic, and fetch success and failure with downloads
+  stubbed. Tests use isolated initialized stores and require no network access.
+
+## story full-verification
+summary:      Pass the supplied FxRates grader against a fresh initialized store.
+type:         service
+kind:         integration
+phase:        4
+implements:   VERIFICATION.md
+covers:       VERIFY-001
+context:      sources/run.sh
+context_roles: |
+  sources/run.sh: conformance harness
+accepts:      st-001
+stack:        common.md, python.md, fastapi.md, sqlite.md, cli.md
+provides:     supplied grader verification
+consumes:     fxrates init, fxrates load, fxrates serve, GET /health, GET /stats, GET /currencies, GET /rates/{date}, GET /rates/latest, GET /convert, GET /history/{code}
+depends:      automated-tests
+acceptance:   yes
+instructions: |
+  Run the supplied grader unfiltered as the terminal verification gate after all implementation
+  stories. Preserve the staged harness and data files unchanged; its exit status is the verdict.
+=== END ARTIFACT ===
+=== BEGIN ARTIFACT DECISIONS.json ===
+[
+  {
+    "id": "Q-001",
+    "type": "choice",
+    "severity": "material",
+    "blueprint": "ARCHITECTURE.md",
+    "story": "application-foundation",
+    "title": "Organize the service as separate application, CLI, and persistence packages",
+    "description": "The sources define distinct FastAPI, command-line, and persistence contracts but do not prescribe their internal package layout. A separated layout keeps database access inside the generated persistence boundary and allows the API and CLI to share service behavior.",
+    "options": [
+      {
+        "value": "separate_packages",
+        "label": "Separate app_server, cli, and generated persistence packages"
+      },
+      {
+        "value": "single_package",
+        "label": "Keep API, CLI, and service logic in one application package"
+      }
+    ],
+    "system_choice": "separate_packages"
+  }
+]
+=== END ARTIFACT ===

@@ -1,0 +1,54 @@
+--- llm 1/11 · plan · codex gpt-6-luna · 20261105.034539.448Z-8e07cfd1 ---
+2026-11-04 22:45:39 EST  Calling CODEX/gpt-6-luna (plan · topology)...
+  Completed CODEX/gpt-6-luna (plan · topology)  rc=0
+    elapsed=1m 3.6s   cached=11,520 (18% hit)   uncached=51,133   out=3,302   tps=51.9
+
+--- llm 2/11 · plan · codex gpt-6-luna · 20261105.034643.190Z-2cab3360 ---
+2026-11-04 22:46:43 EST  Calling CODEX/gpt-6-luna (plan · blueprint batch 1)...
+  Completed CODEX/gpt-6-luna (plan · blueprint batch 1)  rc=0
+    elapsed=31.2s   cached=11,520 (17% hit)   uncached=57,920   out=1,553   tps=49.7
+
+--- llm 3/11 · plan · codex gpt-6-luna · 20261105.034714.475Z-78005e11 ---
+2026-11-04 22:47:14 EST  Calling CODEX/gpt-6-luna (plan · blueprint batch 2)...
+  Completed CODEX/gpt-6-luna (plan · blueprint batch 2)  rc=0
+    elapsed=1m 8.9s   cached=11,520 (16% hit)   uncached=58,973   out=3,629   tps=52.6
+
+--- llm 4/11 · plan · codex gpt-6-luna · 20261105.034823.514Z-40d450c8 ---
+2026-11-04 22:48:23 EST  Calling CODEX/gpt-6-luna (plan · blueprint batch 3)...
+  Completed CODEX/gpt-6-luna (plan · blueprint batch 3)  rc=0
+    elapsed=1m 14.8s   cached=11,520 (16% hit)   uncached=59,042   out=3,957   tps=52.9
+
+--- llm 5/11 · plan · codex gpt-6-luna · 20261105.034938.474Z-1f26d931 ---
+2026-11-04 22:49:38 EST  Calling CODEX/gpt-6-luna (plan · blueprint batch 4)...
+  Completed CODEX/gpt-6-luna (plan · blueprint batch 4)  rc=0
+    elapsed=40.3s   cached=11,520 (16% hit)   uncached=58,966   out=2,028   tps=50.3
+
+--- llm 6/11 · plan · codex gpt-6-luna · 20261105.035020.817Z-8c24b1a7 ---
+2026-11-04 22:50:20 EST  Calling CODEX/gpt-6-luna (plan · artifact repair)...
+  Completed CODEX/gpt-6-luna (plan · artifact repair)  rc=0
+    elapsed=12.8s   cached=11,520 (78% hit)   uncached=3,280   out=473   tps=37.1
+
+--- llm 7/11 · lineage_attribute · codex gpt-6-luna · 20261105.035039.967Z-1158e8ca ---
+2026-11-04 22:50:39 EST  Calling CODEX/gpt-6-luna (lineage_attribute)...
+  Completed CODEX/gpt-6-luna (lineage_attribute)  rc=0
+    elapsed=32.7s   cached=13,568 (76% hit)   uncached=4,343   out=1,648   tps=50.4
+
+--- llm 8/11 · lineage_attribute · codex gpt-6-luna · 20261105.035112.767Z-bc327c1b ---
+2026-11-04 22:51:12 EST  Calling CODEX/gpt-6-luna (lineage_attribute)...
+  Completed CODEX/gpt-6-luna (lineage_attribute)  rc=0
+    elapsed=6.4s   cached=11,520 (70% hit)   uncached=4,989   out=161   tps=25.0
+
+--- llm 9/11 · lineage_attribute · codex gpt-6-luna · 20261105.035119.277Z-96c078e4 ---
+2026-11-04 22:51:19 EST  Calling CODEX/gpt-6-luna (lineage_attribute)...
+  Completed CODEX/gpt-6-luna (lineage_attribute)  rc=0
+    elapsed=5.4s   cached=13,568 (87% hit)   uncached=1,995   out=127   tps=23.7
+
+--- llm 10/11 · lineage_attribute · codex gpt-6-luna · 20261105.035124.709Z-660251ba ---
+2026-11-04 22:51:24 EST  Calling CODEX/gpt-6-luna (lineage_attribute)...
+  Completed CODEX/gpt-6-luna (lineage_attribute)  rc=0
+    elapsed=6.5s   cached=11,520 (79% hit)   uncached=3,004   out=169   tps=25.8
+
+--- llm 11/11 · lineage_attribute · codex gpt-6-luna · 20261105.035131.292Z-03ba4444 ---
+2026-11-04 22:51:31 EST  Calling CODEX/gpt-6-luna (lineage_attribute)...
+  Completed CODEX/gpt-6-luna (lineage_attribute)  rc=0
+    elapsed=46.0s   cached=11,520 (62% hit)   uncached=7,182   out=2,327   tps=50.6

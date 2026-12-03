@@ -1,0 +1,34 @@
+--- llm 1/7 · build · codex gpt-6-luna · 20261105.035336.866Z-f9ede8fa ---
+  Completed CODEX/gpt-6-luna (build)  rc=0
+    elapsed=2m 25.7s   cached=243,072 (81% hit)   uncached=56,657   out=2,421   tps=16.6
+  tokens: cached=243,072 (81% hit) · uncached=56,657 · out=2,421
+
+--- llm 2/7 · build · codex gpt-6-luna · 20261105.035938.106Z-562ce859 ---
+  Completed CODEX/gpt-6-luna (build)  rc=0
+    elapsed=1m 20.0s   cached=169,856 (81% hit)   uncached=38,948   out=2,983   tps=37.3
+  tokens: cached=169,856 (81% hit) · uncached=38,948 · out=2,983
+
+--- llm 3/7 · build · codex gpt-6-luna · 20261105.040617.084Z-5557532d ---
+  Completed CODEX/gpt-6-luna (build)  rc=0
+    elapsed=3m 54.0s   cached=875,008 (94% hit)   uncached=54,389   out=7,756   tps=33.1
+  tokens: cached=875,008 (94% hit) · uncached=54,389 · out=7,756
+
+--- llm 4/7 · build · codex gpt-6-luna · 20261105.041500.277Z-40579edc ---
+  Completed CODEX/gpt-6-luna (build)  rc=0
+    elapsed=1m 3.5s   cached=186,368 (86% hit)   uncached=30,817   out=2,669   tps=42.1
+  tokens: cached=186,368 (86% hit) · uncached=30,817 · out=2,669
+
+--- llm 5/7 · build · codex gpt-6-luna · 20261105.041920.951Z-01f9815e ---
+  Completed CODEX/gpt-6-luna (build)  rc=0
+    elapsed=1m 57.2s   cached=352,128 (85% hit)   uncached=64,254   out=4,771   tps=40.7
+  tokens: cached=352,128 (85% hit) · uncached=64,254 · out=4,771
+
+--- llm 6/7 · build · codex gpt-6-luna · 20261105.042342.315Z-e26ae87d ---
+  Completed CODEX/gpt-6-luna (build)  rc=0
+    elapsed=1m 54.9s   cached=237,312 (89% hit)   uncached=28,453   out=4,346   tps=37.8
+  tokens: cached=237,312 (89% hit) · uncached=28,453 · out=4,346
+
+--- llm 7/7 · build · codex gpt-6-luna · 20261105.042945.948Z-e4afe573 ---
+  Completed CODEX/gpt-6-luna (build)  rc=0
+    elapsed=20.1s   cached=105,856 (79% hit)   uncached=28,273   out=362   tps=18.0
+  tokens: cached=105,856 (79% hit) · uncached=28,273 · out=362

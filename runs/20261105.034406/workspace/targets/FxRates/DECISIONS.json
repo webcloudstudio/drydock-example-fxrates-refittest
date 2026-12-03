@@ -1,0 +1,25 @@
+[
+  {
+    "id": "Q-001",
+    "type": "choice",
+    "severity": "material",
+    "origin": "plan",
+    "blueprint": "ARCHITECTURE.md",
+    "story": "application-foundation",
+    "status": "recommended",
+    "archived": false,
+    "title": "Organize the service as separate application, CLI, and persistence packages",
+    "description": "The sources define distinct FastAPI, command-line, and persistence contracts but do not prescribe their internal package layout. A separated layout keeps database access inside the generated persistence boundary and allows the API and CLI to share service behavior.",
+    "options": [
+      {
+        "value": "separate_packages",
+        "label": "Separate app_server, cli, and generated persistence packages"
+      },
+      {
+        "value": "single_package",
+        "label": "Keep API, CLI, and service logic in one application package"
+      }
+    ],
+    "system_choice": "separate_packages"
+  }
+]

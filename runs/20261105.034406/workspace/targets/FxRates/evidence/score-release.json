@@ -1,0 +1,174 @@
+{
+  "schema_version": 5,
+  "recorded_at": "2026-11-15T01:22:57+00:00",
+  "target": "FxRates",
+  "verdict": "PASSED",
+  "verdict_line": "FxRates: PASSED \u2014 10 of 10",
+  "statement": "FxRates: PASSED \u2014 10 of 10\n\n  st-001  MET       [\"sh\", \"sources/run.sh\"] exited 0; sh sources/run.sh exited 0; sources/run.sh: FxRates: 35 passed, 0 failed (of 35)\n  st-002  MET       sh bin/test.sh: 47 passed in 0.74s; bin/test.sh is executable and uses a POSIX shell\n  st-003  MET       .drydock-probe/assess.py: invalid load returned exit code 3 and created no row; services/ecb_loader.py: validation completes before database opening and writes use upsert\n  st-004  MET       sources/run.sh: PASS H1: GET /health; app_server/main.py: health returns {\"status\":\"ok\"}\n  st-005  MET       .drydock-probe/assess.py: 2099-01-04 resolved to 2099-01-03 and 1999-01-01 returned 404; sources/run.sh: PASS H4, H5, H6, H7, H8\n  st-006  MET       sources/run.sh: PASS H9 through H12 and H17 through H21; app_server/main.py: Decimal arithmetic uses ROUND_HALF_EVEN; bin/test.sh: 47 passed\n  st-007  MET       .drydock-probe/assess.py: malformed amount and missing amount returned 422; unknown currency returned 404; sources/run.sh: PASS H13 through H16 and H21\n  st-008  MET       services/ecb_loader.py: database_dsn prioritizes DATABASE_URL; app_server/main.py: persistence access uses open_database and db.rates.list; schema.sql: rate is declared TEXT NOT NULL; persistence/schema.py: rate fields are typed str\n  st-009  MET       [\"unshare\", \"-rn\", \"sh\", \"bin/test.sh\"] exited 0; unshare -rn sh bin/test.sh exited 0; unshare output: 47 passed in 0.77s\n  st-010  MET       tests/test_fetch_load_commands.py: successful fetch patches download_archive and loads data; tests/test_fetch_load_commands.py: failed download asserts exit code 1; bin/test.sh: 47 passed\n  reported: Build directory has uncommitted changes",
+  "complete": true,
+  "governed_gate": {
+    "name": "full",
+    "outcome": "PASS",
+    "argv": [
+      "sh",
+      "sources/run.sh"
+    ],
+    "return_code": 0,
+    "duration_ms": 3217,
+    "detail": "",
+    "timed_out": false,
+    "build_identity": "ab0243dc1f5d4614",
+    "stdout": "PASS A1: fxrates init\nPASS A2: fxrates load /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/FxRates/sources/eurofxref-hist_2025-01.csv\nPASS A3: fxrates load /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/FxRates/sources/eurofxref-hist_2025-01.csv\nPASS A4: fxrates load /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/FxRates/sources/eurofxref-hist_bad.csv\nPASS A5: fxrates load /tmp/tmp.xhff5DUvd7/no-such-file.csv\nPASS U1: fxrates \nPASS U2: fxrates frobnicate\nPASS U3: fxrates load\nPASS U4: fxrates serve --port notaport\nPASS H1: GET /health\nPASS H2: GET /stats\nPASS H3: GET /currencies\nPASS H4: GET /rates/2025-01-17\nPASS H5: GET /rates/2025-01-18\nPASS H6: GET /rates/2024-12-31\nPASS H7: GET /rates/2025-13-01\nPASS H8: GET /rates/latest\nPASS H9: GET /convert?from=USD&to=GBP&amount=100&date=2025-01-17\nPASS H10: GET /convert?from=EUR&to=JPY&amount=250.25&date=2025-01-05\nPASS H11: GET /convert?from=GBP&to=EUR&amount=1000\nPASS H12: GET /convert?from=SEK&to=CNY&amount=12345.67&date=2025-01-20\nPASS H13: GET /convert?from=USD&to=XXX&amount=1\nPASS H14: GET /convert?from=USD&to=GBP\nPASS H15: GET /convert?from=USD&to=GBP&amount=abc\nPASS H16: GET /convert?from=USD&to=GBP&amount=10&date=2024-12-01\nPASS H17: GET /history/USD?start=2025-01-20&end=2025-01-24\nPASS H18: GET /history/CHF?start=2025-01-27\nPASS H19: GET /history/HRK\nPASS H20: GET /history/USD?start=2025-02-01\nPASS H21: GET /history/GBP?start=2025-01-31-x\nPASS L1: fxrates load /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/FxRates/sources/eurofxref-hist_2025-02-03_04.csv\nPASS L2: GET /stats\nPASS L3: GET /rates/latest\nPASS L4: GET /rates/2025-02-01\nPASS L5: GET /history/AUD?start=2025-01-30\nFxRates: 35 passed, 0 failed (of 35)\n",
+    "stderr": ""
+  },
+  "criteria": [
+    {
+      "criterion_id": "st-001",
+      "verdict": "MET",
+      "rationale": "The governed command exited zero with all 35 checks passing.",
+      "evidence": [
+        "[\"sh\", \"sources/run.sh\"] exited 0",
+        "sh sources/run.sh exited 0",
+        "sources/run.sh: FxRates: 35 passed, 0 failed (of 35)"
+      ]
+    },
+    {
+      "criterion_id": "st-002",
+      "verdict": "MET",
+      "rationale": "The shipped POSIX test script exited zero with all tests passing.",
+      "evidence": [
+        "sh bin/test.sh: 47 passed in 0.74s",
+        "bin/test.sh is executable and uses a POSIX shell"
+      ]
+    },
+    {
+      "criterion_id": "st-003",
+      "verdict": "MET",
+      "rationale": "The probe observed replacement, N/A omission, and invalid-file rejection without partial writes.",
+      "evidence": [
+        ".drydock-probe/assess.py: invalid load returned exit code 3 and created no row",
+        "services/ecb_loader.py: validation completes before database opening and writes use upsert"
+      ]
+    },
+    {
+      "criterion_id": "st-004",
+      "verdict": "MET",
+      "rationale": "The service health endpoint returned status 200 with the required JSON body.",
+      "evidence": [
+        "sources/run.sh: PASS H1: GET /health",
+        "app_server/main.py: health returns {\"status\":\"ok\"}"
+      ]
+    },
+    {
+      "criterion_id": "st-005",
+      "verdict": "MET",
+      "rationale": "Observed requests resolved to the latest publication on or before the requested date and returned 404 when unavailable.",
+      "evidence": [
+        ".drydock-probe/assess.py: 2099-01-04 resolved to 2099-01-03 and 1999-01-01 returned 404",
+        "sources/run.sh: PASS H4, H5, H6, H7, H8"
+      ]
+    },
+    {
+      "criterion_id": "st-006",
+      "verdict": "MET",
+      "rationale": "The governed endpoint checks and isolated probe produced the required conversion and history results.",
+      "evidence": [
+        "sources/run.sh: PASS H9 through H12 and H17 through H21",
+        "app_server/main.py: Decimal arithmetic uses ROUND_HALF_EVEN",
+        "bin/test.sh: 47 passed"
+      ]
+    },
+    {
+      "criterion_id": "st-007",
+      "verdict": "MET",
+      "rationale": "Malformed, missing, and unknown request inputs produced the required 422 or 404 statuses.",
+      "evidence": [
+        ".drydock-probe/assess.py: malformed amount and missing amount returned 422; unknown currency returned 404",
+        "sources/run.sh: PASS H13 through H16 and H21"
+      ]
+    },
+    {
+      "criterion_id": "st-008",
+      "verdict": "MET",
+      "rationale": "Application persistence access goes through the shipped library, selects DATABASE_URL first, and declares rates as text.",
+      "evidence": [
+        "services/ecb_loader.py: database_dsn prioritizes DATABASE_URL",
+        "app_server/main.py: persistence access uses open_database and db.rates.list",
+        "schema.sql: rate is declared TEXT NOT NULL",
+        "persistence/schema.py: rate fields are typed str"
+      ]
+    },
+    {
+      "criterion_id": "st-009",
+      "verdict": "MET",
+      "rationale": "The offline governed test command exited zero.",
+      "evidence": [
+        "[\"unshare\", \"-rn\", \"sh\", \"bin/test.sh\"] exited 0",
+        "unshare -rn sh bin/test.sh exited 0",
+        "unshare output: 47 passed in 0.77s"
+      ]
+    },
+    {
+      "criterion_id": "st-010",
+      "verdict": "MET",
+      "rationale": "Automated tests cover successful stubbed fetch loading and failed download exit behavior.",
+      "evidence": [
+        "tests/test_fetch_load_commands.py: successful fetch patches download_archive and loads data",
+        "tests/test_fetch_load_commands.py: failed download asserts exit code 1",
+        "bin/test.sh: 47 passed"
+      ]
+    }
+  ],
+  "guardrail_ids": [],
+  "observations": [
+    {
+      "criterion_id": "st-001",
+      "kind": "command",
+      "source": "[\"sh\", \"sources/run.sh\"]",
+      "return_code": 0,
+      "pinned": "MET",
+      "detail": "[\"sh\", \"sources/run.sh\"] exited 0",
+      "output": "PASS H8: GET /rates/latest\nPASS H9: GET /convert?from=USD&to=GBP&amount=100&date=2025-01-17\nPASS H10: GET /convert?from=EUR&to=JPY&amount=250.25&date=2025-01-05\nPASS H11: GET /convert?from=GBP&to=EUR&amount=1000\nPASS H12: GET /convert?from=SEK&to=CNY&amount=12345.67&date=2025-01-20\nPASS H13: GET /convert?from=USD&to=XXX&amount=1\nPASS H14: GET /convert?from=USD&to=GBP\nPASS H15: GET /convert?from=USD&to=GBP&amount=abc\nPASS H16: GET /convert?from=USD&to=GBP&amount=10&date=2024-12-01\nPASS H17: GET /history/USD?start=2025-01-20&end=2025-01-24\nPASS H18: GET /history/CHF?start=2025-01-27\nPASS H19: GET /history/HRK\nPASS H20: GET /history/USD?start=2025-02-01\nPASS H21: GET /history/GBP?start=2025-01-31-x\nPASS L1: fxrates load /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/FxRates/sources/eurofxref-hist_2025-02-03_04.csv\nPASS L2: GET /stats\nPASS L3: GET /rates/latest\nPASS L4: GET /rates/2025-02-01\nPASS L5: GET /history/AUD?start=2025-01-30\nFxRates: 35 passed, 0 failed (of 35)"
+    },
+    {
+      "criterion_id": "st-009",
+      "kind": "command",
+      "source": "[\"unshare\", \"-rn\", \"sh\", \"bin/test.sh\"]",
+      "return_code": 0,
+      "pinned": "MET",
+      "detail": "[\"unshare\", \"-rn\", \"sh\", \"bin/test.sh\"] exited 0",
+      "output": "...............................................                          [100%]\n47 passed in 0.77s"
+    }
+  ],
+  "blockers": [],
+  "attestations": [],
+  "kit_faults": [],
+  "warnings": [
+    "Build directory has uncommitted changes"
+  ],
+  "improvements": [],
+  "identities": {
+    "code": "c2ed01308d2dfc3ed7672beb31fce92ec4c69cbf",
+    "sea_trials": "61c37099f28b462d12a5c4a7ea343875b807b18eda1e9a3f58491d80fe623f52",
+    "blueprint": {
+      "ARCHITECTURE.md": "50874869ddf0098687586a1ae5a645292abb618574e9d7a92cd562d9b9bec5e6",
+      "ARCHITECTURE_compact.md": "d7a7c4e6541c8f9bffb173ccfd3c03382e1feafb13f3acc86974de4c8ca2fa32",
+      "DATABASE.md": "6e8fe73fa40625c2f8ff5a9226c6f106d080ecab7b7bbb4e5dc433aaa7baa9df",
+      "DATABASE_compact.md": "f7d222312794eb890000d72043d28e2607b476fb17987bd55164f0c450d0c43d",
+      "FEATURE-API-Convert.md": "661c005d05258f6aa8e107cc5269415c9190eb5f089c2172d396ab7c7238dc87",
+      "FEATURE-API-Currencies.md": "669c7c8479c9ff4d3fdf82abdef927f67cd32043e70bb23b1b1dff09f4d10fdd",
+      "FEATURE-API-Health-Stats.md": "0592b948eb203244b08a8f1bc26f4c33e41da613a7953dbb4b63b63d079b23e6",
+      "FEATURE-API-History.md": "ea47330c8575c92835caec2dcd3abef4c46d696ab0938937b1943971276eccf0",
+      "FEATURE-API-Rates.md": "a172f85079fc29f9d326ce5db8a95cd63fb8a23c34744bb2682223da7deedfab",
+      "FEATURE-CLI-Foundation.md": "2b2f0c1f57b45549ab904346d39f4778d75131673263a78ffce9bf87aa4ca094",
+      "FEATURE-Database-Init.md": "cea857ce64e0b525b773e95654cad6bf5ac4b1f7260b657765803a7ef61406fd",
+      "FEATURE-ECB-Fetch.md": "a29ed3d249d71110636b720b39e882d2e2da3c5b16f7ee60f1c76edb5bca4b66",
+      "FEATURE-ECB-Load-Command.md": "f90420dbed23b169208f91d99cb633eab10f14448b4464965045d755bff0f264",
+      "FEATURE-ECB-Load-Command_refit_001.md": "faa1679ab4f6ed354d412e5b513b194b6c27d9b53725ff4f58b007d8a3cc8e4b",
+      "FEATURE-ECB-Loader.md": "7a517f488b49e6a87aba85b05387e255ee1d7cca80a35ccbd81186b753d5bd42",
+      "FEATURE-Test-Suite.md": "c26b5495b30dbbc5da15d114458d687be4200f5df1d4922cff0eded616e0990e",
+      "VERIFICATION.md": "83373148467ea5fa027a0ccd314b38f4801e8eeb534d912d885ab46dbadd24bb"
+    }
+  },
+  "execution_id": "20261115.012126.140Z-6b066580"
+}

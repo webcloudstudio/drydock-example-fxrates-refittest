@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/blueprint/ARCHITECTURE.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/blueprint/ARCHITECTURE.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/FxRates/blueprint/ARCHITECTURE.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: a039fddb-5168-43eb-b93f-8cb9b0bdb486 drydock_core_id: a039fddb-5168-43eb-b93f-8cb9b0bdb486</p>
+<hr>
+<h1>ARCHITECTURE: FxRates</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261105 V1</td></tr><tr><td>Description</td><td>Defines the application, API, command, and persistence boundaries for the FxRates service.</td></tr><tr><td>Depends On</td><td>DATABASE.md</td></tr><tr><td>Provides</td><td>app_server.create_app, app_server.main:app, app_server.testing.web_client</td></tr><tr><td>Consumes</td><td>rates.list</td></tr></tbody></table></div>
+<h2>Intent</h2>
+<p>The application exposes a FastAPI JSON API and the <code>fxrates</code> command line over one configured SQLite database. Both paths use the generated persistence package; only that package accesses the database.</p>
+<h2>Technology Stack</h2>
+<ul><li>Python 3.11 or newer supplies the application and command implementation.</li><li>FastAPI defines the API application; uvicorn serves it on <code>127.0.0.1</code>.</li><li>SQLite stores ECB rates through the generated persistence library.</li><li>The CLI provides the root <code>fxrates</code> executable.</li><li>pytest and FastAPI TestClient support the automated suite and API checks.</li><li>ECB reference-rate files supply published rate history; POSIX shell runs the test and grading scripts.</li></ul>
+<h2>Component Boundaries</h2>
+<div class="scroll"><table><thead><tr><th>Component</th><th>Responsibility</th><th>Allowed low-level access</th></tr></thead><tbody><tr><td><code>app_server</code></td><td>Construct the FastAPI application and expose its test client helper.</td><td>FastAPI and services; no database driver.</td></tr><tr><td><code>cli</code></td><td>Parse command arguments and dispatch commands.</td><td>CLI library and application services; no database driver.</td></tr><tr><td>Feature services</td><td>Validate ECB inputs and implement API behavior.</td><td>Declared operations through <code>persistence</code>.</td></tr><tr><td><code>persistence</code></td><td>Own configured database connections, generated schema operations, and initialization.</td><td>Shipped persistence library and SQLite engine.</td></tr></tbody></table></div>
+<p><code>app_server.main</code> exposes <code>create_app()</code> and a module-level <code>app</code>. <code>app_server.testing.web_client()</code> returns a TestClient for <code>create_app()</code>. Feature routes are added by their owning feature stories.</p>
+<p>The CLI foundation supplies the root executable and <code>cli.main(argv: list[str] | None = None) -&gt; int</code>, with <code>cli.testing.cli_runner(*args)</code> returning <code>(exit_code, stdout, stderr)</code>. Command behavior belongs to the corresponding command stories.</p>
+<h2>Data and Service Flow</h2>
+<p>The loader parses and validates a complete ECB history file before writing any rate. It then calls <code>db.rates.upsert</code> for each validated rate, preserving the published text and replacing a matching date/currency record. API services query rates through the generated <code>rates.get</code> and <code>rates.list</code> operations.</p>
+<p>Database location resolves from <code>DATABASE_URL</code>, then <code>DATABASE_PATH</code>, then <code>data/app.db</code>. Explicit initialization uses <code>persistence.initialize_database(dsn)</code>. Ordinary application opens do not initialize the schema.</p>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC app-factory-contract ===<br>Intent: The application factory and module-level app are importable, and the published helper creates a FastAPI TestClient.<br>Requires: python-package=fastapi; scope=test<br>Requires: python-package=httpx2; scope=test</p>
+<p>from fastapi import FastAPI from fastapi.testclient import TestClient from app_server.main import app, create_app from app_server.testing import web_client</p>
+<p>assert isinstance(create_app(), FastAPI) assert isinstance(app, FastAPI) client = web_client() assert isinstance(client, TestClient) === END AC app-factory-contract ===</p>
+<p>=== AC factory-is-independent-of-feature-routes ===<br>Intent: The foundation factory responds as a FastAPI application before feature routes are added.<br>Requires: python-package=fastapi; scope=test<br>Requires: python-package=httpx2; scope=test</p>
+<p>from app_server.main import create_app</p>
+<p>application = create_app() assert application.openapi_url is not None === END AC factory-is-independent-of-feature-routes ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>Do not implement feature routes in the application-foundation story.</li><li>Do not access a database driver outside the shipped persistence library.</li><li>Resolve the database location from <code>DATABASE_URL</code>, then <code>DATABASE_PATH</code>, then <code>data/app.db</code>.</li><li>Store published ECB rates as text and use Decimal for arithmetic.</li></ul></article>
+</main>
+</body>
+</html>

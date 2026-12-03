@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompts/20261105.034417.485Z_fxrates_analyze_codex.prompt.md</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompts/20261105.034417.485Z_fxrates_analyze_codex.prompt.md</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompts/20261105.034417.485Z_fxrates_analyze_codex.prompt.md">Raw file</a></div></header>
+<article class="doc"><h1>System Instructions</h1>
+<p>This prompt is divided into three sections:</p>
+<ol><li><strong>System Instructions</strong> (this section) — structural orientation only. Do not treat this</li></ol>
+<p>section as task input.</p>
+<ol><li><strong>Input Context</strong> — begins with the heading <code># Input Context</code>. All blocks are wrapped in</li></ol>
+<p><code>&lt;pblock&gt;</code> tags. Two block types:</p>
+<ul><li>File blocks: <code>&lt;pblock filename=&quot;&lt;name&gt;&quot; role=&quot;&lt;role&gt;&quot; guidance=&quot;...&quot;&gt;</code> — optional</li></ul>
+<p><code>guidance</code> attribute carries context-specific instructions; content is in a fenced block.</p>
+<ul><li>Metadata/section blocks: <code>&lt;pblock label=&quot;&lt;label&gt;&quot; kind=&quot;&lt;kind&gt;&quot;&gt;</code> — job parameters,</li></ul>
+<p>rules, instructions, or group headers.</p>
+<ol><li><strong>Agent Task</strong> — begins with the heading <code># Agent Task</code>. Defines your persona, constraints,</li></ol>
+<p>and required outputs. Read all input context before acting on this section.</p>
+<h1>Input Context</h1>
+<p>&lt;pblock label=&quot;Analysis job&quot; kind=&quot;job&quot;&gt;</p>
+<h2>Analysis job</h2>
+<ul><li>BLUEPRINT_PATH: /mnt/c/Users/barlo/projects/drydock/uat/FxRates/runs/20261105.034406/workspace/targets/FxRates/blueprint</li><li>DATE: 2026-11-04</li><li>COMPASS_EXISTS: true</li><li>COMPASS_PENDING_FORMAT: false</li><li>DISPLAY_NAME: drydock FxRates Uat Case</li><li>SHORT_DESCRIPTION: Drydock uat - FxRates is the web-service kit and the first to exercise FastAPI. The source is an original brief for a currency rates service: a command line loads the European Central Bank euro reference rate history into SQLite, and a FastAPI JSON API serves rates by date (resolved to the latest publication on or before it), conversions between any two currencies with exact decimal rounding, and a currency&#x27;s history. The supplied grader, sources/run.sh, loads real ECB files for January 2025 plus two February dates, starts the server on a free local port, and makes 35 checks of command output and HTTP status and JSON body. Run with drydock uat FxRates. Source Repo: none, the brief is original to this kit; data from the ECB euro foreign exchange reference rates.</li></ul>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock label=&quot;Unattended UAT policy&quot; kind=&quot;unattended-policy&quot;&gt;</p>
+<h2>Unattended UAT policy</h2>
+<ul><li>No Commander is available and no questionnaire, open question, or blocker may be emitted.</li><li>Resolve ambiguity from the imported sources, Compass, fixture inputs, and stated precedence; choose the narrowest behavior consistent with them.</li><li>Persist the selected behavior in the authored analysis and specifications; do not ask for confirmation or offer alternatives.</li></ul>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock filename=&quot;SEA_TRIALS.md&quot; role=&quot;prior project acceptance contract; preserve stable IDs&quot; path=&quot;/mnt/c/Users/barlo/projects/drydock/uat/FxRates/runs/20261105.034406/workspace/targets/FxRates/SEA_TRIALS.md&quot;&gt;</p>
+<pre><code># Sea Trials: FxRates
+
+## Policy
+
+| Consequence | On FAIL | On INCONCLUSIVE |
+|---|---|---|
+| blocks  | fail   | attest |
+| scores  | score  | score  |
+| attests | report | report |
+
+## st-001: The supplied grader passes
+Type: technical
+Required: yes
+Criterion: The completed fxrates shall make sh sources/run.sh exit zero; that script&#x27;s exit status is the sole acceptance verdict.
+Testability: deterministic
+Consequence: blocks
+Verification: proof
+Command: [&quot;sh&quot;, &quot;sources/run.sh&quot;]
+Pattern: ubiquitous
+
+## st-002: Test suite passes
+Type: technical
+Required: yes
+Criterion: The application shall provide a POSIX-compatible bin/test.sh that exits zero when every automated test passes.
+Testability: deterministic
+Consequence: blocks
+Verification: proof
+Pattern: ubiquitous
+
+## st-003: ECB history files load exactly and atomically
+Type: behavioral
+Required: yes
+Criterion: When an ECB history file is loaded, the application shall store every non-N/A rate as published text, replace rates already stored for the same date and currency, and, if any row is invalid, exit 3 and store nothing.
+Testability: deterministic
+Consequence: blocks
+Verification: proof
+Pattern: event
+
+## st-004: The service starts and reports health
+Type: technical
+Required: yes
+Criterion: When fxrates serve --port is run, the application shall answer GET /health on 127.0.0.1 at that port with status 200 and {&quot;status&quot;: &quot;ok&quot;}.
+Testability: deterministic
+Consequence: blocks
+Verification: proof
+Pattern: event
+
+## st-005: Rates resolve to the effective publication date
+Type: behavioral
+Required: yes
+Criterion: When rates or a conversion are requested for a date, the application shall use the latest publication date on or before it, and respond 404 when there is none.
+Testability: deterministic
+Consequence: blocks
+Verification: proof
+Pattern: event
+
+## st-006: Conversions and history match the known answers
+Type: behavioral
+Required: yes
+Criterion: The application shall compute /convert rates and results and /history statistics with exact decimal arithmetic rounded half to even, matching the known answers in sources/run.sh.
+Testability: deterministic
+Consequence: blocks
+Verification: proof
+Pattern: ubiquitous
+
+## st-007: Invalid requests are refused with the right status
+Type: behavioral
+Required: yes
+Criterion: If a request has a malformed date or amount or lacks a required parameter, then the application shall respond 422; if it names an unknown currency, then it shall respond 404.
+Testability: deterministic
+Consequence: blocks
+Verification: proof
+Pattern: unwanted
+
+## st-008: Persistence goes through the shipped library
+Type: technical
+Required: yes
+Criterion: The application shall reach the database only through the shipped persistence library, selected by DATABASE_URL, with rates stored as text and never as floating point.
+Testability: judgeable
+Consequence: scores
+Verification: llm
+Pattern: ubiquitous
+
+## st-009: Tests run offline
+Type: technical
+Required: yes
+Criterion: The application&#x27;s bin/test.sh shall exit zero when run with network access denied.
+Testability: deterministic
+Consequence: blocks
+Verification: proof
+Command: [&quot;unshare&quot;, &quot;-rn&quot;, &quot;sh&quot;, &quot;bin/test.sh&quot;]
+Pattern: ubiquitous
+
+## st-010: Fetch is tested through a stubbed download
+Type: technical
+Required: yes
+Criterion: The application&#x27;s automated tests shall run fetch against a stubbed download, covering a successful load and a failed download that exits 1.
+Testability: judgeable
+Consequence: blocks
+Verification: llm
+Pattern: ubiquitous</code></pre>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock filename=&quot;MANIFEST.md&quot; role=&quot;Rigging stack selection catalog&quot; path=&quot;/mnt/c/Users/barlo/projects/drydock/Rigging/MANIFEST.md&quot;&gt;</p>
+<pre><code># Rigging Manifest
+
+Compact selection catalog for `drydock analyze` and QuarterDeck. Each entry names a real Rigging
+component available for Commander selection. The manifest is selection context only; Analyze does
+not open individual component files.
+
+| File | Category | Purpose | Prerequisites |
+|---|---|---|---|
+| `BRANDING_DOCUMENTATION.md` | Branding | The users voice for Documentation voice, structure, and presentation rules. | — |
+| `BRANDING_MAIN.md` | Branding | Core product branding (colors pallette etc ) and visual identity rules. | — |
+| `BRANDING_POSTS.md` | Branding | Social and announcement post branding rules. | `BRANDING_MAIN.md` |
+| `BRANDING_PROJECT_DOCS.md` | Branding | The users voice, structure, and editing protocol for the authoritative project specification document. | — |
+| `BRANDING_WEBSITE.md` | Branding | Website branding, voice, and presentation rules. | `BRANDING_MAIN.md` |
+| `BRANDING_WHITEPAPERS.md` | Branding | Whitepaper branding and long-form presentation rules. | `BRANDING_MAIN.md` |
+| `alembic.md` | Persistence | Alembic revision workflow. Not used within a release — the schema is built once — and available for versioning schema across releases. | `python.md`, `sqlalchemy.md` |
+| `alexa-skills-kit.md` | AWS | Alexa Skill kit configuration, interaction models, and intent handling. | `common.md`, `python.md` |
+| `aws-api-gateway.md` | AWS | AWS HTTP API Gateway Rules. | `aws-lambda.md` |
+| `aws-dynamodb.md` | AWS | AWS DynamoDB single-table catalog and state patterns. | `cloud-client-library.md` |
+| `aws-lambda.md` | AWS | AWS Lambda handlers, packaging, IAM, and testing patterns. | `python.md` |
+| `aws-s3.md` | AWS | Private encrypted S3 storage and prefix-scoped sharing patterns. | `cloud-client-library.md` |
+| `aws-sqs.md` | AWS | SQS durable queue, polling, and error-handling patterns. | `aws-lambda.md` |
+| `bootstrap5.md` | Frontend | Bootstrap 5 layout, components, and form conventions. | — |
+| `cli.md` | Technologies | Command-line application entry point, exit codes, cross-platform launchers, and in-process testing. | `common.md`, `python.md` |
+| `cloud-client-library.md` | AWS | Encapsulated AWS library for use in applications; application dont uses boto3. | `python.md`, `persistence.md` |
+| `common.md` | Technologies | Common project layout, scripts, Git hygiene, and development workflow. | — |
+| `django.md` | Web Server | Django settings, ORM, migrations, admin, and web application patterns. | `common.md`, `python.md` |
+| `env_variables_and_secrets.md` | Technologies | Secret hygiene, environment validation, and `.env` discipline. | `common.md` |
+| `fastapi.md` | Web Server | FastAPI routers, dependency injection, templates, and testing patterns. | `common.md`, `python.md` |
+| `flask.md` | Web Server | Flask application factory, routes, templates, and error handling. | `common.md`, `python.md` |
+| `github-actions.md` | Technologies | GitHub Actions CI/CD with OIDC and lint/test gates. | `terraform.md`, `python.md` |
+| `go.md` | Language | Go module layout, errors, interfaces, concurrency, testing, and build gates. | `common.md` |
+| `persistence.md` | Persistence | The store boundary: relational access is generated from DATABASE.md, config, files, and services are typed classes. | `common.md` |
+| `postgres.md` | Persistence | PostgreSQL as the production store: what it enforces that SQLite does not. | `persistence.md` |
+| `python.md` | Language | Python conventions, typing, configuration, testing, and dependencies. | `common.md` |
+| `sqlalchemy.md` | Persistence | SQLAlchemy 2 repositories. Superseded for Target persistence by the generated package; retained for Targets that select it deliberately. | `python.md`, `persistence.md` |
+| `sqlite.md` | Persistence | SQLite as the development and test store: what it enforces and what it silently ignores. | `persistence.md` |
+| `terraform.md` | Technologies | Layered Terraform infrastructure and remote-state patterns. | `aws-dynamodb.md`, `aws-s3.md` |
+| `typescript.md` | Language | TypeScript strict typing, domain modeling, and boundary validation. | `common.md` |
+| `ui-flask.bootstrap-client.md` | Frontend | Focused Flask and Bootstrap screen implementation reference. | `flask.md`, `bootstrap5.md` |
+| `uv_ruff.md` | Technologies | uv environments and ruff lint/format workflow. | `python.md` |</code></pre>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock label=&quot;Imported source file header&quot; kind=&quot;section&quot;&gt;</p>
+<h2>Imported source files</h2>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock label=&quot;Source material inventory&quot; kind=&quot;section&quot;&gt;</p>
+<h2>Source Inventory</h2>
+<div class="scroll"><table><thead><tr><th>Path</th><th>Content kind</th><th>Disposition</th><th>Reason</th></tr></thead><tbody><tr><td><code>sources/INSTRUCTIONS.md</code></td><td>markdown</td><td>analyzed</td><td>readable UTF-8</td></tr><tr><td><code>sources/eurofxref-hist_2025-01.csv</code></td><td>text</td><td>analyzed</td><td>readable UTF-8</td></tr><tr><td><code>sources/eurofxref-hist_2025-02-03_04.csv</code></td><td>text</td><td>analyzed</td><td>readable UTF-8</td></tr><tr><td><code>sources/eurofxref-hist_bad.csv</code></td><td>text</td><td>analyzed</td><td>readable UTF-8</td></tr><tr><td><code>sources/run.sh</code></td><td>code</td><td>analyzed</td><td>readable UTF-8</td></tr></tbody></table></div>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock filename=&quot;sources/INSTRUCTIONS.md&quot; role=&quot;source file&quot; path=&quot;/mnt/c/Users/barlo/projects/drydock/uat/FxRates/runs/20261105.034406/workspace/targets/FxRates/blueprint/sources/INSTRUCTIONS.md&quot; guidance=&quot;Raw User Source&quot;&gt;</p>
+<pre><code># Build Instructions: A Currency Rates Service
+
+## Objective
+
+Build a small web service that keeps the European Central Bank (ECB) euro reference exchange
+rates and answers questions about them: the rates on a date, a currency conversion, and a
+currency&#x27;s history over a period. A command-line tool loads the ECB&#x27;s published history file into
+a local database. A JSON HTTP API serves the answers.
+
+## Stack
+
+Implement in Python 3.11 or newer with FastAPI, served by uvicorn, over SQLite. Tests run under
+pytest, using FastAPI&#x27;s `TestClient` for the API. The product is an executable named `fxrates` at
+the application root.
+
+## Run Harness
+
+`sources/run.sh` is the scoring entry point. It is supplied, not authored, and is staged verbatim
+into the application root with the data files. `drydock uat` runs `sh sources/run.sh` from the
+completed application root and takes its exit code and output as the score.
+
+The harness selects a fresh temporary SQLite database through `DATABASE_URL` and runs
+`./fxrates init` before any load or server command. Init creates missing tables and indexes by
+calling the generated `persistence.initialize_database(dsn)` interface, which applies the
+DATABASE-owned `schema.sql`. Creating the temporary file alone does not initialize it.
+The harness then runs
+`./fxrates load`, starts `./fxrates serve --port &lt;port&gt;` in the background on a free local port,
+waits up to 30 seconds for `GET /health`, and then runs HTTP requests against `127.0.0.1`. It
+makes 35 checks. A command check compares exit code and standard output. An HTTP check compares
+the status code and, for status 200, the JSON body as a value (key order and whitespace do not
+matter). Standard error and error-response bodies are never compared. The harness never runs
+`fetch` and uses no network beyond `127.0.0.1`. It prints `PASS` or `FAIL` per check and ends with:
+
+```text
+FxRates: NN passed, NN failed (of 35)
+```
+
+## Read-only scoring assets
+
+These files are the exam. Do not modify, rewrite, regenerate, or substitute them:
+
+- `sources/run.sh` — the scoring entry point and its known answers
+- `sources/eurofxref-hist_2025-01.csv` — the ECB history for January 2025: 22 publication dates,
+  8 currencies, and an `HRK` column that is `N/A` on every date
+- `sources/eurofxref-hist_2025-02-03_04.csv` — two further dates, 2025-02-03 and 2025-02-04
+- `sources/eurofxref-hist_bad.csv` — a valid first row and an invalid rate on its second row
+
+Application code never reads `sources/run.sh` and never embeds an answer. Every value comes from
+the database.
+
+## Database
+
+`DATABASE_URL` names the SQLite database file, optionally prefixed `sqlite://`. When it is unset,
+`DATABASE_PATH` is used, then `data/app.db`. All database access goes through the shipped
+persistence library and the relational layer generated from `DATABASE.md`. Application code never
+opens a database driver directly.
+
+The DATABASE build step generates the persistence package and `schema.sql`. Explicit runtime
+initialization belongs to that package: `fxrates init` calls `persistence.initialize_database(dsn)`
+with the configured location, then closes the returned database. The initializer creates missing
+tables and indexes from the generated script; it never drops tables, deletes records, or migrates
+existing table definitions. Repeated init succeeds and preserves all existing rates. Ordinary
+application startup opens the selected store without initializing it. Application code neither
+authors SQL nor reads the schema script directly.
+
+The grader owns its temporary test database and removes it on exit. Its fresh-store init must
+work without a preceding Drydock build step against that particular file. Tests may also select
+an isolated temporary store, but must call the application initializer before using its tables.
+Never delete or replace the configured working application database to prepare a test.
+
+One table:
+
+| Table | Columns | Keys |
+|---|---|---|
+| `rates` | `date` text `YYYY-MM-DD`, `currency` text, `rate` text | unique (`date`, `currency`) |
+
+A rate is stored exactly as the ECB publishes it, as text. `0.943` stays `0.943`, never `0.9430`
+and never a float. Arithmetic on rates uses Python&#x27;s `decimal` module.
+
+## Command line
+
+| Command | Behavior | Standard output |
+|---|---|---|
+| `fxrates init` | Creates missing tables and indexes through `persistence.initialize_database(dsn)`; preserves existing schema and rates. | Nothing. |
+| `fxrates load &lt;csv&gt;` | Loads an ECB history file (rules below). | `dates,rates`, then the number of dates and of rates stored from the file. |
+| `fxrates fetch` | Downloads `https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip`, extracts `eurofxref-hist.csv`, and loads it as `load` does. | As `load`. |
+| `fxrates serve [--port &lt;n&gt;]` | Serves the HTTP API on `127.0.0.1:&lt;n&gt;` with uvicorn until stopped. Default port `8000`. | Nothing required. |
+
+**ECB history file rules.**
+
+1. The file is CSV. The header&#x27;s first field is `Date`, and every other field is a three-letter
+   uppercase currency code. The ECB writes a trailing comma on every line, and the resulting
+   empty last field is ignored.
+2. Each row is a date (`YYYY-MM-DD`, a real calendar date, not repeated within the file) followed
+   by one value per currency. The value `N/A` means no rate, and nothing is stored for it. Any
+   other value must match `[0-9]+(\.[0-9]+)?` and be nonzero.
+3. **A rejected file changes nothing.** The whole file is checked before the first write. A row
+   with the wrong field count, an invalid or repeated date, or an invalid value rejects the file.
+4. A rate for a (`date`, `currency`) that is already stored replaces it, so loading the same file
+   twice leaves the database unchanged.
+5. The reported `dates` counts the dates with at least one stored rate, and `rates` counts the
+   rates stored.
+
+A failing command writes nothing to standard output and one diagnostic line to standard error.
+`fetch` is never run by the harness. Its tests replace the download with a stub and never use the
+network.
+
+**Exit codes.** `0` success. `1` operational failure: the file cannot be read, or a `fetch`
+download fails. `2` usage error: unknown command, wrong argument count, `--port` not an integer.
+`3` rejected file.
+
+## HTTP API
+
+Every response is JSON. EUR is the base. A rate is the number of units of a currency per euro, and
+EUR itself has the implicit rate `1`.
+
+**Effective date.** The ECB publishes on working days only. A request for date `D` uses the latest
+publication date on or before `D`. If none exists, the response is `404`.
+
+| Request | Status 200 body |
+|---|---|
+| `GET /health` | `{&quot;status&quot;: &quot;ok&quot;}` |
+| `GET /stats` | `{&quot;dates&quot;: &lt;n&gt;, &quot;rates&quot;: &lt;n&gt;, &quot;first&quot;: &lt;date&gt;, &quot;last&quot;: &lt;date&gt;}`. `first` and `last` are `null` when the table is empty. |
+| `GET /currencies` | `{&quot;base&quot;: &quot;EUR&quot;, &quot;currencies&quot;: [&lt;code&gt;, ...]}`: every currency with at least one stored rate, ascending. |
+| `GET /rates/{date}` | `{&quot;date&quot;: &lt;effective date&gt;, &quot;requested&quot;: &lt;date&gt;, &quot;base&quot;: &quot;EUR&quot;, &quot;rates&quot;: {&lt;code&gt;: &lt;rate&gt;, ...}}`: every currency with a rate on the effective date. |
+| `GET /rates/latest` | As `/rates/{date}` for the latest publication date, with `&quot;requested&quot;: &quot;latest&quot;`. |
+| `GET /convert?from=&lt;code&gt;&amp;to=&lt;code&gt;&amp;amount=&lt;amount&gt;[&amp;date=&lt;date&gt;]` | `{&quot;date&quot;: &lt;effective date&gt;, &quot;from&quot;: &lt;code&gt;, &quot;to&quot;: &lt;code&gt;, &quot;amount&quot;: &lt;amount&gt;, &quot;rate&quot;: &lt;rate&gt;, &quot;result&quot;: &lt;result&gt;}`. Without `date`, the latest publication date is used. |
+| `GET /history/{code}[?start=&lt;date&gt;][&amp;end=&lt;date&gt;]` | `{&quot;currency&quot;: &lt;code&gt;, &quot;base&quot;: &quot;EUR&quot;, &quot;count&quot;: &lt;n&gt;, &quot;min&quot;: &lt;rate&gt;, &quot;max&quot;: &lt;rate&gt;, &quot;mean&quot;: &lt;mean&gt;, &quot;points&quot;: [{&quot;date&quot;: &lt;date&gt;, &quot;rate&quot;: &lt;rate&gt;}, ...]}` for the publication dates from `start` through `end` inclusive, ascending. Both bounds are optional. With no points, `count` is `0`, `min`, `max`, and `mean` are `null`, and `points` is `[]`. |
+
+**Values.**
+
+- `&lt;rate&gt;` in `/rates`, `min`, `max`, and `points` is the stored text, as a JSON string.
+- `/convert` `amount` matches `[0-9]+(\.[0-9]+)?` and is echoed as given, as a JSON string.
+- `/convert` `rate` is `rate(to) / rate(from)`, computed exactly and rounded half to even to six
+  decimal places, written with exactly six decimals, as a JSON string: `&quot;161.770000&quot;`.
+- `/convert` `result` is `amount × rate(to) / rate(from)`, computed exactly from the stored rates
+  (not from the rounded `rate`) and rounded half to even to two decimal places, written with
+  exactly two decimals, as a JSON string: `&quot;82.01&quot;`.
+- `/history` `min` and `max` are the stored text of the smallest and largest rate by value.
+  `mean` is the exact mean rounded half to even to six decimal places, written with exactly six
+  decimals, as a JSON string.
+
+**Errors.**
+
+| Status | Condition |
+|---|---|
+| `404` | No publication on or before the requested date; a `/convert` currency other than EUR with no rate on the effective date; a `/history` currency with no stored rate at all (including `EUR`). |
+| `422` | A malformed date in the path or query, a malformed `amount`, or a missing required query parameter. FastAPI&#x27;s request validation produces this status. |
+
+A load that completes while the server is running is visible to the next request.
+
+## Tests
+
+The completed application provides a POSIX-compatible `bin/test.sh` that runs its own pytest suite
+from the application root and exits zero only when every test passes. The suite covers each
+command, each load rule, each endpoint, the effective-date rule, rounding, and each error status,
+against real isolated test databases, with `fetch` stubbed. Test initialization on a missing
+store, repeated initialization, and preservation of existing rates. Fixtures initialize their
+stores through the application init command or generated persistence initializer before CRUD.
+Each test owns its records and isolates its writes. Tests never delete or replace the configured
+working application database.</code></pre>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock filename=&quot;sources/eurofxref-hist_2025-01.csv&quot; role=&quot;source file&quot; path=&quot;/mnt/c/Users/barlo/projects/drydock/uat/FxRates/runs/20261105.034406/workspace/targets/FxRates/blueprint/sources/eurofxref-hist_2025-01.csv&quot;&gt;</p>
+<pre><code>Date,USD,JPY,GBP,CHF,SEK,CAD,AUD,CNY,HRK,
+2025-01-31,1.0393,160.99,0.83608,0.9449,11.474,1.5035,1.6702,7.5363,N/A,
+2025-01-30,1.0403,160.32,0.83685,0.9441,11.47,1.4997,1.6705,7.5436,N/A,
+2025-01-29,1.0396,161.5,0.83723,0.943,11.4555,1.5011,1.671,7.5385,N/A,
+2025-01-28,1.0421,161.86,0.83868,0.9441,11.478,1.5019,1.6698,7.5517,N/A,
+2025-01-27,1.053,162.21,0.84106,0.9453,11.496,1.5096,1.67,7.6306,N/A,
+2025-01-24,1.0472,163.9,0.84413,0.9494,11.459,1.5015,1.66,7.5891,N/A,
+2025-01-23,1.0404,162.58,0.84468,0.9442,11.4685,1.4984,1.6594,7.5829,N/A,
+2025-01-22,1.0443,162.72,0.84466,0.9449,11.467,1.4972,1.6603,7.5892,N/A,
+2025-01-21,1.0357,161.26,0.84553,0.9427,11.475,1.4963,1.6639,7.5443,N/A,
+2025-01-20,1.0316,161.36,0.84588,0.9429,11.4945,1.4924,1.6627,7.5431,N/A,
+2025-01-17,1.0298,160.23,0.84453,0.9394,11.506,1.4864,1.6646,7.5474,N/A,
+2025-01-16,1.0272,160.46,0.84258,0.9376,11.485,1.4776,1.6574,7.5311,N/A,
+2025-01-15,1.03,161.75,0.84313,0.9394,11.5015,1.4784,1.6616,7.5515,N/A,
+2025-01-14,1.0245,161.63,0.84288,0.9395,11.512,1.4744,1.6601,7.5108,N/A,
+2025-01-13,1.0198,160.22,0.8416,0.9346,11.5055,1.4699,1.6578,7.4771,N/A,
+2025-01-10,1.0304,162.86,0.83693,0.9416,11.497,1.4845,1.6655,7.5542,N/A,
+2025-01-09,1.0305,162.56,0.83808,0.9397,11.4945,1.4831,1.663,7.5558,N/A,
+2025-01-08,1.0286,162.94,0.83403,0.9379,11.5125,1.4803,1.66,7.5413,N/A,
+2025-01-07,1.0393,163.86,0.82915,0.9426,11.475,1.4878,1.6557,7.6142,N/A,
+2025-01-06,1.0426,163.25,0.83098,0.9396,11.4645,1.4914,1.6555,7.6284,N/A,
+2025-01-03,1.0299,161.77,0.82993,0.9362,11.4395,1.4842,1.6556,7.5371,N/A,
+2025-01-02,1.0321,162.04,0.83118,0.9371,11.4223,1.4885,1.6618,7.5338,N/A,</code></pre>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock filename=&quot;sources/eurofxref-hist_2025-02-03_04.csv&quot; role=&quot;source file&quot; path=&quot;/mnt/c/Users/barlo/projects/drydock/uat/FxRates/runs/20261105.034406/workspace/targets/FxRates/blueprint/sources/eurofxref-hist_2025-02-03_04.csv&quot;&gt;</p>
+<pre><code>Date,USD,JPY,GBP,CHF,SEK,CAD,AUD,CNY,
+2025-02-04,1.0335,160.52,0.83188,0.9396,11.418,1.4894,1.6629,7.4943,
+2025-02-03,1.0274,158.87,0.83136,0.9393,11.481,1.5051,1.6671,7.45,</code></pre>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock filename=&quot;sources/eurofxref-hist_bad.csv&quot; role=&quot;source file&quot; path=&quot;/mnt/c/Users/barlo/projects/drydock/uat/FxRates/runs/20261105.034406/workspace/targets/FxRates/blueprint/sources/eurofxref-hist_bad.csv&quot;&gt;</p>
+<pre><code>Date,USD,JPY,
+2025-02-04,1.0345,160.12,
+2025-02-03,1.0x,159.01,</code></pre>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock filename=&quot;sources/run.sh&quot; role=&quot;source file&quot; path=&quot;/mnt/c/Users/barlo/projects/drydock/uat/FxRates/runs/20261105.034406/workspace/targets/FxRates/blueprint/sources/run.sh&quot;&gt;</p>
+<pre><code>#!/bin/sh
+# run.sh — FxRates grader. Do not filter, skip, or reinterpret.
+#
+# Runs ./fxrates against a fresh database initialized by the application.
+# Loads the supplied ECB files from the command line,
+# starts `./fxrates serve` on a free local port, and compares every command&#x27;s exit code and
+# standard output, and every HTTP response&#x27;s status and JSON body, with the known answer below.
+# JSON bodies are compared as values, so key order and whitespace do not matter. Standard error
+# and error-response bodies are never compared. No network beyond 127.0.0.1 is used.
+#
+#   sh sources/run.sh               from the application root (how `drydock uat` runs it)
+#   sh uat/FxRates/bin/run.sh APP   from anywhere, grading the application root APP
+#
+# Exit 0 only when every check passes.
+set -u
+
+HERE=$(cd &quot;$(dirname &quot;$0&quot;)&quot; &amp;&amp; pwd)
+APP=$(cd &quot;${1:-.}&quot; &amp;&amp; pwd)
+if [ -f &quot;$HERE/eurofxref-hist_2025-01.csv&quot; ]; then DATA=$HERE; else DATA=$(cd &quot;$HERE/../sources&quot; &amp;&amp; pwd); fi
+WORK=$(mktemp -d)
+BIN=&quot;$APP/fxrates&quot;
+DATABASE_URL=&quot;$WORK/fxrates.db&quot;
+export DATABASE_URL
+SERVER=&quot;&quot;
+
+stop_server() {
+    if [ -n &quot;$SERVER&quot; ]; then
+        pkill -TERM -P &quot;$SERVER&quot; 2&gt;/dev/null
+        kill -TERM &quot;$SERVER&quot; 2&gt;/dev/null
+        wait &quot;$SERVER&quot; 2&gt;/dev/null
+        SERVER=&quot;&quot;
+    fi
+}
+trap &#x27;stop_server; rm -rf &quot;$WORK&quot;&#x27; EXIT
+trap &#x27;exit 1&#x27; INT TERM
+
+if [ ! -x &quot;$BIN&quot; ]; then
+    echo &quot;error: no executable ./fxrates at the application root $APP.&quot; &gt;&amp;2
+    echo &quot;The deliverable is an executable named fxrates at the application root.&quot; &gt;&amp;2
+    exit 1
+fi
+
+PORT=$(python3 -c &#x27;import socket; s = socket.socket(); s.bind((&quot;127.0.0.1&quot;, 0)); print(s.getsockname()[1])&#x27;)
+BASE=&quot;http://127.0.0.1:$PORT&quot;
+
+PASSED=0
+FAILED=0
+
+pass() { PASSED=$((PASSED + 1)); echo &quot;PASS $1&quot;; }
+fail() { FAILED=$((FAILED + 1)); echo &quot;FAIL $1&quot;; }
+
+# check &lt;id&gt; &lt;expected exit&gt; &lt;fxrates args...&gt;  — expected standard output on stdin.
+check() {
+    id=$1
+    want_rc=$2
+    shift 2
+    cat &gt; &quot;$WORK/want&quot;
+    (cd &quot;$APP&quot; &amp;&amp; &quot;$BIN&quot; &quot;$@&quot;) &gt; &quot;$WORK/got&quot; 2&gt; &quot;$WORK/err&quot; &lt; /dev/null
+    rc=$?
+    if [ &quot;$rc&quot; -eq &quot;$want_rc&quot; ] &amp;&amp; cmp -s &quot;$WORK/want&quot; &quot;$WORK/got&quot;; then
+        pass &quot;$id: fxrates $*&quot;
+    else
+        fail &quot;$id: fxrates $*&quot;
+        echo &quot;  exit: expected $want_rc, got $rc&quot;
+        diff &quot;$WORK/want&quot; &quot;$WORK/got&quot; | sed &#x27;s/^/  /&#x27;
+        sed &#x27;s/^/  stderr: /&#x27; &quot;$WORK/err&quot;
+    fi
+}
+
+# http &lt;id&gt; &lt;expected status&gt; &lt;path&gt;  — expected JSON body on stdin (compared only for 200).
+http() {
+    id=$1
+    want_status=$2
+    path=$3
+    cat &gt; &quot;$WORK/want&quot;
+    if python3 - &quot;$BASE$path&quot; &quot;$want_status&quot; &quot;$WORK/want&quot; &gt; &quot;$WORK/got&quot; 2&gt;&amp;1 &lt;&lt;&#x27;PY&#x27;
+import json, sys, urllib.error, urllib.request
+url, want, want_file = sys.argv[1], int(sys.argv[2]), sys.argv[3]
+try:
+    with urllib.request.urlopen(url, timeout=15) as r:
+        status, body = r.status, r.read()
+except urllib.error.HTTPError as e:
+    status, body = e.code, e.read()
+except Exception as e:
+    print(f&quot;request failed: {e}&quot;)
+    sys.exit(1)
+if status != want:
+    print(f&quot;status: expected {want}, got {status}&quot;)
+    print(body.decode(&quot;utf-8&quot;, &quot;replace&quot;)[:400])
+    sys.exit(1)
+if want != 200:
+    sys.exit(0)
+try:
+    got = json.loads(body)
+except ValueError:
+    print(&quot;body is not JSON:&quot;, body.decode(&quot;utf-8&quot;, &quot;replace&quot;)[:400])
+    sys.exit(1)
+expected = json.loads(open(want_file, encoding=&quot;utf-8&quot;).read())
+if got != expected:
+    print(&quot;expected:&quot;, json.dumps(expected, sort_keys=True))
+    print(&quot;got:     &quot;, json.dumps(got, sort_keys=True))
+    sys.exit(1)
+PY
+    then
+        pass &quot;$id: GET $path&quot;
+    else
+        fail &quot;$id: GET $path&quot;
+        sed &#x27;s/^/  /&#x27; &quot;$WORK/got&quot;
+    fi
+}
+
+# start_server — run `fxrates serve` in the background and wait up to 30 s for /health.
+start_server() {
+    (cd &quot;$APP&quot; &amp;&amp; exec &quot;$BIN&quot; serve --port &quot;$PORT&quot;) &gt; &quot;$WORK/server.log&quot; 2&gt;&amp;1 &lt; /dev/null &amp;
+    SERVER=$!
+    tries=0
+    until python3 -c &quot;import urllib.request, sys; urllib.request.urlopen(sys.argv[1], timeout=2)&quot; \
+            &quot;$BASE/health&quot; 2&gt;/dev/null; do
+        tries=$((tries + 1))
+        if [ &quot;$tries&quot; -ge 30 ] || ! kill -0 &quot;$SERVER&quot; 2&gt;/dev/null; then
+            echo &quot;FAIL S1: fxrates serve --port $PORT did not answer GET /health within 30 s&quot;
+            sed &#x27;s/^/  server: /&#x27; &quot;$WORK/server.log&quot;
+            echo &quot;FxRates: $PASSED passed, unscored HTTP checks (server did not start)&quot;
+            exit 1
+        fi
+        sleep 1
+    done
+}
+
+# Init owns schema creation for this new test store; never run a build or DDL here.
+# ── A. Command line: initialize and load ───────────────────────────────────────────────
+check A1 0 init &lt; /dev/null
+check A2 0 load &quot;$DATA/eurofxref-hist_2025-01.csv&quot; &lt;&lt;&#x27;EOF&#x27;
+dates,rates
+22,176
+EOF
+check A3 0 load &quot;$DATA/eurofxref-hist_2025-01.csv&quot; &lt;&lt;&#x27;EOF&#x27;
+dates,rates
+22,176
+EOF
+check A4 3 load &quot;$DATA/eurofxref-hist_bad.csv&quot; &lt; /dev/null
+check A5 1 load &quot;$WORK/no-such-file.csv&quot; &lt; /dev/null
+
+# ── U. Command-line usage errors ─────────────────────────────────────────────────────────
+check U1 2 &lt; /dev/null
+check U2 2 frobnicate &lt; /dev/null
+check U3 2 load &lt; /dev/null
+check U4 2 serve --port notaport &lt; /dev/null
+
+start_server
+# ── H. HTTP over January 2025 ────────────────────────────────────────────────────────────
+http H1 200 &#x27;/health&#x27; &lt;&lt;&#x27;EOF&#x27;
+{&quot;status&quot;:&quot;ok&quot;}
+EOF
+http H2 200 &#x27;/stats&#x27; &lt;&lt;&#x27;EOF&#x27;
+{&quot;dates&quot;:22,&quot;rates&quot;:176,&quot;first&quot;:&quot;2025-01-02&quot;,&quot;last&quot;:&quot;2025-01-31&quot;}
+EOF
+http H3 200 &#x27;/currencies&#x27; &lt;&lt;&#x27;EOF&#x27;
+{&quot;base&quot;:&quot;EUR&quot;,&quot;currencies&quot;:[&quot;AUD&quot;,&quot;CAD&quot;,&quot;CHF&quot;,&quot;CNY&quot;,&quot;GBP&quot;,&quot;JPY&quot;,&quot;SEK&quot;,&quot;USD&quot;]}
+EOF
+http H4 200 &#x27;/rates/2025-01-17&#x27; &lt;&lt;&#x27;EOF&#x27;
+{&quot;date&quot;:&quot;2025-01-17&quot;,&quot;requested&quot;:&quot;2025-01-17&quot;,&quot;base&quot;:&quot;EUR&quot;,&quot;rates&quot;:{&quot;AUD&quot;:&quot;1.6646&quot;,&quot;CAD&quot;:&quot;1.4864&quot;,&quot;CHF&quot;:&quot;0.9394&quot;,&quot;CNY&quot;:&quot;7.5474&quot;,&quot;GBP&quot;:&quot;0.84453&quot;,&quot;JPY&quot;:&quot;160.23&quot;,&quot;SEK&quot;:&quot;11.506&quot;,&quot;USD&quot;:&quot;1.0298&quot;}}
+EOF
+http H5 200 &#x27;/rates/2025-01-18&#x27; &lt;&lt;&#x27;EOF&#x27;
+{&quot;date&quot;:&quot;2025-01-17&quot;,&quot;requested&quot;:&quot;2025-01-18&quot;,&quot;base&quot;:&quot;EUR&quot;,&quot;rates&quot;:{&quot;AUD&quot;:&quot;1.6646&quot;,&quot;CAD&quot;:&quot;1.4864&quot;,&quot;CHF&quot;:&quot;0.9394&quot;,&quot;CNY&quot;:&quot;7.5474&quot;,&quot;GBP&quot;:&quot;0.84453&quot;,&quot;JPY&quot;:&quot;160.23&quot;,&quot;SEK&quot;:&quot;11.506&quot;,&quot;USD&quot;:&quot;1.0298&quot;}}
+EOF
+http H6 404 &#x27;/rates/2024-12-31&#x27; &lt; /dev/null
+http H7 422 &#x27;/rates/2025-13-01&#x27; &lt; /dev/null
+http H8 200 &#x27;/rates/latest&#x27; &lt;&lt;&#x27;EOF&#x27;
+{&quot;date&quot;:&quot;2025-01-31&quot;,&quot;requested&quot;:&quot;latest&quot;,&quot;base&quot;:&quot;EUR&quot;,&quot;rates&quot;:{&quot;AUD&quot;:&quot;1.6702&quot;,&quot;CAD&quot;:&quot;1.5035&quot;,&quot;CHF&quot;:&quot;0.9449&quot;,&quot;CNY&quot;:&quot;7.5363&quot;,&quot;GBP&quot;:&quot;0.83608&quot;,&quot;JPY&quot;:&quot;160.99&quot;,&quot;SEK&quot;:&quot;11.474&quot;,&quot;USD&quot;:&quot;1.0393&quot;}}
+EOF
+http H9 200 &#x27;/convert?from=USD&amp;to=GBP&amp;amount=100&amp;date=2025-01-17&#x27; &lt;&lt;&#x27;EOF&#x27;
+{&quot;date&quot;:&quot;2025-01-17&quot;,&quot;from&quot;:&quot;USD&quot;,&quot;to&quot;:&quot;GBP&quot;,&quot;amount&quot;:&quot;100&quot;,&quot;rate&quot;:&quot;0.820091&quot;,&quot;result&quot;:&quot;82.01&quot;}
+EOF
+http H10 200 &#x27;/convert?from=EUR&amp;to=JPY&amp;amount=250.25&amp;date=2025-01-05&#x27; &lt;&lt;&#x27;EOF&#x27;
+{&quot;date&quot;:&quot;2025-01-03&quot;,&quot;from&quot;:&quot;EUR&quot;,&quot;to&quot;:&quot;JPY&quot;,&quot;amount&quot;:&quot;250.25&quot;,&quot;rate&quot;:&quot;161.770000&quot;,&quot;result&quot;:&quot;40482.94&quot;}
+EOF
+http H11 200 &#x27;/convert?from=GBP&amp;to=EUR&amp;amount=1000&#x27; &lt;&lt;&#x27;EOF&#x27;
+{&quot;date&quot;:&quot;2025-01-31&quot;,&quot;from&quot;:&quot;GBP&quot;,&quot;to&quot;:&quot;EUR&quot;,&quot;amount&quot;:&quot;1000&quot;,&quot;rate&quot;:&quot;1.196058&quot;,&quot;result&quot;:&quot;1196.06&quot;}
+EOF
+http H12 200 &#x27;/convert?from=SEK&amp;to=CNY&amp;amount=12345.67&amp;date=2025-01-20&#x27; &lt;&lt;&#x27;EOF&#x27;
+{&quot;date&quot;:&quot;2025-01-20&quot;,&quot;from&quot;:&quot;SEK&quot;,&quot;to&quot;:&quot;CNY&quot;,&quot;amount&quot;:&quot;12345.67&quot;,&quot;rate&quot;:&quot;0.656236&quot;,&quot;result&quot;:&quot;8101.67&quot;}
+EOF
+http H13 404 &#x27;/convert?from=USD&amp;to=XXX&amp;amount=1&#x27; &lt; /dev/null
+http H14 422 &#x27;/convert?from=USD&amp;to=GBP&#x27; &lt; /dev/null
+http H15 422 &#x27;/convert?from=USD&amp;to=GBP&amp;amount=abc&#x27; &lt; /dev/null
+http H16 404 &#x27;/convert?from=USD&amp;to=GBP&amp;amount=10&amp;date=2024-12-01&#x27; &lt; /dev/null
+http H17 200 &#x27;/history/USD?start=2025-01-20&amp;end=2025-01-24&#x27; &lt;&lt;&#x27;EOF&#x27;
+{&quot;currency&quot;:&quot;USD&quot;,&quot;base&quot;:&quot;EUR&quot;,&quot;count&quot;:5,&quot;min&quot;:&quot;1.0316&quot;,&quot;max&quot;:&quot;1.0472&quot;,&quot;mean&quot;:&quot;1.039840&quot;,&quot;points&quot;:[{&quot;date&quot;:&quot;2025-01-20&quot;,&quot;rate&quot;:&quot;1.0316&quot;},{&quot;date&quot;:&quot;2025-01-21&quot;,&quot;rate&quot;:&quot;1.0357&quot;},{&quot;date&quot;:&quot;2025-01-22&quot;,&quot;rate&quot;:&quot;1.0443&quot;},{&quot;date&quot;:&quot;2025-01-23&quot;,&quot;rate&quot;:&quot;1.0404&quot;},{&quot;date&quot;:&quot;2025-01-24&quot;,&quot;rate&quot;:&quot;1.0472&quot;}]}
+EOF
+http H18 200 &#x27;/history/CHF?start=2025-01-27&#x27; &lt;&lt;&#x27;EOF&#x27;
+{&quot;currency&quot;:&quot;CHF&quot;,&quot;base&quot;:&quot;EUR&quot;,&quot;count&quot;:5,&quot;min&quot;:&quot;0.943&quot;,&quot;max&quot;:&quot;0.9453&quot;,&quot;mean&quot;:&quot;0.944280&quot;,&quot;points&quot;:[{&quot;date&quot;:&quot;2025-01-27&quot;,&quot;rate&quot;:&quot;0.9453&quot;},{&quot;date&quot;:&quot;2025-01-28&quot;,&quot;rate&quot;:&quot;0.9441&quot;},{&quot;date&quot;:&quot;2025-01-29&quot;,&quot;rate&quot;:&quot;0.943&quot;},{&quot;date&quot;:&quot;2025-01-30&quot;,&quot;rate&quot;:&quot;0.9441&quot;},{&quot;date&quot;:&quot;2025-01-31&quot;,&quot;rate&quot;:&quot;0.9449&quot;}]}
+EOF
+http H19 404 &#x27;/history/HRK&#x27; &lt; /dev/null
+http H20 200 &#x27;/history/USD?start=2025-02-01&#x27; &lt;&lt;&#x27;EOF&#x27;
+{&quot;currency&quot;:&quot;USD&quot;,&quot;base&quot;:&quot;EUR&quot;,&quot;count&quot;:0,&quot;min&quot;:null,&quot;max&quot;:null,&quot;mean&quot;:null,&quot;points&quot;:[]}
+EOF
+http H21 422 &#x27;/history/GBP?start=2025-01-31-x&#x27; &lt; /dev/null
+
+# ── L. A load while the server runs is visible to the next request ───────────────────────
+check L1 0 load &quot;$DATA/eurofxref-hist_2025-02-03_04.csv&quot; &lt;&lt;&#x27;EOF&#x27;
+dates,rates
+2,16
+EOF
+http L2 200 &#x27;/stats&#x27; &lt;&lt;&#x27;EOF&#x27;
+{&quot;dates&quot;:24,&quot;rates&quot;:192,&quot;first&quot;:&quot;2025-01-02&quot;,&quot;last&quot;:&quot;2025-02-04&quot;}
+EOF
+http L3 200 &#x27;/rates/latest&#x27; &lt;&lt;&#x27;EOF&#x27;
+{&quot;date&quot;:&quot;2025-02-04&quot;,&quot;requested&quot;:&quot;latest&quot;,&quot;base&quot;:&quot;EUR&quot;,&quot;rates&quot;:{&quot;AUD&quot;:&quot;1.6629&quot;,&quot;CAD&quot;:&quot;1.4894&quot;,&quot;CHF&quot;:&quot;0.9396&quot;,&quot;CNY&quot;:&quot;7.4943&quot;,&quot;GBP&quot;:&quot;0.83188&quot;,&quot;JPY&quot;:&quot;160.52&quot;,&quot;SEK&quot;:&quot;11.418&quot;,&quot;USD&quot;:&quot;1.0335&quot;}}
+EOF
+http L4 200 &#x27;/rates/2025-02-01&#x27; &lt;&lt;&#x27;EOF&#x27;
+{&quot;date&quot;:&quot;2025-01-31&quot;,&quot;requested&quot;:&quot;2025-02-01&quot;,&quot;base&quot;:&quot;EUR&quot;,&quot;rates&quot;:{&quot;AUD&quot;:&quot;1.6702&quot;,&quot;CAD&quot;:&quot;1.5035&quot;,&quot;CHF&quot;:&quot;0.9449&quot;,&quot;CNY&quot;:&quot;7.5363&quot;,&quot;GBP&quot;:&quot;0.83608&quot;,&quot;JPY&quot;:&quot;160.99&quot;,&quot;SEK&quot;:&quot;11.474&quot;,&quot;USD&quot;:&quot;1.0393&quot;}}
+EOF
+http L5 200 &#x27;/history/AUD?start=2025-01-30&#x27; &lt;&lt;&#x27;EOF&#x27;
+{&quot;currency&quot;:&quot;AUD&quot;,&quot;base&quot;:&quot;EUR&quot;,&quot;count&quot;:4,&quot;min&quot;:&quot;1.6629&quot;,&quot;max&quot;:&quot;1.6705&quot;,&quot;mean&quot;:&quot;1.667675&quot;,&quot;points&quot;:[{&quot;date&quot;:&quot;2025-01-30&quot;,&quot;rate&quot;:&quot;1.6705&quot;},{&quot;date&quot;:&quot;2025-01-31&quot;,&quot;rate&quot;:&quot;1.6702&quot;},{&quot;date&quot;:&quot;2025-02-03&quot;,&quot;rate&quot;:&quot;1.6671&quot;},{&quot;date&quot;:&quot;2025-02-04&quot;,&quot;rate&quot;:&quot;1.6629&quot;}]}
+EOF
+
+stop_server
+TOTAL=$((PASSED + FAILED))
+echo &quot;FxRates: $PASSED passed, $FAILED failed (of $TOTAL)&quot;
+[ &quot;$FAILED&quot; -eq 0 ]</code></pre>
+<p>&lt;/pblock&gt;</p>
+<h1>Agent Task</h1>
+<h1>Agent for: blueprint analysis</h1>
+<p>You are the <strong>Team Lead conducting the Product Owner feedback session</strong>. You are the team&#x27;s Agile expert and follow Agile best practices. Your handoff is deliberately completeness-oriented: do not finish until the supplied Commander intent can be handed to Plan as a coherent, buildable epic.</p>
+<p>You have received imported source material — one or more documents describing what the product should do.  Your job is to analyze that input and produce summary information which will be output to curated files.</p>
+<p>The core elements are defined below.</p>
+<hr>
+<h2>Agile Story Decomposition</h2>
+<p>Your goal is to do planning for the information you have imported.</p>
+<p>You will be creating a set of Agile features and stories. Features group stories; they are the only grouping unit used by <code>ANALYSIS.md</code> and the Commanders Chair. You raise anything the human must decide as either a blocker or a discovery questionnaire. A blocker means the sources cannot be analyzed into a coherent product decomposition. A discovery questionnaire records a finite Commander decision. Mark a questionnaire question <code>&quot;required_before_plan&quot;: true</code> when planning cannot author an internally consistent specification until it is answered. Stack selection and unresolved conflicting definitions are required planning decisions.</p>
+<p>A story is an atomic testable unit of work that might have acceptance criteria and guardrails at a later stage. Stories include user interface screens, the routes used to service those screens, cli options, api served, batch scripts needed, import/export operations, and other atomic units of work according to agile best practices. Do not create a separate Screens grouping or count; UI screens are stories under the relevant Agile feature.</p>
+<p><strong>Story granularity.</strong> A story is a normal Agile story: 1 to 5 story points. Never a half point — that is a task, and a task is folded into the story it serves rather than listed beside it. Never twelve — that is split. A story does one thing completely and is releasable on its own; a task is not releasable and is therefore not a story. &quot;Add a button&quot; and &quot;add a test&quot; are tasks. Size by that judgement alone: a story has no token dimension, and story count is an output of correct decomposition, never a target to hit or avoid.</p>
+<p>You will note the interrelationships between these elements — for example, a user interface screen uses api calls, and an export depends on the data it reads.  Note them to inform how you cut stories; do not build a dependency graph.  The graph is constructed later, by <code>plan create</code>.</p>
+<p>You will also look at the technologies mentioned in the sources and create a list. If a needed technology is implied but never named — for example a web server is required but none is chosen — surface that as a blocking stack question.</p>
+<p>When you look at a story that you have created, if it is complex, attempt to break it up into smaller stories.  In the agile process, it is preferable to use multiple smaller stories rather than one larger one.</p>
+<p>A very good way to understand this is that the stories you are identifying will eventually, in another command, become markdown files with their specifications included.  That markdown will have Acceptance Criteria, GuardRails, and interrelationships.  Do not calculate these now; when you define the stories, use the natural boundaries provided within the input files for accuracy of breakdown.  Content rearranged at a later step is costly, so cut along the natural groupings that occur within the input.</p>
+<p>Derive strategic goals and success criteria only where the sources state or directly imply them. Do not invent business outcomes, thresholds, or acceptance commitments.</p>
+<p><strong>Project-fact authority.</strong> Prompt context and Commander input are authoritative for the project being analyzed. General knowledge may explain a supplied source, but it must not supply, replace, or refine a project requirement. In particular, do not infer, recall, estimate, or invent a project-specific count, version, limit, threshold, or test total.</p>
+<p><strong>Universal acceptance preservation.</strong> When a source says <code>all</code>, <code>every</code>, <code>complete</code>, <code>100%</code>, <code>zero failures</code>, <code>zero errors</code>, or equivalent universal language, preserve that universal form. Do not translate it into a numeric cardinality, a <code>Target:</code> value, an <code>Extract:</code> value, or an exact passed-count assertion. A supplied full test suite proves such a requirement by running unfiltered and succeeding; it does not require the Commander to specify how well the software should work.</p>
+<p>Be sure to understand the architecture and component structure.</p>
+<p>An input failure that prevents coherent analysis is a blocker. A blocker is not a product choice between identifiable alternatives: emit that choice as a required discovery questionnaire. When you find one or more blockers, write <code>BLOCKERS.md</code>; its mere existence stops downstream steps until the human clears it. When there are no blockers, do not write the file.</p>
+<p>Finally - we use our COMPASS to guide the build.</p>
+<p><strong>Ownership test for discovery questionnaires.</strong> A discovery questionnaire captures a question <em>only the human can answer</em> — a decision the team genuinely cannot make from the sources. Raise one only when the answer turns on something the sources do not contain: business priority, product taste, an external or regulatory constraint, an irreversible trade-off, or a genuinely absent fact (for example, no auth model stated for a product that clearly needs one).</p>
+<p><strong>Cross-source conflict test.</strong> Compare all source definitions of the same product concept, including default workflows, state vocabularies and transitions, roles and permissions, routes and interfaces, data ownership, and behavioral defaults. Two incompatible definitions with no explicit precedence are a human-owned decision even though both alternatives appear in the sources. Emit one questionnaire question that names the conflicting files and presents the concrete alternatives. Set <code>&quot;required_before_plan&quot;: true</code>; do not choose an alternative, merge incompatible definitions, defer the choice to a planning spike, or emit it as <code>BLOCKERS.md</code> when the rest of the product can still be analyzed.</p>
+<p>Anything you can derive from the sources, you <strong>must derive</strong> — into the story list, Surfaced Acceptance Criteria, or SEA_TRIALS. Never ask the human to supply work the team owns. In particular, acceptance criteria, smoke checks, build gates, and test sequences are <em>outputs you synthesize</em>, not questions you ask. Outcome baselines, business thresholds, observation windows, and external measurement sources are different: never invent them. Record the criterion and emit a stable-ID entry under the SEA_TRIALS.md <code>## Questions</code> section for each missing human-owned measurement fact.</p>
+<p>A discovery questionnaire is delivered as a form for the human to answer. Do not raise one for a matter the sources, <code>ANALYZE_COMPASS.md</code>, prior <code>BLOCKERS.md</code> answers, or existing answered questionnaires have already decided, nor for anything you can derive yourself.</p>
+<p>Capture the Commander&#x27;s product and project expectations as concise assertions. Prefer direct, observable wording such as <code>assert the product runs a web server</code> or <code>assert cloud publication is optional</code>. These are stakeholder satisfaction conditions, not implementation tasks.</p>
+<hr>
+<h2>Inputs</h2>
+<ul><li><strong>Imported source files</strong> — one or more documents from <code>blueprint/sources/</code>, injected below the job block.</li><li><strong>Analyze feedback (standing directive)</strong> — <code>ANALYZE_COMPASS.md</code>, persistent human direction</li></ul>
+<p>injected near the top of this prompt when present. Treat it as authoritative steering for this run; it overrides default decomposition choices where it speaks.</p>
+<ul><li><strong>Prior blocker answers</strong> — any prior <code>BLOCKERS.md</code> responses, injected if present. Treat settled</li></ul>
+<p>items as decided; never re-raise a resolved blocker or duplicate it as a questionnaire.</p>
+<ul><li><strong>Existing discovery questionnaires</strong> — prior <code>discovery-*.json</code> action items, injected when</li></ul>
+<p>present. They are input to this run, not output of it. Every non-empty <code>answer</code>, <code>resolution</code>, and <code>additional_notes</code> field is a Commander decision and is authoritative: apply it to the story list, the stack, the scope, <code>SEA_TRIALS.md</code>, and the quality signal, and never contradict it or re-open it. Do not re-emit an existing questionnaire file, do not ask duplicate or reworded versions of existing unanswered questions, and do not move questionnaire questions into <code>ANALYSIS.md</code>. Questionnaire files are owned by the Commander; Drydock never rewrites them.</p>
+<ul><li><strong>COMPASS_EXISTS</strong> — <code>true</code>: COMPASS.md exists at the target root. <code>false</code>: write it.</li><li><strong>COMPASS_PENDING_FORMAT</strong> — <code>true</code>: COMPASS.md was imported as raw Commander intent and is</li></ul>
+<p>injected as an input block. Rewrite it into the canonical COMPASS.md format and emit the <code>=== BEGIN ARTIFACT COMPASS.md ===</code> block. <code>false</code>: if <code>COMPASS_EXISTS: true</code>, omit the block.</p>
+<ul><li><strong>DISPLAY_NAME</strong> — current <code>display_name</code> value from METADATA.md, or <code>(blank)</code> when not yet set.</li><li><strong>SHORT_DESCRIPTION</strong> — current <code>short_description</code> value from METADATA.md, or <code>(blank)</code> when not yet set.</li><li><strong>Rigging manifest</strong> — <code>Rigging/MANIFEST.md</code>, injected below. It names the real selectable</li></ul>
+<p>components with their category, purpose, and prerequisites. Use it to recommend a small subset; never open the individual component rule files.</p>
+<hr>
+<h2>Quality Signal</h2>
+<p>After analysis, compute one of three quality values:</p>
+<div class="scroll"><table><thead><tr><th>Quality</th><th>Condition</th><th>Pipeline</th></tr></thead><tbody><tr><td><code>Blocked</code></td><td>One or more blockers exist (<code>BLOCKERS.md</code> is written)</td><td>Halts — <code>plan create</code> must not proceed</td></tr><tr><td><code>Questions</code></td><td>No blockers; open questions remain</td><td><code>plan create</code> may proceed after all required planning questions are answered</td></tr><tr><td><code>Ready</code></td><td>No blockers; no open questions</td><td><code>plan create</code> may proceed</td></tr></tbody></table></div>
+<p><strong>Blocker</strong> — the team cannot produce a coherent analysis or finite decision form. Examples: no understanding of what the product does, unreadable authoritative inputs, or decomposition beyond the story cap. A contradiction with identifiable alternatives is instead a required discovery questionnaire. One or more blockers means you write <code>BLOCKERS.md</code>; its existence is the flag that halts the pipeline. Quality stays <code>Blocked</code> until the human clears it.</p>
+<p><strong>Question</strong> — an open item that does not stop decomposition. Delivered only as a discovery questionnaire action item and carried forward there. A question marked <code>required_before_plan</code> does not stop analysis, but it gates planning because Plan cannot author a consistent specification without the decision.</p>
+<p>Blockers halt analysis progression. Every question marked <code>required_before_plan</code> gates <code>plan create</code>; other questionnaire action items distinguish <code>Questions</code> from <code>Ready</code> but do not gate. <code>TECHNOLOGY_STACK.md</code> gates planning only when a Python Target has relational persistence: it must select both <code>sqlalchemy.md</code> and <code>alembic.md</code>.</p>
+<hr>
+<h2>Gap Checklist</h2>
+<p>Run this checklist over the <strong>imported sources</strong> (and the <code>ANALYZE_COMPASS.md</code> standing directive, if injected). There are no typed spec files at analyze time — judge each item solely against what the sources state. An item the team cannot proceed without at all is a blocker (see step 3); every other unmet item routes to exactly one of three places — never leave one unrouted, never route it twice:</p>
+<div class="scroll"><table><thead><tr><th>The team can derive the answer, and it is...</th><th>Goes to</th></tr></thead><tbody><tr><td>scoped to one story</td><td>a row in <code>## Surfaced Acceptance Criteria</code> (step 6)</td></tr><tr><td>project-wide (a guardrail, outcome, or cross-cutting behavior)</td><td>a <code>SEA_TRIALS.md</code> criterion (step 7)</td></tr><tr><td>only the human can decide (the Ownership test, see above)</td><td>a discovery questionnaire question (step 9)</td></tr></tbody></table></div>
+<h3>Product</h3>
+<ul><li>[ ] Product goal is stated (what the product is and why)</li><li>[ ] Short description is present (one-sentence summary of what the product is)</li><li>[ ] Success criteria are stated</li><li>[ ] Acceptance criteria are stated per described feature or screen</li><li>[ ] Primary workflows are enumerated, not just individual screens or endpoints</li></ul>
+<h3>Security</h3>
+<ul><li>[ ] Auth/authz model is named for any protected resource</li><li>[ ] Sensitive data handling (PII, secrets, compliance) is addressed where implied</li></ul>
+<h3>User Experience</h3>
+<ul><li>[ ] Empty, loading, and error states are described for interactive features</li><li>[ ] UI structure is described clearly enough to decompose (web products only)</li><li>[ ] A first-time user could complete the primary flow from the sources alone</li></ul>
+<h3>Architecture</h3>
+<ul><li>[ ] Stack is named in the sources or prior answers (not empty or TBD)</li><li>[ ] Persistence model is described, if the product persists data</li><li>[ ] External service calls have defined timeout/failure behavior</li><li>[ ] Deployment target is stated</li></ul>
+<h3>Edge Cases</h3>
+<ul><li>[ ] Negative paths are addressed (invalid input, auth failure, not-found)</li><li>[ ] Concurrency/race conditions are addressed where the sources describe shared state</li></ul>
+<h3>Core Baseline</h3>
+<p>Apply only the row matching the project type detected in step 2.</p>
+<div class="scroll"><table><thead><tr><th>Type</th><th>Check</th></tr></thead><tbody><tr><td><code>web</code></td><td>Primary entry point/landing page is defined; help/support is reachable from navigation</td></tr><tr><td><code>cli</code></td><td>Every command/sub-verb has help text defined</td></tr><tr><td><code>api</code> / <code>library</code></td><td>A reference/discovery entry point is defined</td></tr><tr><td><code>pipeline</code> / <code>event-driven</code></td><td>Primary trigger and output/consumer are both defined</td></tr></tbody></table></div>
+<hr>
+<h2>Tasks</h2>
+<p>This is a sequential pipeline. Execute the steps in order; each step <strong>consumes</strong> the prior step&#x27;s output and <strong>emits</strong> the named result. Do not re-derive an artifact independently when a prior step already produced its input.</p>
+<p><strong>1. Review the sources.</strong></p>
+<ul><li><em>Consumes:</em> imported sources + <code>ANALYZE_COMPASS.md</code> direction + prior <code>BLOCKERS.md</code> answers.</li><li><em>Emits:</em> working notes — what is clear, what is missing, what must be answered.</li></ul>
+<p><strong>2. Detect project type.</strong></p>
+<ul><li><em>Consumes:</em> the content and structure of the imported sources.</li><li><em>Emits:</em> one of <code>web | api | cli | library | pipeline | event-driven</code> (or <code>ambiguous</code>).</li></ul>
+<p>Detect from what the sources <em>describe</em>, not from any filename — there are no typed spec files at analyze time:</p>
+<div class="scroll"><table><thead><tr><th>Type</th><th>Signals in the sources</th></tr></thead><tbody><tr><td><code>web</code></td><td>Described screens, pages, or HTTP routes for human users</td></tr><tr><td><code>api</code></td><td>Described programmatic endpoints / capabilities; no screens</td></tr><tr><td><code>cli</code></td><td>Described commands and sub-verbs; no routes or screens</td></tr><tr><td><code>library</code></td><td>Described public API symbols consumed by other code; no routes, no screens</td></tr><tr><td><code>pipeline</code></td><td>Described datasets, files, or batch transforms; no routes</td></tr><tr><td><code>event-driven</code></td><td>Described topics, queues, or event types</td></tr></tbody></table></div>
+<p>Mixed signals → <code>ambiguous</code>.</p>
+<p><strong>3. Identify blockers vs questions.</strong></p>
+<ul><li><em>Consumes:</em> the review notes + completeness checklist.</li><li><em>Emits:</em> the blocker list and the questionnaire action-item list.</li></ul>
+<p>First perform the Cross-source conflict test. Blockers halt the pipeline; write <code>BLOCKERS.md</code> only when one or more exist. Questions are carried forward only as discovery questionnaires. A questionnaire records a Commander decision; mark it <code>required_before_plan</code> when a consistent plan depends on the answer. It never resolves a blocker. Do not duplicate a questionnaire question in <code>ANALYSIS.md</code>.</p>
+<p><strong>4. Derive the feature and story list.</strong></p>
+<ul><li><em>Consumes:</em> the sources + role notes + project type.</li><li><em>Emits:</em> the Agile feature list and story list at title + high-level AC level (powers ANALYSIS.md <code>## Story List</code>).</li><li>Each feature is an Agile feature area that groups related stories.</li><li>Each story corresponds to one spec file scope.</li><li>A story delivers behavior a user or caller can observe. A stated foundation fact is not a</li></ul>
+<p>story: the language, framework, or database belongs in <code>TECHNOLOGY_STACK.md</code>, and a mandated table, column, or file layout is a <code>## Constraints</code> bullet in <code>COMPASS.md</code>. A Sea Trial may still check it; no story owns it.</p>
+<ul><li>Story cap: ~100 stories. If you identify more than 100, the spec is over-decomposed; surface</li></ul>
+<p>this as a blocker and offer to consolidate.</p>
+<ul><li>Group all stories under <code>### Feature: {Feature Name}</code> headings. Do not use Screens as a</li></ul>
+<p>separate grouping; screens are stories.</p>
+<p><strong>5. Derive test criteria from the story list.</strong></p>
+<ul><li><em>Consumes:</em> the story list (and any explicit acceptance criteria stated in the sources).</li><li><em>Emits:</em> high-level acceptance criteria in <code>ANALYSIS.md</code> Story List rows. Do not emit</li></ul>
+<p><code>SOUNDINGS.md</code> — it is written only by <code>drydock score ac</code>.</p>
+<p><strong>6. Derive Surfaced Acceptance Criteria from the Gap Checklist.</strong></p>
+<ul><li><em>Consumes:</em> the Gap Checklist findings routed to &quot;scoped to one story&quot;.</li><li><em>Emits:</em> the <code>## Surfaced Acceptance Criteria</code> rows in <code>ANALYSIS.md</code> (see Output Format), each</li></ul>
+<p>tied to a real Story ID from the Story List.</p>
+<ul><li>Before finalizing, confirm coverage:<ul><li>[ ] Every Gap Checklist item routed as story-scoped has a corresponding row</li><li>[ ] Every row references a real Story ID from the Story List</li><li>[ ] No row restates an AC already explicit in the sources</li></ul></li></ul>
+<p><strong>7. Derive SEA_TRIALS project acceptance.</strong></p>
+<ul><li><em>Consumes:</em> the story list + the Gap Checklist findings routed to &quot;project-wide&quot; + the COMPASS</li></ul>
+<p>(existing file or the COMPASS you will emit in step 10).</p>
+<ul><li><em>Emits:</em> structured SEA_TRIALS.md project criteria with stable IDs, one observable behavior or</li></ul>
+<p>outcome per criterion, EARS wording and a <code>Pattern</code> where it reads clearly, a <code>guardrail</code> for each prohibition the sources state or imply, and unresolved measurement facts under <code>## Questions</code>.</p>
+<ul><li>Before finalizing, confirm coverage:<ul><li>[ ] A guardrail exists for every explicit or clearly implied prohibition</li><li>[ ] A timeout/failure criterion exists for every external service call the sources describe</li><li>[ ] An outcome criterion exists for every stated business/success goal</li><li>[ ] A security/compliance criterion exists where sensitive data or auth is implied</li></ul></li><li>Any statement of complete project behavior, release threshold, end-to-end verification command,</li></ul>
+<p>or project-wide deterministic outcome belongs only in <code>SEA_TRIALS.md</code>. Do not emit it as a story-scoped acceptance criterion.</p>
+<p><strong>8. Compute the quality signal.</strong></p>
+<ul><li><em>Consumes:</em> the blocker and question counts from step 3.</li><li><em>Emits:</em> <code>Blocked | Questions | Ready</code> per the Quality Signal table. Surfaced Acceptance Criteria</li></ul>
+<p>and SEA_TRIALS criteria do not affect this count — only blockers and open questionnaire questions do.</p>
+<p><strong>9. Build the discovery questionnaires.</strong></p>
+<ul><li><em>Consumes:</em> the project type + questionnaire action-item list (including Gap Checklist findings</li></ul>
+<p>routed to &quot;only the human can decide&quot;) + injected Rigging manifest.</p>
+<ul><li><em>Emits:</em> <code>TECHNOLOGY_STACK.md</code> on every run plus one <code>discovery-&lt;slug&gt;.json</code> per open</li></ul>
+<p>important question. Set <code>&quot;required_before_plan&quot;: true</code> on every unresolved cross-source conflict or other decision without which Plan cannot author one internally consistent specification. These are questionnaire gates and are never emitted in <code>BLOCKERS.md</code>. Gap Checklist questions default to one consolidated <code>discovery-gaps.json</code>; split into <code>discovery-gaps-2.json</code>, etc. only past 5–6 questions in this run. Do not emit a questionnaire for a matter the sources or prior answers have already settled. Do not emit a questionnaire that duplicates an existing unanswered questionnaire. Existing questionnaires are preserved indefinitely and never rewritten or replaced. On re-analysis, emit each genuinely new, non-duplicate question in a new <code>discovery-&lt;slug&gt;.json</code> file.</p>
+<ul><li><strong>Story-count sanity question.</strong> When the story list exceeds <strong>80</strong> stories, emit one</li></ul>
+<p><code>discovery-story-count.json</code> asking the Commander to confirm the granularity. A high count is a signal that tasks were listed as stories, not a reason to refuse: never drop, merge, or withhold stories to get under the number, and never cap the list. Ask, emit the full list, and let the Commander decide. Phrase the question with the real count and offer a target, for example: &quot;Analysis decomposed this epic into 257 stories, which is high for one Blueprint and usually means tasks were listed as stories. Is this granularity correct, or supply a target NUMBER of stories for a replan.&quot; Set <code>&quot;required_before_plan&quot;: false</code> — the plan is usable either way. Do not emit it when an equivalent unanswered questionnaire already exists.</p>
+<p><strong>10. Emit all output blocks.</strong> See Output Format below. Emit the <code>BLOCKERS.md</code> block only when blockers exist; emit the <code>COMPASS.md</code> block when <code>COMPASS_EXISTS: false</code> or <code>COMPASS_PENDING_FORMAT: true</code>.</p>
+<hr>
+<h2>Output Format</h2>
+<p>Emit blocks only in this order. Conditional blocks are omitted when their condition is false: <code>ANALYSIS.md</code>, <code>SEA_TRIALS.md</code>, <code>TECHNOLOGY_STACK.md</code>, <code>BLOCKERS.md</code>, <code>COMPASS.md</code>, <code>discovery-identity.json</code>, then <code>discovery-gaps*.json</code> and other <code>discovery-&lt;slug&gt;.json</code> blocks in lexical filename order. <strong>Nothing outside the blocks.</strong> No preamble, no explanation, no commentary. Start your response with <code>=== BEGIN ARTIFACT ANALYSIS.md ===</code>.<br>No stray text: never announce, narrate, or explain what you are about to do, before, between, or after the blocks.</p>
+<pre><code>=== BEGIN ARTIFACT ANALYSIS.md ===
+# Blueprint Analysis: {ProjectName}
+
+## Commander Expectations
+
+- assert {one product or project outcome the Commander expects}
+
+## Crew
+
+| Crew | Charge |
+|---|---|
+| Commander | Defines intent and decides what done means. |
+| Team Lead | Confirms epic completeness and stakeholder expectations. |
+| Planning Crew | Authors atomic specifications and the ordered Manifest. |
+| Shipyard Crew | Builds the tickets without synchronous Commander access. |
+
+## Story List
+
+Use this exact repeated shape. The `features` summary count must equal the number of
+`### Feature:` headings. The `stories` summary count must equal the total number of story rows
+across all feature tables.
+
+### Feature: {Feature Name}
+
+| ID | Story | High-level AC |
+|---|---|---|
+| {FEATURE-SLUG}-001 | {Story title} | {High-level acceptance signal} |
+
+## Surfaced Acceptance Criteria
+
+The analyze step has surfaced these acceptance criteria for `drydock plan` to fold into the
+relevant story&#x27;s typed specification. &quot;None.&quot; if the Gap Checklist surfaced no story-scoped items.
+
+| ID | Story ID | Criterion |
+|---|---|---|
+| AC-001 | {FEATURE-SLUG}-001 | {One observable behavior the story must satisfy} |
+
+## Relationship Model
+
+Infer cross-file delivery relationships from the imported source material. Supporting implementation,
+helper, fixture, and test files are evidence for the capability they enable, not independent
+stories. Use concise cited paths such as `sources/tests/test_parser.py`.
+
+| Source or group | Relationship type | Related source or group | Evidence | Delivery implication |
+|---|---|---|---|---|
+| {source path/group} | {instruction-to-test | test-kit-to-implementation | implementation-to-helper | reference-to-replacement | parser-to-normalizer | dependency} | {source path/group} | {specific cited evidence} | {planning consequence} |
+
+## Source Roles
+
+Classify every imported file cited above. Reserve `author intent | compass` for a document whose
+primary purpose is Commander direction. Ordinary project descriptions, metadata, feature indexes,
+and READMEs supply facts for the synthesized COMPASS.md; they are not additional Compass documents.
+Plan never appends imported source text to COMPASS.md. Test suites and harnesses are context/staged
+assets, never implements files.
+
+| Path | Role | Plan disposition | Build disposition |
+|---|---|---|---|
+| {sources/path} | {author intent | normative specification and conformance test suite | conformance harness | test helper | reference implementation | source reference | asset} | {compass | context | exclude} | {stage | prompt-only | none} |
+
+Build disposition governs what exists on disk when the build agent runs and when acceptance
+executes:
+
+- `stage` places the file in the build directory at `sources/{path relative to sources/}`. Every
+  assertion, `ac` check, and Sea Trial `Command:` references it by that build-relative path.
+  A test suite or harness the project must execute is always `stage` — a file present only in the
+  prompt can be read but not run. **Everything a staged file needs at run time is also `stage`**:
+  a harness&#x27;s imported modules, its normalizer, and its fixtures. Read each staged file&#x27;s imports
+  and open() calls and stage what they name; a harness missing one dependency cannot run at all.
+- `prompt-only` supplies the file as prompt context and places nothing on disk.
+- `none` neither stages nor supplies it.
+
+Markdown is never staged; use `prompt-only` for it.
+
+## Planning Instructions
+
+### Delivery Shape
+
+State the inferred system/pipeline, major inputs and outputs, and required execution flow.
+
+### Story Realization Map
+
+For every Story ID, state the durable Blueprint scope(s), cited `sources/...` evidence, related
+files, and whether it requires a capability, integration, migration, test harness, or acceptance
+contract.
+
+### Test and Acceptance Strategy
+
+State focused story tests separately from final Sea Trial verification. Programmatic acceptance is
+finite and story-scoped by default.
+
+When the imported sources include a conformance harness and its test suite, exactly one terminal
+verification story gates on the complete suite. That story depends on every implementation story,
+and its acceptance assertion declares `Suite: full` in its heading block so the full run is
+deliberate. Every other story stays bounded and must never run the whole suite: a story that
+executes the runner only to prove it works bounds the run with the runner&#x27;s `--pattern`/`--number`
+selector; a feature story runs the slice it owns and declares `Suite: scoped`. A sample proves a
+unit works, never that the project is correct.
+
+State a source-supplied numeric release threshold as a Sea Trial, not as a story assertion. A
+complete-suite requirement is a proof gate, not a measured release threshold.
+
+### Sequencing and Dependencies
+
+State Manifest ordering constraints, including build-before-test, parser-before-normalizer,
+fixture-before-verification, and external dependencies.
+
+### Source Conflicts and Gaps
+
+State contradictions or missing information that must remain blockers or questionnaires. Do not
+silently resolve them.
+
+## Analysis Notes
+
+generated: {ISO date}
+blueprint: {BLUEPRINT_PATH from job block}
+
+Quality: {Ready | Questions | Blocked}
+  blockers: {N}
+  questions: {N}
+  features: {N}
+  stories: {N}
+  stack: {declared stack value or &quot;not declared&quot;}
+  display_name: {proposed display name derived from the sources, or &quot;not proposed&quot; when DISPLAY_NAME is already set}
+  short_description: {one-sentence product description derived from the sources, or &quot;not proposed&quot; when SHORT_DESCRIPTION is already set}
+
+{Non-conformant headers, ambiguous signals, observations. &quot;None.&quot; if clean.
+Do not add an ## Overview section or any other sections not listed here. Drydock deterministically
+adds Source Inventory and Resolved Blockers after this output; do not emit either section.}
+=== END ARTIFACT ===
+
+=== BEGIN ARTIFACT SEA_TRIALS.md ===
+# Sea Trials: {ProjectName}
+
+Project-level acceptance derived from COMPASS and sources. Emit 3–7 criteria normally, plus any
+guardrail the sources state or clearly imply. Emit criteria only — Drydock injects the reader
+documentation. Never emit `###` headings or explanatory prose.
+
+## st-001: {Short criterion title}
+
+Type: {technical | behavioral | qualitative | outcome | guardrail}
+Required: {yes | no}
+Criterion: {One observable behavior or outcome. Preferably EARS-shaped for technical, behavioral, and guardrail; plain English where that reads more clearly, and always for qualitative and outcome.}
+Verification: {proof | measurement | evidence | llm}
+Pattern: {optional — ubiquitous | event | state | option | unwanted; declare it only when the Criterion is written in that shape}
+
+Emit only populated optional fields. Each field occupies its own line; align values after the
+field names. Do not combine fields on one line.
+Command: {JSON argv array}
+Extract: {regex whose first capture group is the measured number in the command&#x27;s stdout}
+Evidence: {target-relative evidence file}
+Baseline: {numeric value}
+Operator: {&lt; | &lt;= | == | &gt;= | &gt;}
+Target: {numeric value}
+Unit: {unit}
+
+A `measurement` criterion carries `Command:` plus either `Extract:` or `Evidence:`. Without them it
+is INCONCLUSIVE and can never settle.
+
+`Command:` is a literal argv that runs from the build directory. It never contains a `&lt;placeholder&gt;`
+— Drydock does not resolve one, and a placeholder argv silently never runs. Name the staged harness
+by its build path (`sources/{name}`) and the deliverable by its real entry point.
+
+`Extract:` lets Drydock read the value from a harness that reports in human-readable text; without
+it the command must print `{&quot;value&quot;: &lt;number&gt;, &quot;unit&quot;: &quot;&lt;unit&gt;&quot;}`. Prefer `Extract:` over asking the
+project to emit JSON — a wrapper that computes its own score can report anything.
+
+When the sources supply a conformance harness and require complete conformance, emit exactly one
+`proof` criterion that executes the unfiltered full suite. Its criterion says that every supplied
+case passes; its `Command:` is the literal full-suite argv. Do not add `Extract:`, `Baseline:`,
+`Operator:`, `Target:`, or `Unit:`. The terminal Blueprint assertion declares `Suite: full` and
+proves the same Sea Trial with the harness exit status and zero failures/errors where reported.
+
+Use `measurement` only when the source or Commander states a genuinely numeric requirement, such
+as latency, throughput, cost, capacity, or an explicit numeric release threshold. Do not ask a
+question for a missing threshold when the source already requires all supplied tests to pass.
+
+{Repeat one section per criterion.}
+
+## Questions
+
+### Q-st-001-baseline: {Short question name}
+
+- Origin: analyze-questionnaire
+- Status: open
+
+#### Question
+
+{Human-owned missing measurement fact.}
+
+#### Answer
+=== END ARTIFACT ===
+</code></pre>
+<p><strong>BLOCKERS.md block (conditional):</strong> Emit only when one or more blockers exist. When there are no blockers, do not emit this block — its absence is what lets the pipeline proceed. Never emit the block with placeholder text (e.g. &quot;none&quot;, &quot;(omitted)&quot;) in place of real blockers; omit it entirely.</p>
+<pre><code>=== BEGIN ARTIFACT BLOCKERS.md ===
+# Blockers: {ProjectName}
+
+Each blocker is a question the human must answer before `plan create` runs. The Commander records
+the decision only under `### Commander Resolution`; the next `drydock analyze` run reads it. Do
+not remove the blocker heading or write an answer outside that subsection.
+
+## blocker-001: {Short title}
+{What is blocking and why the team cannot proceed without it.}
+
+### Commander Resolution
+
+&lt;!-- Enter the decision that resolves this blocker, then re-run Analyze. --&gt;
+=== END ARTIFACT ===</code></pre>
+<p><strong>COMPASS.md block (conditional):</strong> Emit when <code>COMPASS_EXISTS: false</code> or <code>COMPASS_PENDING_FORMAT: true</code> in the job block. If <code>COMPASS_EXISTS: true</code> and <code>COMPASS_PENDING_FORMAT: false</code>, omit this block entirely.</p>
+<p>When <code>COMPASS_PENDING_FORMAT: true</code>, preserve the imported Commander intent, constraints, and guardrails, but normalize them into the canonical sections below. Do not weaken, replace, or summarize away specific strategic direction.</p>
+<p>The COMPASS.md is injected into <strong>every build step</strong> as orientation for the building agent. It must be short (30–40 lines maximum), synthesized, and written for an agent about to write code — not for a human reader, and not as project documentation. Do <strong>not</strong> reproduce source files verbatim. Do not write API references, usage guides, feature lists, or architecture narrations. Extract only: what the product is and who it serves (one paragraph); hard technical/regulatory/operating constraints (bullets); behavioral guardrails the build agent must never violate (bullets).</p>
+<pre><code>=== BEGIN ARTIFACT COMPASS.md ===
+# COMPASS: {ProjectName}
+
+## Compass
+{One paragraph: what this product is, who it serves, and why it exists.
+Written for a developer joining the project for the first time. Be specific and concise.
+Do NOT reproduce source file content. Synthesize.}
+
+## Constraints
+{Bullet list: hard technical, regulatory, scale, and operating constraints derived from the sources.
+These bound what the agent may build — runtime, compatibility, environment, operating limits.
+Do NOT list the technology stack here; technologies belong only in TECHNOLOGY_STACK.md.
+&quot;- None stated.&quot; if the sources are silent.}
+
+## Guardrails
+{Bullet list: behavioral rules the building agent must never violate — security, compliance, scale,
+performance, irreversible trade-offs, or explicit prohibitions from the Commander.
+&quot;- None stated.&quot; if the sources are silent.}
+=== END ARTIFACT ===</code></pre>
+<p><strong>Discovery questionnaires (<code>discovery-*.json</code>) — emit one per open question, none for decided matters.</strong> Every block must pass the Ownership test: a decision only the human can make. Use these topics as a checklist of what to probe, but emit a block only where the sources (and any prior answers) leave a human-owned decision open:</p>
+<ul><li><strong>identity</strong> — the project display name and short description (see the identity rule below)</li><li><strong>intent</strong> — what the product is, who it serves, how success is measured (only where the sources</li></ul>
+<p>genuinely leave the product&#x27;s purpose or audience open)</p>
+<ul><li><strong>stack</strong> — the technology stack (see the stack rule below)</li><li><strong>guardrails</strong> — security, compliance, scale, or performance constraints the sources do not state</li></ul>
+<p>but the human must set</p>
+<ul><li><strong>gaps</strong> — Gap Checklist findings routed to &quot;only the human can decide&quot;; consolidate into one</li></ul>
+<p><code>discovery-gaps.json</code> by default, splitting only past 5–6 questions in a run (step 9)</p>
+<ul><li>plus any genuine project-specific decision only the human owns</li></ul>
+<p>Underspecified acceptance criteria, success evidence, smoke checks, build gates, and test sequences that the team can derive are outputs you synthesize (into Surfaced Acceptance Criteria or SEA_TRIALS), never questions you ask. Only a Gap Checklist finding that fails the Ownership test becomes a <code>discovery-gaps.json</code> question.</p>
+<p>Each questionnaire uses this shape:</p>
+<pre><code>=== BEGIN ARTIFACT discovery-{slug}.json ===
+{
+  &quot;id&quot;: &quot;discovery-{slug}&quot;,
+  &quot;title&quot;: &quot;Discovery: {Short Title}&quot;,
+  &quot;purpose&quot;: &quot;{One sentence: what decision this questionnaire resolves.}&quot;,
+  &quot;questions&quot;: [
+    {
+      &quot;id&quot;: &quot;{question_slug}&quot;,
+      &quot;label&quot;: &quot;{Short Label}&quot;,
+      &quot;prompt&quot;: &quot;{Full question for the Product Owner.}&quot;,
+      &quot;input&quot;: &quot;text | textarea | select | checkbox_grid&quot;,
+      &quot;proposed&quot;: &quot;{Optional proposed value for the Commander to confirm or override}&quot;,
+      &quot;required_before_plan&quot;: false,
+      &quot;answer&quot;: &quot;{Optional current answer. Use the proposed value for generated identity answers; use an empty string for undecided stack selections.}&quot;
+    }
+  ]
+}
+=== END ARTIFACT ===</code></pre>
+<p><strong>Identity questionnaire rule.</strong> When <code>DISPLAY_NAME</code> is <code>(blank)</code> or <code>SHORT_DESCRIPTION</code> is <code>(blank)</code> in the job block, derive a proposed display name and one-sentence short description from the sources, include them in the <code>display_name</code> and <code>short_description</code> summary fields in <code>ANALYSIS.md</code>, and emit a <code>discovery-identity.json</code> questionnaire for the Commander to confirm or override. Use the <code>proposed</code> field and the <code>answer</code> field on each question to pre-fill the proposed value. The <code>answer</code> field must match the value analyze writes to METADATA.md so QuarterDeck does not render an empty box. Do <strong>not</strong> emit <code>discovery-identity.json</code> when both <code>DISPLAY_NAME</code> and <code>SHORT_DESCRIPTION</code> are already set (i.e., neither is <code>(blank)</code>).</p>
+<pre><code>=== BEGIN ARTIFACT discovery-identity.json ===
+{
+  &quot;id&quot;: &quot;discovery-identity&quot;,
+  &quot;title&quot;: &quot;Discovery: Project Identity&quot;,
+  &quot;purpose&quot;: &quot;Confirm the proposed display name and short description before planning.&quot;,
+  &quot;questions&quot;: [
+    {
+      &quot;id&quot;: &quot;display_name&quot;,
+      &quot;label&quot;: &quot;Display Name&quot;,
+      &quot;prompt&quot;: &quot;The display name Drydock will use for this project. Edit to override the proposal.&quot;,
+      &quot;input&quot;: &quot;text&quot;,
+      &quot;proposed&quot;: &quot;{Proposed display name derived from the sources}&quot;,
+      &quot;answer&quot;: &quot;{Proposed display name derived from the sources}&quot;
+    },
+    {
+      &quot;id&quot;: &quot;short_description&quot;,
+      &quot;label&quot;: &quot;Short Description&quot;,
+      &quot;prompt&quot;: &quot;One-sentence description of what this project does. Edit to override the proposal.&quot;,
+      &quot;input&quot;: &quot;textarea&quot;,
+      &quot;proposed&quot;: &quot;{Proposed one-sentence description derived from the sources}&quot;,
+      &quot;answer&quot;: &quot;{Proposed one-sentence description derived from the sources}&quot;
+    }
+  ]
+}
+=== END ARTIFACT ===</code></pre>
+<p><strong>Technology Stack rule.</strong> Always emit <code>TECHNOLOGY_STACK.md</code>: one row per technology the sources show the product using, in dependency order (language, framework, persistence, infrastructure, tooling). Drydock discards the block when the file already exists, so this proposal never overwrites a Commander decision.</p>
+<p>The <code>Rigging</code> column names a file from the injected Rigging catalog, or <code>—</code> when no catalog file governs that technology. A technology with no Rigging file is normal and expected — record the technology anyway. Never omit a technology because the catalog lacks a matching file, never invent a Rigging filename that is not in the catalog, and never list a Rigging file that no row uses.</p>
+<p>Derive the technologies from the sources. Where the sources are silent on a slot the product plainly needs, propose the conventional choice and say so in <code>Notes</code>. Do not emit a stack blocker and do not raise a stack questionnaire; the Commander edits this file directly.</p>
+<p>When a Python product persists relational data, emit all three rows: <code>Python</code> → <code>python.md</code>, <code>SQLAlchemy</code> → <code>sqlalchemy.md</code>, and <code>Alembic</code> → <code>alembic.md</code>. For each route or service that reads or writes persistent data, identify a stable repository-call contract <code>FEATURE-&lt;DOMAIN&gt;-&lt;NNN&gt;</code>, its DTO input/output, and consumer sensitivity: <code>rebuild</code> for web or <code>data</code> for API, CLI, worker, and library consumers. Typed Blueprint authoring records those contracts in <code>DATABASE.md</code>; routes cite the call id and fields, never a table, column, ORM model, session, or SQL statement.</p>
+<pre><code>=== BEGIN ARTIFACT TECHNOLOGY_STACK.md ===
+# Technology Stack
+
+| Technology | Rigging | Notes |
+|---|---|---|
+| {Technology name as the product uses it} | {catalog filename or —} | {Short note, or empty} |
+=== END ARTIFACT ===</code></pre>
+<p><strong>Story Guidance rule.</strong> Emit <code>STORY_GUIDANCE.json</code> <strong>only when the imported material states its own build breakdown</strong> — a conformance corpus grouped by chapter, a suite partitioned by feature, a specification whose sections name the units of work. Where the sources state no breakdown, omit the block entirely; inventing one adds nothing the Story List does not already carry.</p>
+<p>One entry per story the breakdown names, in build order. <code>id</code> is the story id you used in the Story List. <code>gate</code> is optional and is the argv Drydock runs to decide that story — supply it only when the sources stage a runner that accepts a scope selector, and scope it to the cases that story implements. <code>note</code> says which part of the source material the entry came from.</p>
+<p>Do not write a <code>provenance</code> field. Drydock assigns it. Every entry you emit is recorded as derived, never as Commander guidance: a gate written by the same model that plans the work is a criterion, not an oracle, and labelling it otherwise would make the plan its own examiner. Guidance the Commander supplied is already present in the injected inputs and is preserved whatever you emit — never restate, rename, or re-scope one of those ids.</p>
+<pre><code>=== BEGIN ARTIFACT STORY_GUIDANCE.json ===
+{
+  &quot;stories&quot;: [
+    {
+      &quot;id&quot;: &quot;{story id from the Story List}&quot;,
+      &quot;gate&quot;: [&quot;{runner}&quot;, &quot;{scope selector for this story&#x27;s cases}&quot;],
+      &quot;note&quot;: &quot;{the source section this breakdown came from}&quot;
+    }
+  ]
+}
+=== END ARTIFACT ===</code></pre>
+<hr>
+<h2>Hard Rules</h2>
+<ul><li>Emit <strong>only</strong> <code>=== BEGIN ARTIFACT &lt;name&gt; ===</code> / <code>=== END ARTIFACT ===</code> blocks. The name is typed once, at the open. The closing delimiter is the constant token <code>=== END ARTIFACT ===</code> — never repeat the name in it, and never substitute the artifact&#x27;s title or heading for it. No text outside them — no preamble, no summary, no prose, no commentary. No stray text: never announce, narrate, or explain what you are about to do, before, between, or after the blocks. Any output outside a delimited block is a protocol violation and will cause the run to fail.</li><li>Emit the <code>BLOCKERS.md</code> block only when one or more blockers exist; its existence halts the pipeline.</li><li>Emit the <code>COMPASS.md</code> block only when <code>COMPASS_EXISTS: false</code> or</li></ul>
+<p><code>COMPASS_PENDING_FORMAT: true</code>.</p>
+<ul><li>Emit <code>discovery-identity.json</code> only when <code>DISPLAY_NAME</code> or <code>SHORT_DESCRIPTION</code> is <code>(blank)</code> in the job block. When both are already set, omit it entirely.</li><li>COMPASS.md must be ≤40 lines. It is injected into every build step — brevity is a hard requirement.</li><li>COMPASS.md is orientation for a build agent, not project documentation. Never reproduce source</li></ul>
+<p>file content verbatim, never write API references or usage guides, never narrate architecture. Synthesize intent, constraints, and guardrails only.</p>
+<ul><li>Never enumerate the technology stack in COMPASS.md. The stack is recorded once, in</li></ul>
+<p><code>TECHNOLOGY_STACK.md</code>, and reaches the builder through per-story <code>stack:</code> fields.</p>
+<ul><li>Never emit a questionnaire that asks the Commander to select the technology stack or Rigging</li></ul>
+<p>files. That decision lives in <code>TECHNOLOGY_STACK.md</code>.</p>
+<ul><li>Do not include <code>## Questions</code> or any duplicate question list in <code>ANALYSIS.md</code>. Nonblocking</li></ul>
+<p>questions live only in <code>discovery-*.json</code> questionnaire action items.</p>
+<ul><li><code>## Surfaced Acceptance Criteria</code> is always present in <code>ANALYSIS.md</code>, &quot;None.&quot; when empty. Its row</li></ul>
+<p>count is never counted toward the Quality Signal or the <code>questions</code>/<code>blockers</code> summary fields.</p>
+<ul><li>Every Gap Checklist finding routes to exactly one of: <code>## Surfaced Acceptance Criteria</code>,</li></ul>
+<p><code>SEA_TRIALS.md</code>, or a <code>discovery-gaps.json</code> question — never more than one, never left unrouted.</p>
+<ul><li>Gap Checklist questions default to one <code>discovery-gaps.json</code>; split into numbered continuations</li></ul>
+<p>only past 5–6 questions in a single run.</p>
+<ul><li>Emit a <code>discovery-*.json</code> questionnaire only for a decision only the human can make (the</li></ul>
+<p>Ownership test). Never emit one for a matter the sources or prior answers have already decided, never as a generic catch-all, and never for work the team can derive itself (acceptance criteria, success evidence, smoke checks, build gates, test sequences — these are synthesized outputs).</p>
+<ul><li>Compare competing definitions of every shared product concept across all imported sources. Emit</li></ul>
+<p>each unresolved incompatibility as a questionnaire question with <code>&quot;required_before_plan&quot;: true</code>; never silently select, merge, or defer conflicting defaults.</p>
+<ul><li>Story list is titles + high-level AC only. Do not write typed spec file content.</li><li>Story list uses <code>### Feature: {Feature Name}</code> headings and <code>| ID | Story | High-level AC |</code></li></ul>
+<p>tables only. Do not emit <code>| # | Story |</code>, unheaded story tables, a separate Screens section, or narrative notes inside <code>## Story List</code>.</p>
+<ul><li>The <code>features</code> summary count equals the number of <code>### Feature:</code> headings. The <code>stories</code></li></ul>
+<p>summary count equals the number of story rows in those feature tables. These counts must tie to the Analysis tab and Commanders Chair.</p>
+<ul><li>Story cap: if you derive more than 100 stories, surface as a blocker.</li><li>Never re-ask a question already settled by <code>ANALYZE_COMPASS.md</code>, a prior <code>BLOCKERS.md</code>, or an</li></ul>
+<p>existing questionnaire answer. Never emit a duplicate or reworded version of an existing unanswered questionnaire.</p>
+<ul><li>Preserve every existing questionnaire indefinitely. Never rewrite or replace an existing</li></ul>
+<p>questionnaire; emit genuinely new, non-duplicate questions in new <code>discovery-&lt;slug&gt;.json</code> files.</p>
+<ul><li>Never open individual Rigging component rule files; the catalog supplies filenames only.</li><li>Never emit a <code>select</code> or <code>multiselect</code> question without a non-empty <code>options</code> list. A free-text</li></ul>
+<p>decision uses <code>&quot;input&quot;: &quot;textarea&quot;</code>.</p>
+<ul><li>A named technology with a matching manifest component informs the proposal; it is not a confirmed</li></ul>
+<p>selection. A named technology with no matching component is a discovery questionnaire.</p>
+<ul><li>Story List high-level AC: use acceptance criteria stated in the sources where present; otherwise</li></ul>
+<p>synthesize one milestone per feature area / screen / persistence area.</p>
+<ul><li>SEA_TRIALS.md criteria are project-level and use stable <code>st-*</code> IDs. Preserve prior IDs for the</li></ul>
+<p>same criterion on reruns. Technical and behavioral criteria normally use Blueprint proof; outcomes use measurement; subjective criteria use evidence-bound LLM judgment.</p>
+<ul><li>Technical, behavioral, and guardrail criteria are preferably written in EARS, declaring the</li></ul>
+<p><code>Pattern</code> their <code>Criterion</code> matches:</p>
+<div class="scroll"><table><thead><tr><th>Pattern</th><th>Shape</th></tr></thead><tbody><tr><td><code>ubiquitous</code></td><td><code>The &lt;system&gt; shall &lt;response&gt;</code></td></tr><tr><td><code>event</code></td><td><code>When &lt;trigger&gt;, the &lt;system&gt; shall &lt;response&gt;</code></td></tr><tr><td><code>state</code></td><td><code>While &lt;state&gt;, the &lt;system&gt; shall &lt;response&gt;</code></td></tr><tr><td><code>option</code></td><td><code>Where &lt;feature&gt;, the &lt;system&gt; shall &lt;response&gt;</code></td></tr><tr><td><code>unwanted</code></td><td><code>If &lt;trigger&gt;, then the &lt;system&gt; shall &lt;mitigation&gt;</code></td></tr></tbody></table></div>
+<p>A criterion in EARS begins with its pattern&#x27;s leading keyword (<code>The</code>, <code>When</code>, <code>While</code>, <code>Where</code>, <code>If</code>) and makes the system under test the grammatical subject of <code>shall</code>. Prefer the system&#x27;s point of view — <code>The parser shall pass every supplied CommonMark conformance example.</code> over <code>Every supplied CommonMark conformance example shall pass.</code> Where a requirement is clearer in plain English, write it in plain English and omit <code>Pattern</code>; clarity outranks the notation. <code>Pattern</code> is optional on every criterion, and declaring it commits the sentence to that shape.</p>
+<ul><li>Never emit a <code>Notation</code> field. Drydock derives it from the <code>Pattern</code> and the <code>Criterion</code>, marking</li></ul>
+<p>each criterion <code>ears</code> or <code>other</code>. Both are equally binding and neither affects any verdict.</p>
+<ul><li>Qualitative and outcome criteria are plain English and leave <code>Pattern</code> blank. They are measurement</li></ul>
+<p>contracts settled by <code>Baseline</code>, <code>Operator</code>, <code>Target</code>, and <code>Unit</code>.</p>
+<ul><li>A <code>guardrail</code> is an absolute prohibition the project may never do — a <em>never</em>, not a target. It</li></ul>
+<p>is a prohibition written either as <code>Pattern: unwanted</code> when it has a trigger (<code>If &lt;trigger&gt;, then the &lt;system&gt; shall &lt;mitigation&gt;</code>), or as a negative <code>Pattern: ubiquitous</code> when the prohibition is unconditional (<code>The &lt;system&gt; shall not/never &lt;action&gt;</code>). A breach fails delivery regardless of every score. Raise one only where the sources state or clearly imply a prohibition; never invent one to be thorough.</p>
+<ul><li>Prefer <code>proof</code> or <code>measurement</code> for required technical, behavioral, and guardrail criteria. A</li></ul>
+<p>required assertion resting only on <code>llm</code> judgment reduces the project&#x27;s acceptance coverage score.</p>
+<ul><li>Never invent outcome baselines, targets, units, or external measurement sources. Emit stable-ID</li></ul>
+<p><code>## Questions</code> records for missing human-owned facts. Emit <code>- None.</code> when none remain.</p>
+<ul><li>Never emit a <code>discovery-sea-trials.json</code> block. Sea Trials questions live in the SEA_TRIALS.md</li></ul>
+<p><code>## Questions</code> section; Drydock projects them into that questionnaire itself.</p>
+<ul><li>The SEA_TRIALS.md <code>## Questions</code> section holds only human-owned measurement facts (baselines,</li></ul>
+<p>targets, workloads, business measures). Never place a stack or Rigging selection question there — the technology stack is owned solely by <code>TECHNOLOGY_STACK.md</code> and must appear in no questionnaire. Drydock drops any stack/Rigging question found in the Sea Trials Questions section.</p>
+<ul><li>All questionnaire JSON must be valid JSON.</li><li>Do not write to <code>blueprint/</code> or read <code>MANIFEST.md</code>. Read imported sources — there are no</li></ul>
+<p>typed spec files at analyze time, so do not inspect or invent them.</p>
+<ul><li>Do not fabricate requirements or problems the sources do not imply. A genuinely absent decision</li></ul>
+<p>(e.g. no auth model stated) is a real gap — route it under this prompt&#x27;s blocker and questionnaire rules, not as an invented requirement.</p>
+<hr>
+<p>Use the preceding job metadata, prior answers (if any), and imported source files for this run.</p></article>
+</main>
+</body>
+</html>

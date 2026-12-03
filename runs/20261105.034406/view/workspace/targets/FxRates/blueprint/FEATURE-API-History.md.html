@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/blueprint/FEATURE-API-History.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/blueprint/FEATURE-API-History.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/FxRates/blueprint/FEATURE-API-History.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: 99293ea3-3d76-4af6-a9b5-599a9e42a1d5 drydock_core_id: 99293ea3-3d76-4af6-a9b5-599a9e42a1d5</p>
+<hr>
+<h1>FEATURE: API Currency History</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261105 V1</td></tr><tr><td>Description</td><td>Returns a currency&#x27;s stored rate history and summary statistics.</td></tr><tr><td>Depends On</td><td>ARCHITECTURE.md, DATABASE.md</td></tr><tr><td>Provides</td><td>GET /history/{code}</td></tr><tr><td>Consumes</td><td>app_server.create_app, rates.list</td></tr></tbody></table></div>
+<h2>Purpose</h2>
+<p>Provide <code>GET /history/{code}</code> with optional <code>start</code> and <code>end</code> date bounds. Bounds are inclusive, and returned points are ordered by date ascending.</p>
+<h2>Behavior</h2>
+<ul><li>Return <code>currency</code>, <code>base</code> (<code>EUR</code>), <code>count</code>, <code>min</code>, <code>max</code>, <code>mean</code>, and <code>points</code>.</li><li>Each point contains the publication <code>date</code> and its stored <code>rate</code> text.</li><li>Select minimum and maximum by numeric rate value while returning the original stored text.</li><li>Compute the mean using <code>Decimal</code>, round half-even to six decimal places, and return exactly six decimal places as a JSON string.</li><li>For a known currency with no points in the requested range, return count zero, null summaries, and an empty points array.</li><li>Return 404 only if the currency has no stored history at all, including EUR.</li><li>Return 422 for malformed date bounds.</li></ul>
+<h2>Database Interface</h2>
+<ul><li><code>FEATURE-ECB-002</code> — read: list rates with optional date and currency filters - supplies: <code>date</code>, <code>currency</code> - returns: <code>date</code>, <code>currency</code>, <code>rate</code></li></ul>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC history-range ===<br>Intent: The history endpoint returns points within inclusive bounds, in ascending date order, with summaries derived from the stored rate values.<br>Requires: python-package=fastapi; scope=test<br>Requires: python-package=httpx2; scope=test</p>
+<p>from decimal import Decimal, ROUND_HALF_EVEN from app_server.testing import web_client from persistence.testing import db_session</p>
+<p>values = [ (&quot;2099-01-03&quot;, &quot;ZZZ&quot;, &quot;1.5&quot;), (&quot;2099-01-02&quot;, &quot;ZZZ&quot;, &quot;0.943&quot;), (&quot;2099-01-04&quot;, &quot;ZZZ&quot;, &quot;7.45&quot;), ] with db_session() as db: for date, currency, rate in values: db.rates.upsert(date=date, currency=currency, rate=rate)</p>
+<p>client = web_client() response = client.get(&quot;/history/ZZZ&quot;, params={&quot;start&quot;: &quot;2099-01-02&quot;, &quot;end&quot;: &quot;2099-01-04&quot;}) assert response.status_code == 200 body = response.json() ordered = sorted(values, key=lambda item: item[0]) rates = [Decimal(rate) for _, _, rate in ordered] mean = (sum(rates) / len(rates)).quantize(Decimal(&quot;0.000001&quot;), rounding=ROUND_HALF_EVEN) assert body[&quot;points&quot;] == [{&quot;date&quot;: date, &quot;rate&quot;: rate} for date, _, rate in ordered] assert body[&quot;min&quot;] == min(zip(rates, [rate for _, _, rate in ordered]))[1] assert body[&quot;max&quot;] == max(zip(rates, [rate for _, _, rate in ordered]))[1] assert body[&quot;mean&quot;] == f&quot;{mean:.6f}&quot; assert body[&quot;count&quot;] == len(ordered) === END AC history-range ===</p>
+<p>=== AC history-empty-range ===<br>Intent: A known currency with history outside the requested bounds returns the specified empty-range shape rather than 404.<br>Requires: python-package=fastapi; scope=test<br>Requires: python-package=httpx2; scope=test</p>
+<p>from app_server.testing import web_client from persistence.testing import db_session</p>
+<p>with db_session() as db: db.rates.upsert(date=&quot;2099-02-01&quot;, currency=&quot;ZZZ&quot;, rate=&quot;1.2&quot;)</p>
+<p>response = web_client().get(&quot;/history/ZZZ&quot;, params={&quot;start&quot;: &quot;2099-03-01&quot;}) assert response.status_code == 200 body = response.json() assert body[&quot;count&quot;] == 0 assert body[&quot;min&quot;] is None and body[&quot;max&quot;] is None and body[&quot;mean&quot;] is None assert body[&quot;points&quot;] == [] === END AC history-empty-range ===</p>
+<p>=== AC history-errors ===<br>Intent: Malformed date bounds receive 422, while a currency with no stored history receives 404.<br>Requires: python-package=fastapi; scope=test<br>Requires: python-package=httpx2; scope=test</p>
+<p>from app_server.testing import web_client from persistence.testing import db_session</p>
+<p>with db_session() as db: db.rates.upsert(date=&quot;2099-04-01&quot;, currency=&quot;ZZZ&quot;, rate=&quot;1&quot;)</p>
+<p>client = web_client() assert client.get(&quot;/history/ZZZ&quot;, params={&quot;start&quot;: &quot;2099-13-01&quot;}).status_code == 422 assert client.get(&quot;/history/ZZZ&quot;, params={&quot;end&quot;: &quot;bad-date&quot;}).status_code == 422 assert client.get(&quot;/history/NOH&quot;).status_code == 404 === END AC history-errors ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>Preserve published rate text in points and min/max values.</li><li>Use exact decimal arithmetic for statistics; do not use floating point.</li><li>Keep bounds inclusive and points ordered by date ascending.</li><li>Distinguish an empty bounded range from a currency with no history.</li></ul>
+<h2>Default history limit</h2>
+<p>When no bounds are supplied, return at most the newest 100 points in ascending date order. Calculate count and statistics over the returned points. All other history behavior remains unchanged.</p>
+<p>=== AC uat-history-default-100 ===<br>Intent: Unbounded currency history returns the newest 100 points when more are available.<br>Requires: python-package=fastapi; scope=test<br>Requires: python-package=httpx2; scope=test</p>
+<p>from datetime import date, timedelta from app_server.testing import web_client from persistence.testing import db_session</p>
+<p>start = date(2098, 1, 1) with db_session() as db: for n in range(201): db.rates.upsert(date=(start + timedelta(days=n)).isoformat(), currency=&quot;QZX&quot;, rate=&quot;2&quot;) response = web_client().get(&quot;/history/QZX&quot;) assert response.status_code == 200 body = response.json() assert body[&quot;count&quot;] == 100 assert len(body[&quot;points&quot;]) == 100 assert body[&quot;points&quot;][0][&quot;date&quot;] == (start + timedelta(days=201 - 100)).isoformat() assert body[&quot;points&quot;][-1][&quot;date&quot;] == (start + timedelta(days=200)).isoformat() === END AC uat-history-default-100 ===</p></article>
+</main>
+</body>
+</html>

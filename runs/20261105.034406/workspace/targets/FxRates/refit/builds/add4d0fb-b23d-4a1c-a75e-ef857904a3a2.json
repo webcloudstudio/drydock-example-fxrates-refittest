@@ -1,0 +1,268 @@
+{
+  "applied": {
+    "02ca5f68-5861-4260-98ae-5594c6f10726": 1,
+    "0eb18ef8-52e5-43f4-8b2e-d5d21e203d7f": 1,
+    "279bb521-d2f0-4273-841f-0f4bedaeffcf": 2,
+    "29275f15-84ea-45d4-8c93-8ab75c80dd31": 1,
+    "377b9beb-0a65-405d-86c7-8cdc50bff783": 1,
+    "3ac2d9e4-01ef-45ac-9a2a-3f9e70b16732": 1,
+    "41c17409-8257-4a84-841c-65520d1b9cdd": 1,
+    "476c787a-b4fe-4dde-9c74-271f51639e7f": 1,
+    "4788fa59-d332-4ee2-b8e6-4fdb7bc67b38": 1,
+    "4caff0b8-a7b0-422c-a42c-5821ee59c2d5": 1,
+    "5b25bcbe-3a8b-4e47-857c-82a0732eb644": 1,
+    "5dd0576c-59e9-439d-94a8-d0994fd8b37f": 1,
+    "77903acf-e43a-4627-a14b-2f312530ced1": 1,
+    "99293ea3-3d76-4af6-a9b5-599a9e42a1d5": 2,
+    "994da6cb-f1b6-4add-a920-e3e7f4e968e1": 1,
+    "a039fddb-5168-43eb-b93f-8cb9b0bdb486": 1
+  },
+  "build_id": "add4d0fb-b23d-4a1c-a75e-ef857904a3a2",
+  "consumed_contracts": {
+    "02ca5f68-5861-4260-98ae-5594c6f10726": [],
+    "0eb18ef8-52e5-43f4-8b2e-d5d21e203d7f": [],
+    "279bb521-d2f0-4273-841f-0f4bedaeffcf": [],
+    "29275f15-84ea-45d4-8c93-8ab75c80dd31": [],
+    "377b9beb-0a65-405d-86c7-8cdc50bff783": [],
+    "3ac2d9e4-01ef-45ac-9a2a-3f9e70b16732": [],
+    "4788fa59-d332-4ee2-b8e6-4fdb7bc67b38": [],
+    "4caff0b8-a7b0-422c-a42c-5821ee59c2d5": [],
+    "5b25bcbe-3a8b-4e47-857c-82a0732eb644": [],
+    "5dd0576c-59e9-439d-94a8-d0994fd8b37f": [],
+    "77903acf-e43a-4627-a14b-2f312530ced1": [],
+    "99293ea3-3d76-4af6-a9b5-599a9e42a1d5": [
+      {
+        "interface": "FEATURE-ECB-002",
+        "provider": "279bb521-d2f0-4273-841f-0f4bedaeffcf",
+        "revision": 2,
+        "signature": {
+          "database_operation": "61d20f05ec324c833f184a1c045580097df81009fae322ef371595fe55f1301d"
+        }
+      }
+    ],
+    "994da6cb-f1b6-4add-a920-e3e7f4e968e1": [],
+    "a039fddb-5168-43eb-b93f-8cb9b0bdb486": []
+  },
+  "directories": [
+    "app_server",
+    "bin",
+    "cli",
+    "data",
+    "persistence",
+    "services",
+    "sources",
+    "tests"
+  ],
+  "files": {
+    ".drydock-persistence.json": "c6f7cb5c997d03d55469c02853ee5cf95ce7adce76822be221a97e324a180967",
+    "README.md": "8658d150c6f7215c5e90f7b23c192f8dec0bbfd3090c35eb0c964b7a58d067f3",
+    "app_server/__init__.py": "e7205c91d9efe6440c4b8c9edd526dd88d72b3c32f4c10cffaf1d712906f6b52",
+    "app_server/main.py": "8d2cd2d6a6d7d732d0b1e2cc98b90332ce2b76af300b96e9ede9cc424ebaed16",
+    "app_server/testing.py": "335385dc708a0ffa9ccd981243dddf783007eda4adc47cbef1e09e760896a864",
+    "bin/test.sh": "b4a4f4836a4a56f619603a0267f0576eccb596f27f7a17b1bfd895434ed582b0",
+    "cli/__init__.py": "69e1a33f890449dc5cf33d05720a69a2c19bf0cf98917c71cd39c0cdbce24a96",
+    "cli/__main__.py": "1a554fbd6b80b6744a464a11895f3d37d0e9c6cdbfbcfa5bb9a7546ed8931f0f",
+    "cli/commands.py": "0bd98c3ac171f6d099288d9cefbaf72d06df3e2581133b17bd6a0eadcbc5d19e",
+    "cli/parser.py": "eacbc7d16e9247a87ba85e3480dceb3d9d13dfaf0c2294fbae3b0a2f09dd0fef",
+    "cli/testing.py": "cce6e943c895cec84cd308708e09a4c36943fd65cc417557aad43b98caf9b729",
+    "conftest.py": "66417b4c6c80f08788360dece1ad6feb4fe77b40178f35e32ede199838437ded",
+    "data/app.db": "8376cfc7bd67afebbe42698166426997c4317b727f90b26e67cf65b38dd06667",
+    "fxrates": "5e1958f8ae018ab14198b3a491acbd4a5197c9c4281361068b9e499d1b59dcb3",
+    "persistence/__init__.py": "60d0c981ab86304d29fb49fd7dc3ab412681177c2441f544086bfbdb687ab3c7",
+    "persistence/builder.py": "1b316af37287b0f1e6b1f1ce433695a977d8c7abf7b05c3bfe87477f70d2f6ff",
+    "persistence/db.py": "1cef272a0da334546bc7af3bfbfffa24dbe984db3ab8da07b6420128e163587c",
+    "persistence/postgres.py": "5bfcb9690109f1c38680386cc71cf205adf9cfd045db421342ee597d4ee30bbc",
+    "persistence/schema.py": "f213da9cd437cdf3aa6fbf159ce94ea93497dbe3d1d86dae01afe3e960817906",
+    "persistence/sqlite.py": "921d195d679bfe5591299cd568ffd110f3e385f9d8ab539895c2f5dcd840e30f",
+    "persistence/testing.py": "a1d7c33765b111a3129e641b9e8aa0ea5bd54db88f557f6f35d9f4fcd79e9ab6",
+    "pyproject.toml": "b200170a723ebfd5cf7b231ec75a8589e15e96202f3f65357782d7ae6bfcebae",
+    "schema-verification.json": "e17d1f340ac35822a64707c4cf450cdd789b84c01329da44fdbb3cc4472242ba",
+    "schema.sql": "a3f9c61f8a1c2de4398fe7e3e2478ed18c039d23feccb8c591ff7329edf5ea0f",
+    "services/__init__.py": "5ee368b8b403ddb926e38792d6c660d7a6ec88ea5bd628ded82a91e52931d2f1",
+    "services/ecb_fetch.py": "e3de4c31472ee62e5576cd9585e72cbd6d64d57ac4f072578e9b2d2fadb32921",
+    "services/ecb_loader.py": "5eb63d3a25bb02df22d7efabd4496a39f40fc9ad19318700d8882c59218506a5",
+    "sources/eurofxref-hist_2025-01.csv": "a77de17e0b3c0b73f16805c200496298dae39e44c01bf6726f6c413d1634decf",
+    "sources/eurofxref-hist_2025-02-03_04.csv": "91c942eee600dc1dccaffd15bd2917625813d2050487be5de720ead2fc3e0d05",
+    "sources/eurofxref-hist_bad.csv": "91c5c0ffeacc455ee6e2e4f6c33996985d91f8a1bb6a1f35897660f3037d7b5e",
+    "sources/run.sh": "532a4f2189afd3e1fd33fec1e6ac3f210a233d7330a4b74e248559f236a1d1fc",
+    "tests/test_api_contract.py": "ba80735d5f405b74215f8807134138eeebc3ff3c655ab611ad7dbfd45d393dcb",
+    "tests/test_app_factory.py": "8cb3a9ce82eac1c00db053636cdc773965d879ad2c59083f1e2eebabb18dc422",
+    "tests/test_cli_foundation.py": "2b145c42dfca820d7876d42e37a92ff4656269cf1432bc33f3ede10c33a5b9c3",
+    "tests/test_fetch_load_commands.py": "944fe3b05c9e97e7146c8afef0351ffd44fc42e377a955c0b55b3400fb47b9a8",
+    "tests/test_init_command.py": "10e67058343167f0714ea8fda12dea6997b207ad10c702209cc248d8eb84c690",
+    "tests/test_loader_validation.py": "459b2807515fd1a780e4a976f8dae026b54da2330ada90a6d8e432257bad5a86",
+    "tests/test_rates_persistence_foundation.py": "945d404228c5029f8966ae142e090438c010a4db52dfebeb1cacb602ecf0f78a",
+    "tests/test_refit_features.py": "cfe78ef1a6585034d9e655c4ea92bd8182b714c7e0c65163ae3468d244e9548d",
+    "tests/test_service_block.py": "452cb9ebaade9ece201c87f622946b027209c2344ba82ff9f426aa4799359074",
+    "uv.lock": "c4a2dac683d53c6edf8aa3772c48c4a0eba0e4471d0481e149094a97f43b7cf4"
+  },
+  "last_passing_commit": "c2ed01308d2dfc3ed7672beb31fce92ec4c69cbf",
+  "last_step": {
+    "application_commit": "c2ed01308d2dfc3ed7672beb31fce92ec4c69cbf",
+    "consumed_contracts": {
+      "02ca5f68-5861-4260-98ae-5594c6f10726": [],
+      "0eb18ef8-52e5-43f4-8b2e-d5d21e203d7f": [],
+      "279bb521-d2f0-4273-841f-0f4bedaeffcf": [],
+      "29275f15-84ea-45d4-8c93-8ab75c80dd31": [],
+      "377b9beb-0a65-405d-86c7-8cdc50bff783": [],
+      "3ac2d9e4-01ef-45ac-9a2a-3f9e70b16732": [],
+      "4788fa59-d332-4ee2-b8e6-4fdb7bc67b38": [],
+      "4caff0b8-a7b0-422c-a42c-5821ee59c2d5": [],
+      "5b25bcbe-3a8b-4e47-857c-82a0732eb644": [],
+      "5dd0576c-59e9-439d-94a8-d0994fd8b37f": [],
+      "77903acf-e43a-4627-a14b-2f312530ced1": [],
+      "99293ea3-3d76-4af6-a9b5-599a9e42a1d5": [
+        {
+          "interface": "FEATURE-ECB-002",
+          "provider": "279bb521-d2f0-4273-841f-0f4bedaeffcf",
+          "revision": 2,
+          "signature": {
+            "database_operation": "61d20f05ec324c833f184a1c045580097df81009fae322ef371595fe55f1301d"
+          }
+        }
+      ],
+      "994da6cb-f1b6-4add-a920-e3e7f4e968e1": [],
+      "a039fddb-5168-43eb-b93f-8cb9b0bdb486": []
+    },
+    "governing": [
+      {
+        "blueprint_id": "377b9beb-0a65-405d-86c7-8cdc50bff783",
+        "core_id": "377b9beb-0a65-405d-86c7-8cdc50bff783",
+        "criterion_id": "3e9da123-2d89-5b81-bc17-7a593843df30",
+        "local_id": "currencies-endpoint",
+        "revision_sha256": "6661801c322b946abdc09d58bb92b96ba8c7d74f95490f89e05c8c8fa49ef63f",
+        "source_commit": "2fef45dfd8ffe695d8159496c2fbf0bbdbb433ad",
+        "source_path": "blueprint/FEATURE-API-Currencies.md",
+        "specification_revision": 1
+      },
+      {
+        "blueprint_id": "377b9beb-0a65-405d-86c7-8cdc50bff783",
+        "core_id": "377b9beb-0a65-405d-86c7-8cdc50bff783",
+        "criterion_id": "a70daa55-007a-538d-b4b1-3477bf87d066",
+        "local_id": "currencies-empty-store",
+        "revision_sha256": "a0c066ecf8277bb7ef482748e805b5df5799327da65790158cf238a6afd4b6b9",
+        "source_commit": "2fef45dfd8ffe695d8159496c2fbf0bbdbb433ad",
+        "source_path": "blueprint/FEATURE-API-Currencies.md",
+        "specification_revision": 1
+      },
+      {
+        "blueprint_id": "41c17409-8257-4a84-841c-65520d1b9cdd",
+        "core_id": "77903acf-e43a-4627-a14b-2f312530ced1",
+        "criterion_id": "8388e9a9-e6b3-54b4-821a-80d0619189e2",
+        "local_id": "validate-valid",
+        "revision_sha256": "263b8d6cb7934de0134e78b36d4f72aa23e4dcbd47e49cf34e7f58f28be7d102",
+        "source_commit": "51b055983a73485cea2326b858b519299d969c7c",
+        "source_path": "blueprint/FEATURE-ECB-Load-Command_refit_001.md",
+        "specification_revision": 1
+      },
+      {
+        "blueprint_id": "41c17409-8257-4a84-841c-65520d1b9cdd",
+        "core_id": "77903acf-e43a-4627-a14b-2f312530ced1",
+        "criterion_id": "5d329c3e-8ab3-5075-92e8-652191b2808c",
+        "local_id": "validate-later-row",
+        "revision_sha256": "37c5e015bdb7046acd1bb799c82e6b5dd55dfb20bd47d6ab45c4b30434a48de3",
+        "source_commit": "51b055983a73485cea2326b858b519299d969c7c",
+        "source_path": "blueprint/FEATURE-ECB-Load-Command_refit_001.md",
+        "specification_revision": 1
+      },
+      {
+        "blueprint_id": "41c17409-8257-4a84-841c-65520d1b9cdd",
+        "core_id": "77903acf-e43a-4627-a14b-2f312530ced1",
+        "criterion_id": "d1696129-c193-530b-8fe3-ebcc2f415765",
+        "local_id": "validate-missing",
+        "revision_sha256": "e761de58b577c20139379a64eb9d41ce6ffcb9eafb17ed2ab34e80b9290fe6a9",
+        "source_commit": "51b055983a73485cea2326b858b519299d969c7c",
+        "source_path": "blueprint/FEATURE-ECB-Load-Command_refit_001.md",
+        "specification_revision": 1
+      },
+      {
+        "blueprint_id": "41c17409-8257-4a84-841c-65520d1b9cdd",
+        "core_id": "77903acf-e43a-4627-a14b-2f312530ced1",
+        "criterion_id": "f4321828-510a-5074-a428-ba35607a8aa3",
+        "local_id": "validate-usage",
+        "revision_sha256": "8b5edc339cd84b8b62e4eeaf1df1e5c95bfcecac30ba3098d03a0a05990ab8de",
+        "source_commit": "51b055983a73485cea2326b858b519299d969c7c",
+        "source_path": "blueprint/FEATURE-ECB-Load-Command_refit_001.md",
+        "specification_revision": 1
+      },
+      {
+        "blueprint_id": "476c787a-b4fe-4dde-9c74-271f51639e7f",
+        "core_id": "377b9beb-0a65-405d-86c7-8cdc50bff783",
+        "criterion_id": "b51f53d3-64b7-552f-be95-34bd1bcd899e",
+        "local_id": "uat-currencies-prefix",
+        "revision_sha256": "3272bab24aeec073f20f399f5c7abfd0113366c90a7f8197cb698177ec4a2fb5",
+        "source_commit": "cc956ff3cb37766a0ea5ddd95348648b95ac4162",
+        "source_path": "blueprint/changes/TICKET-001-Uat-Currencies-Prefix.md",
+        "specification_revision": 1
+      },
+      {
+        "blueprint_id": "77903acf-e43a-4627-a14b-2f312530ced1",
+        "core_id": "77903acf-e43a-4627-a14b-2f312530ced1",
+        "criterion_id": "7f32d4e4-52c3-5f60-8fc7-398c4e55b246",
+        "local_id": "load-command-summary",
+        "revision_sha256": "d6093d9400494dc0ea7647a960d86d76cda3b78e4ed316ad8b17a58394501ecc",
+        "source_commit": "2fef45dfd8ffe695d8159496c2fbf0bbdbb433ad",
+        "source_path": "blueprint/FEATURE-ECB-Load-Command.md",
+        "specification_revision": 1
+      },
+      {
+        "blueprint_id": "77903acf-e43a-4627-a14b-2f312530ced1",
+        "core_id": "77903acf-e43a-4627-a14b-2f312530ced1",
+        "criterion_id": "848378e1-5f81-5dcc-9c2b-a268d8152c28",
+        "local_id": "load-command-usage",
+        "revision_sha256": "32c20658e38596e81f7c59c4aee4049c612dd24bd48875e9f27f5e6b86aaf1a5",
+        "source_commit": "2fef45dfd8ffe695d8159496c2fbf0bbdbb433ad",
+        "source_path": "blueprint/FEATURE-ECB-Load-Command.md",
+        "specification_revision": 1
+      },
+      {
+        "blueprint_id": "77903acf-e43a-4627-a14b-2f312530ced1",
+        "core_id": "77903acf-e43a-4627-a14b-2f312530ced1",
+        "criterion_id": "bba898f7-2f95-54e6-bd73-859303c99400",
+        "local_id": "load-command-operational-error",
+        "revision_sha256": "12dd24d6a58e7a322c99ba1d292590b8c15a4874ecbb49c4ac0b0e514a63d407",
+        "source_commit": "2fef45dfd8ffe695d8159496c2fbf0bbdbb433ad",
+        "source_path": "blueprint/FEATURE-ECB-Load-Command.md",
+        "specification_revision": 1
+      },
+      {
+        "blueprint_id": "77903acf-e43a-4627-a14b-2f312530ced1",
+        "core_id": "77903acf-e43a-4627-a14b-2f312530ced1",
+        "criterion_id": "9f4efd98-3d85-56a5-b333-4a410145f105",
+        "local_id": "load-command-rejected-file",
+        "revision_sha256": "aef10e346f6014d18191604fa499d44dd78b2c8eba84d6e480e8642defcfb0d2",
+        "source_commit": "2fef45dfd8ffe695d8159496c2fbf0bbdbb433ad",
+        "source_path": "blueprint/FEATURE-ECB-Load-Command.md",
+        "specification_revision": 1
+      }
+    ],
+    "operation_id": "3f6e31b8-f9d3-495c-a845-eba422e82790",
+    "supersessions": [],
+    "versions": {
+      "02ca5f68-5861-4260-98ae-5594c6f10726": 1,
+      "0eb18ef8-52e5-43f4-8b2e-d5d21e203d7f": 1,
+      "279bb521-d2f0-4273-841f-0f4bedaeffcf": 2,
+      "29275f15-84ea-45d4-8c93-8ab75c80dd31": 1,
+      "377b9beb-0a65-405d-86c7-8cdc50bff783": 1,
+      "3ac2d9e4-01ef-45ac-9a2a-3f9e70b16732": 1,
+      "41c17409-8257-4a84-841c-65520d1b9cdd": 1,
+      "476c787a-b4fe-4dde-9c74-271f51639e7f": 1,
+      "4788fa59-d332-4ee2-b8e6-4fdb7bc67b38": 1,
+      "4caff0b8-a7b0-422c-a42c-5821ee59c2d5": 1,
+      "5b25bcbe-3a8b-4e47-857c-82a0732eb644": 1,
+      "5dd0576c-59e9-439d-94a8-d0994fd8b37f": 1,
+      "77903acf-e43a-4627-a14b-2f312530ced1": 1,
+      "99293ea3-3d76-4af6-a9b5-599a9e42a1d5": 2,
+      "994da6cb-f1b6-4add-a920-e3e7f4e968e1": 1,
+      "a039fddb-5168-43eb-b93f-8cb9b0bdb486": 1
+    }
+  },
+  "publication_operation": "3f6e31b8-f9d3-495c-a845-eba422e82790",
+  "resources": {
+    ".venv": "stat1:1a06fdc6650118827d7192a17e4355e418d83208e1514b642f413234fac81763",
+    "venv": null
+  },
+  "retired_criteria": [],
+  "schema_version": 1,
+  "workspace": "/home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/FxRates"
+}

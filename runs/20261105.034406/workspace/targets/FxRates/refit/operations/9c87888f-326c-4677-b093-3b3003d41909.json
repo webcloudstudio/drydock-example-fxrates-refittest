@@ -1,0 +1,44 @@
+{
+  "events": [
+    {
+      "file": "criteria.jsonl",
+      "record": {
+        "blueprint_id": "476c787a-b4fe-4dde-9c74-271f51639e7f",
+        "criterion_id": "b51f53d3-64b7-552f-be95-34bd1bcd899e",
+        "environment_commit": "5b7ee106c1a4ced9c149f65e667ff6afaf812630",
+        "environment_sha256": "130dc8709b01aedf520c8a73a8b855513ca53eb6c87bb7834b9573c485190eac",
+        "event": "criterion",
+        "event_id": "c497324c-ac7c-4420-a85c-128e1503f312",
+        "kind": "verification",
+        "recorded_at": "2026-11-15T01:17:43.930786+00:00",
+        "revision_sha256": "3272bab24aeec073f20f399f5c7abfd0113366c90a7f8197cb698177ec4a2fb5",
+        "schema_version": 1,
+        "source_commit": "cc956ff3cb37766a0ea5ddd95348648b95ac4162",
+        "specification_revision": 1,
+        "status": "VALID"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "476c787a-b4fe-4dde-9c74-271f51639e7f",
+        "event": "readiness",
+        "event_id": "9c87888f-326c-4677-b093-3b3003d41909:0",
+        "operation_id": "9c87888f-326c-4677-b093-3b3003d41909",
+        "reason": "criteria verified",
+        "revision": 1,
+        "schema_version": 1,
+        "state": "READY_TO_BUILD"
+      }
+    }
+  ],
+  "expected_head": "cf2bc3801fd3f72685c41fd71da2b39d2688fd18",
+  "kind": "readiness",
+  "message": "Record TICKET-001-Uat-Currencies-Prefix.md readiness READY_TO_BUILD",
+  "operation_id": "9c87888f-326c-4677-b093-3b3003d41909",
+  "payload": {},
+  "phase": "complete",
+  "schema_version": 1,
+  "source_commit": "cf2bc3801fd3f72685c41fd71da2b39d2688fd18",
+  "writes": {}
+}

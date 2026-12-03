@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/evidence/block-6.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/evidence/block-6.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/FxRates/evidence/block-6.md">Raw file</a></div></header>
+<article class="doc"><h1>Evidence: Block 6 · Service (block-6)</h1>
+<ul><li>block type: block</li><li>date: 2026-11-04</li><li>resulting state: closed/verified</li><li>story points (combined assembled cost): 10457</li><li>execution id: 20261105.042945.948Z-e4afe573</li></ul>
+<h2>Stories built</h2>
+<ul><li>Pass the supplied FxRates grader against a fresh initialized store. (full-verification) [story]</li></ul>
+<h2>Stacked context</h2>
+<ul><li>stack: python_compact.md (SP 812)</li><li>compass: COMPASS.md (SP 752)</li><li>implements: VERIFICATION.md (SP 407)</li><li>context: run.sh (SP 2422)</li><li>stack: common_compact.md (SP 1079)</li><li>stack: fastapi_compact.md (SP 732)</li><li>stack: sqlite_compact.md (SP 2451)</li><li>stack: cli.md (SP 1755)</li></ul>
+<h2>Build directory changes</h2>
+<ul><li>data/app.db-shm</li><li>data/app.db-wal</li></ul>
+<h2>Pre-build acceptance observation</h2>
+<ul><li>GREEN (prepassed): 5908df45-ac93-533e-a191-dbbd3a668745 (VERIFICATION.md)</li></ul>
+<p>intent: The completed application passes every check in the supplied FxRates grader. return code: 0 stdout:<br>PASS A1: fxrates init<br>PASS A2: fxrates load /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/FxRates/.git/drydock-candidates/951d9b17-aadd-442a-9ed4-20803b6bad14/application/sources/eurofxref-hist_2025-01.csv<br>PASS A3: fxrates load /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/FxRates/.git/drydock-candidates/951d9b17-aadd-442a-9ed4-20803b6bad14/application/sources/eurofxref-hist_2025-01.csv<br>PASS A4: fxrates load /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/FxRates/.git/drydock-candidates/951d9b17-aadd-442a-9ed4-20803b6bad14/application/sources/eurofxref-hist_bad.csv<br>PASS A5: fxrates load /tmp/tmp.14RI1mc1Mp/no-such-file.csv<br>PASS U1: fxrates<br>PASS U2: fxrates frobnicate<br>PASS U3: fxrates load<br>PASS U4: fxrates serve --port notaport<br>PASS H1: GET /health<br>PASS H2: GET /stats<br>PASS H3: GET /currencies<br>PASS H4: GET /rates/2025-01-17<br>PASS H5: GET /rates/2025-01-18<br>PASS H6: GET /rates/2024-12-31<br>PASS H7: GET /rates/2025-13-01<br>PASS H8: GET /rates/latest<br>PASS H9: GET /convert?from=USD&amp;to=GBP&amp;amount=100&amp;date=2025-01-17<br>PASS H10: GET /convert?from=EUR&amp;to=JPY&amp;amount=250.25&amp;date=2025-01-05<br>PASS H11: GET /convert?from=GBP&amp;to=EUR&amp;amount=1000<br>PASS H12: GET /convert?from=SEK&amp;to=CNY&amp;amount=12345.67&amp;date=2025-01-20<br>PASS H13: GET /convert?from=USD&amp;to=XXX&amp;amount=1<br>PASS H14: GET /convert?from=USD&amp;to=GBP<br>PASS H15: GET /convert?from=USD&amp;to=GBP&amp;amount=abc<br>PASS H16: GET /convert?from=USD&amp;to=GBP&amp;amount=10&amp;date=2024-12-01<br>PASS H17: GET /history/USD?start=2025-01-20&amp;end=2025-01-24<br>PASS H18: GET /history/CHF?start=2025-01-27<br>PASS H19: GET /history/HRK<br>PASS H20: GET /history/USD?start=2025-02-01<br>PASS H21: GET /history/GBP?start=2025-01-31-x<br>PASS L1: fxrates load /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/FxRates/.git/drydock-candidates/951d9b17-aadd-442a-9ed4-20803b6bad14/application/sources/eurofxref-hist_2025-02-03_04.csv<br>PASS L2: GET /stats<br>PASS L3: GET /rates/latest<br>PASS L4: GET /rates/2025-02-01<br>PASS L5: GET /history/AUD?start=2025-01-30<br>FxRates: 35 passed, 0 failed (of 35)</p>
+<h2>Post-build programmatic acceptance</h2>
+<ul><li>PASS: 5908df45-ac93-533e-a191-dbbd3a668745 (VERIFICATION.md)</li></ul>
+<p>intent: The completed application passes every check in the supplied FxRates grader. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/FxRates/.git/drydock-candidates/951d9b17-aadd-442a-9ed4-20803b6bad14/application/.venv/bin/python provisioning: not required return code: 0 stdout:<br>PASS A1: fxrates init<br>PASS A2: fxrates load /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/FxRates/.git/drydock-candidates/951d9b17-aadd-442a-9ed4-20803b6bad14/application/sources/eurofxref-hist_2025-01.csv<br>PASS A3: fxrates load /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/FxRates/.git/drydock-candidates/951d9b17-aadd-442a-9ed4-20803b6bad14/application/sources/eurofxref-hist_2025-01.csv<br>PASS A4: fxrates load /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/FxRates/.git/drydock-candidates/951d9b17-aadd-442a-9ed4-20803b6bad14/application/sources/eurofxref-hist_bad.csv<br>PASS A5: fxrates load /tmp/tmp.syDYMyvVtX/no-such-file.csv<br>PASS U1: fxrates<br>PASS U2: fxrates frobnicate<br>PASS U3: fxrates load<br>PASS U4: fxrates serve --port notaport<br>PASS H1: GET /health<br>PASS H2: GET /stats<br>PASS H3: GET /currencies<br>PASS H4: GET /rates/2025-01-17<br>PASS H5: GET /rates/2025-01-18<br>PASS H6: GET /rates/2024-12-31<br>PASS H7: GET /rates/2025-13-01<br>PASS H8: GET /rates/latest<br>PASS H9: GET /convert?from=USD&amp;to=GBP&amp;amount=100&amp;date=2025-01-17<br>PASS H10: GET /convert?from=EUR&amp;to=JPY&amp;amount=250.25&amp;date=2025-01-05<br>PASS H11: GET /convert?from=GBP&amp;to=EUR&amp;amount=1000<br>PASS H12: GET /convert?from=SEK&amp;to=CNY&amp;amount=12345.67&amp;date=2025-01-20<br>PASS H13: GET /convert?from=USD&amp;to=XXX&amp;amount=1<br>PASS H14: GET /convert?from=USD&amp;to=GBP<br>PASS H15: GET /convert?from=USD&amp;to=GBP&amp;amount=abc<br>PASS H16: GET /convert?from=USD&amp;to=GBP&amp;amount=10&amp;date=2024-12-01<br>PASS H17: GET /history/USD?start=2025-01-20&amp;end=2025-01-24<br>PASS H18: GET /history/CHF?start=2025-01-27<br>PASS H19: GET /history/HRK<br>PASS H20: GET /history/USD?start=2025-02-01<br>PASS H21: GET /history/GBP?start=2025-01-31-x<br>PASS L1: fxrates load /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/FxRates/.git/drydock-candidates/951d9b17-aadd-442a-9ed4-20803b6bad14/application/sources/eurofxref-hist_2025-02-03_04.csv<br>PASS L2: GET /stats<br>PASS L3: GET /rates/latest<br>PASS L4: GET /rates/2025-02-01<br>PASS L5: GET /history/AUD?start=2025-01-30<br>FxRates: 35 passed, 0 failed (of 35)</p>
+<h2>Build summary</h2>
+<p>RESULT: SUCCESS</p>
+<p>FILES CHANGED:</p>
+<ul><li>None</li></ul>
+<p>SUMMARY: The supplied grader passed against a fresh initialized store: 35 checks passed, 0 failed.</p>
+<p>BLOCKERS:</p>
+<ul><li>None</li></ul></article>
+</main>
+</body>
+</html>

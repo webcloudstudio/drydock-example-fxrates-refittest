@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates/services/ecb_loader.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates/services/ecb_loader.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/FxRates/services/ecb_loader.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Complete-file validation and loading for ECB history CSV files.&quot;&quot;&quot;
+from __future__ import annotations
+
+import csv
+import re
+from datetime import date
+from pathlib import Path
+import os
+
+from persistence import open_database
+
+RATE = re.compile(r&quot;[0-9]+(?:\.[0-9]+)?\Z&quot;)
+CURRENCY = re.compile(r&quot;[A-Z]{3}\Z&quot;)
+
+
+def database_dsn() -&gt; str:
+    return os.environ.get(&quot;DATABASE_URL&quot;) or os.environ.get(&quot;DATABASE_PATH&quot;) or &quot;data/app.db&quot;
+
+
+def validate_ecb_file(path: str | Path) -&gt; tuple[int, int, list[tuple[str, str, str]]]:
+    &quot;&quot;&quot;Validate a complete ECB CSV without opening the configured database.&quot;&quot;&quot;
+    try:
+        with Path(path).open(&quot;r&quot;, newline=&quot;&quot;, encoding=&quot;utf-8-sig&quot;) as stream:
+            reader = csv.reader(stream)
+            rows = [(row, reader.line_num) for row in reader]
+    except (OSError, UnicodeError, csv.Error) as exc:
+        raise OSError(f&quot;cannot read ECB file: {exc}&quot;) from exc
+    if not rows:
+        raise ValueError(&quot;invalid CSV on line 1: CSV is empty&quot;)
+    header, header_line = rows[0]
+    if header and header[-1] == &quot;&quot;:
+        header = header[:-1]
+    if len(header) &lt; 2 or header[0] != &quot;Date&quot; or any(not CURRENCY.fullmatch(c) for c in header[1:]) or len(set(header[1:])) != len(header[1:]):
+        raise ValueError(f&quot;invalid ECB header on line {header_line}&quot;)
+    parsed: list[tuple[str, str, str]] = []
+    seen_dates: set[str] = set()
+    active_dates: set[str] = set()
+    for raw, line_number in rows[1:]:
+        values = list(raw)
+        if values and values[-1] == &quot;&quot;:
+            values.pop()
+        if len(values) != len(header):
+            raise ValueError(f&quot;invalid row width on line {line_number}&quot;)
+        date_text = values[0]
+        try:
+            parsed_date = date.fromisoformat(date_text)
+        except ValueError as exc:
+            raise ValueError(f&quot;invalid date on line {line_number}&quot;) from exc
+        if parsed_date.isoformat() != date_text or date_text in seen_dates:
+            raise ValueError(f&quot;invalid or duplicate date on line {line_number}&quot;)
+        seen_dates.add(date_text)
+        for currency, rate in zip(header[1:], values[1:], strict=True):
+            if rate == &quot;N/A&quot;:
+                continue
+            if not RATE.fullmatch(rate) or not any(ch != &quot;0&quot; and ch != &quot;.&quot; for ch in rate):
+                raise ValueError(f&quot;invalid rate on line {line_number}&quot;)
+            parsed.append((date_text, currency, rate))
+            active_dates.add(date_text)
+    return len(active_dates), len(parsed), parsed
+
+
+def load_ecb_file(path: str | Path) -&gt; tuple[int, int]:
+    &quot;&quot;&quot;Validate a whole ECB CSV, then upsert accepted rates; return date and rate counts.&quot;&quot;&quot;
+    dates, rates, parsed = validate_ecb_file(path)
+    db = open_database(database_dsn())
+    try:
+        for date_text, currency, rate in parsed:
+            db.rates.upsert(date=date_text, currency=currency, rate=rate)
+    finally:
+        db.close()
+    return dates, rates
+</pre></article>
+</main>
+</body>
+</html>

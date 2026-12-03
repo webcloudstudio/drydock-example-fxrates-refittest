@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/evidence/block-5.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/evidence/block-5.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/FxRates/evidence/block-5.md">Raw file</a></div></header>
+<article class="doc"><h1>Evidence: Block 5 · Service (block-5)</h1>
+<ul><li>block type: block</li><li>date: 2026-11-04</li><li>resulting state: closed/verified</li><li>story points (combined assembled cost): 3747</li><li>execution id: 20261105.042342.315Z-e26ae87d</li></ul>
+<h2>Stories built</h2>
+<ul><li>Provide an offline pytest suite and POSIX test runner. (automated-tests) [story]</li></ul>
+<h2>Acceptance tooling authorization</h2>
+<ul><li>FEATURE-Test-Suite.md#abe60271-cc2b-50c6-bcd3-51e07fde9de3: executable=sh; scope=test; authorization=existing Target environment</li></ul>
+<h2>Stacked context</h2>
+<ul><li>stack: python_compact.md (SP 812)</li><li>compass: COMPASS.md (SP 752)</li><li>implements: FEATURE-Test-Suite.md (SP 637)</li><li>context: ARCHITECTURE_compact.md (SP 177)</li><li>context: DATABASE_compact.md (SP 198)</li><li>stack: common_compact.md (SP 1079)</li></ul>
+<h2>Build directory changes</h2>
+<ul><li>bin/test.sh</li><li>conftest.py</li><li>data/app.db</li><li>data/app.db-shm</li><li>data/app.db-wal</li><li>tests/test_api_contract.py</li><li>tests/test_init_command.py</li><li>tests/test_loader_validation.py</li><li>tests/test_service_block.py</li></ul>
+<h2>Pre-build acceptance observation</h2>
+<ul><li>RED: abe60271-cc2b-50c6-bcd3-51e07fde9de3 (FEATURE-Test-Suite.md)</li></ul>
+<p>intent: The project&#x27;s POSIX test runner executes the pytest suite and returns success when the suite passes. return code: 1 stdout: sh: 0: cannot open bin/test.sh: No such file stderr: --- drydock: values at failure --- result = CompletedProcess(args=[&#x27;sh&#x27;, &#x27;bin/test.sh&#x27;], returncode=2, stdout=&#x27;&#x27;, stderr=&#x27;sh: 0: cannot open bin/test.sh: No such file\n&#x27;) --- drydock: end values --- Traceback (most recent call last): File &quot;abe60271-cc2b-50c6-bcd3-51e07fde9de3.py&quot;, line 6, in &lt;module&gt; assert result.returncode == 0 ^^^^^^^^^^^^^^^^^^^^^^ AssertionError</p>
+<h2>Post-build programmatic acceptance</h2>
+<ul><li>PASS: abe60271-cc2b-50c6-bcd3-51e07fde9de3 (FEATURE-Test-Suite.md)</li></ul>
+<p>intent: The project&#x27;s POSIX test runner executes the pytest suite and returns success when the suite passes. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/FxRates/.git/drydock-candidates/951d9b17-aadd-442a-9ed4-20803b6bad14/application/.venv/bin/python provisioning: not required return code: 0 stdout: ..........................................                               [100%] 42 passed in 10.09s</p>
+<h2>Repair attempts</h2>
+<ul><li>attempt 0 (initial build): failed; 0/1 checks; 43/45 cases model=gpt-6-luna; execution 20261105.041920.951Z-01f9815e; reason: programmatic acceptance failed: abe60271-cc2b-50c6-bcd3-51e07fde9de3</li><li>attempt 1 (repair 1): built; 1/1 checks model=gpt-6-luna; execution 20261105.042342.315Z-e26ae87d</li></ul>
+<h2>Build summary</h2>
+<p>RESULT: SUCCESS</p>
+<p>FILES CHANGED:</p>
+<ul><li>bin/test.sh</li><li>conftest.py</li><li>tests/test_api_contract.py</li><li>tests/test_init_command.py</li><li>tests/test_loader_validation.py</li><li>tests/test_service_block.py</li></ul>
+<p>SUMMARY: Updated the API tests to account for preloaded ECB currencies and use the seeded conversion date. Added the POSIX test runner and offline coverage for API contracts, initialization, and loader validation. <code>sh bin/test.sh</code> passed: 42 tests.</p>
+<p>BLOCKERS:</p>
+<ul><li>None</li></ul></article>
+</main>
+</body>
+</html>

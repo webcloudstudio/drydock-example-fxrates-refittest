@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261105.034823.514Z_fxrates_plan_codex.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261105.034823.514Z_fxrates_plan_codex.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261105.034823.514Z_fxrates_plan_codex.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>=== BEGIN ARTIFACT FEATURE-ECB-Load-Command.md ===
+# FEATURE: ECB Load Command
+
+| Field | Value |
+|-------|-------|
+| Version | 20261105 V1 |
+| Description | Loads a validated ECB CSV file through the command line. |
+| Depends On | FEATURE-CLI-Foundation.md, FEATURE-ECB-Loader.md |
+| Provides | fxrates load |
+| Consumes | cli.main, load_ecb_file |
+
+## Questions
+
+- None.
+
+## Purpose
+
+Expose the ECB file loader through `fxrates load &lt;csv&gt;`. Successful loads print a two-line CSV summary: the header `dates,rates`, then the count of dates with at least one stored rate and the number of rates stored.
+
+## Behavior
+
+- A successful load exits `0` and prints the loader’s date and rate counts in CSV format.
+- A wrong argument count exits `2`.
+- An unreadable file exits `1`.
+- A file rejected by the loader exits `3`.
+- A failed command writes no standard output and one diagnostic line to standard error.
+- The loader validates the complete file before writing, so a rejected file stores nothing.
+
+## Programmatic Acceptance
+
+=== AC load-command-summary ===
+Intent: A valid staged ECB file loads successfully and the command reports the number of dates with rates and stored rates in its CSV output.
+Requires: python-package=pytest; scope=test
+
+import csv
+import io
+from cli.testing import cli_runner
+
+code, out, err = cli_runner(&quot;load&quot;, &quot;sources/eurofxref-hist_2025-01.csv&quot;)
+assert code == 0
+rows = list(csv.reader(io.StringIO(out)))
+assert rows[0] == [&quot;dates&quot;, &quot;rates&quot;]
+assert rows[1] == [&quot;22&quot;, &quot;176&quot;]
+=== END AC load-command-summary ===
+
+=== AC load-command-usage ===
+Intent: The load command rejects a missing file argument with the source-defined usage exit code.
+Requires: python-package=pytest; scope=test
+
+from cli.testing import cli_runner
+
+code, out, err = cli_runner(&quot;load&quot;)
+assert code == 2
+=== END AC load-command-usage ===
+
+=== AC load-command-operational-error ===
+Intent: The load command reports an unreadable file with the source-defined operational exit code.
+Requires: python-package=pytest; scope=test
+
+from cli.testing import cli_runner
+
+code, out, err = cli_runner(&quot;load&quot;, &quot;sources/no-such-file.csv&quot;)
+assert code == 1
+=== END AC load-command-operational-error ===
+
+=== AC load-command-rejected-file ===
+Intent: A file with an invalid rate is rejected with the source-defined rejected-file exit code.
+Requires: python-package=pytest; scope=test
+
+from cli.testing import cli_runner
+
+code, out, err = cli_runner(&quot;load&quot;, &quot;sources/eurofxref-hist_bad.csv&quot;)
+assert code == 3
+=== END AC load-command-rejected-file ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- Preserve the loader’s full-file validation and atomicity guarantees.
+- On failure, emit no standard output and one diagnostic line to standard error.
+- Do not access the database outside the generated persistence library.
+
+=== END ARTIFACT ===
+=== BEGIN ARTIFACT FEATURE-API-Health-Stats.md ===
+# FEATURE: API Health and Statistics
+
+| Field | Value |
+|-------|-------|
+| Version | 20261105 V1 |
+| Description | Provides service health and stored-rate statistics endpoints. |
+| Depends On | ARCHITECTURE.md, DATABASE.md |
+| Provides | GET /health, GET /stats |
+| Consumes | app_server.create_app, rates.list |
+
+## Questions
+
+- None.
+
+## Purpose
+
+Provide a health response and statistics derived from the configured rates store. Statistics report distinct publication dates, stored rate rows, and the earliest and latest publication dates. An empty store reports null date bounds.
+
+## Behavior
+
+- `GET /health` returns status 200 with a JSON object whose status is `ok`.
+- `GET /stats` returns status 200 with date count, rate count, and first and last publication dates.
+- When the store has no rates, the date and rate counts are zero and both bounds are null.
+
+## Programmatic Acceptance
+
+=== AC health-endpoint ===
+Intent: The health route is reachable and returns the service health response.
+Requires: python-package=pytest; scope=test
+Requires: python-package=fastapi; scope=test
+Requires: python-package=httpx2; scope=test
+
+from app_server.testing import web_client
+
+client = web_client()
+response = client.get(&quot;/health&quot;)
+assert response.status_code == 200
+assert response.json()[&quot;status&quot;] == &quot;ok&quot;
+=== END AC health-endpoint ===
+
+=== AC stats-empty-store ===
+Intent: Statistics report zero counts and null date bounds when the configured rates store has no rows.
+Requires: python-package=pytest; scope=test
+Requires: python-package=fastapi; scope=test
+Requires: python-package=httpx2; scope=test
+
+from app_server.testing import web_client
+from persistence.testing import db_session
+
+with db_session() as db:
+    db.rates.list()
+
+client = web_client()
+response = client.get(&quot;/stats&quot;)
+assert response.status_code == 200
+body = response.json()
+assert body[&quot;dates&quot;] == 0
+assert body[&quot;rates&quot;] == 0
+assert body[&quot;first&quot;] is None
+assert body[&quot;last&quot;] is None
+=== END AC stats-empty-store ===
+
+=== AC stats-populated-store ===
+Intent: Statistics count the supplied publication dates and rows and derive their date bounds from stored data.
+Requires: python-package=pytest; scope=test
+Requires: python-package=fastapi; scope=test
+Requires: python-package=httpx2; scope=test
+
+from app_server.testing import web_client
+from persistence.testing import db_session
+
+rows = [
+    (&quot;2099-01-02&quot;, &quot;ZZZ&quot;, &quot;0.943&quot;),
+    (&quot;2099-01-02&quot;, &quot;YYY&quot;, &quot;1.5&quot;),
+    (&quot;2099-01-04&quot;, &quot;ZZZ&quot;, &quot;7.45&quot;),
+]
+with db_session() as db:
+    for date, currency, rate in rows:
+        db.rates.upsert(date=date, currency=currency, rate=rate)
+
+client = web_client()
+response = client.get(&quot;/stats&quot;)
+assert response.status_code == 200
+body = response.json()
+assert body[&quot;dates&quot;] == len({date for date, currency, rate in rows})
+assert body[&quot;rates&quot;] == len(rows)
+assert body[&quot;first&quot;] == min(date for date, currency, rate in rows)
+assert body[&quot;last&quot;] == max(date for date, currency, rate in rows)
+=== END AC stats-populated-store ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- Derive all statistics from persisted rates; do not hardcode counts or date bounds.
+- Use the declared persistence operations and do not open a database driver directly.
+
+=== END ARTIFACT ===
+=== BEGIN ARTIFACT FEATURE-API-Currencies.md ===
+# FEATURE: API Currencies
+
+| Field | Value |
+|-------|-------|
+| Version | 20261105 V1 |
+| Description | Lists currencies represented by stored rates. |
+| Depends On | ARCHITECTURE.md, DATABASE.md |
+| Provides | GET /currencies |
+| Consumes | app_server.create_app, rates.list |
+
+## Questions
+
+- None.
+
+## Purpose
+
+List currencies with at least one stored rate, sorted by currency code, and identify EUR as the base currency.
+
+## Behavior
+
+- `GET /currencies` returns status 200.
+- The response includes base `EUR` and the ascending set of currencies present in stored rates.
+- EUR is not added to the available-currency list unless it has a stored rate.
+
+## Programmatic Acceptance
+
+=== AC currencies-endpoint ===
+Intent: The currencies route is reachable and returns the base currency alongside the sorted currencies represented in the store.
+Requires: python-package=pytest; scope=test
+Requires: python-package=fastapi; scope=test
+Requires: python-package=httpx2; scope=test
+
+from app_server.testing import web_client
+from persistence.testing import db_session
+
+stored = [
+    (&quot;2099-01-02&quot;, &quot;ZZZ&quot;, &quot;0.943&quot;),
+    (&quot;2099-01-02&quot;, &quot;YYY&quot;, &quot;1.5&quot;),
+    (&quot;2099-01-03&quot;, &quot;ZZZ&quot;, &quot;7.45&quot;),
+]
+with db_session() as db:
+    for date, currency, rate in stored:
+        db.rates.upsert(date=date, currency=currency, rate=rate)
+
+client = web_client()
+response = client.get(&quot;/currencies&quot;)
+assert response.status_code == 200
+body = response.json()
+assert body[&quot;base&quot;] == &quot;EUR&quot;
+assert body[&quot;currencies&quot;] == sorted({currency for date, currency, rate in stored})
+=== END AC currencies-endpoint ===
+
+=== AC currencies-empty-store ===
+Intent: An empty rates store produces an empty currency list while retaining EUR as the base.
+Requires: python-package=pytest; scope=test
+Requires: python-package=fastapi; scope=test
+Requires: python-package=httpx2; scope=test
+
+from app_server.testing import web_client
+
+client = web_client()
+response = client.get(&quot;/currencies&quot;)
+assert response.status_code == 200
+body = response.json()
+assert body[&quot;base&quot;] == &quot;EUR&quot;
+assert body[&quot;currencies&quot;] == []
+=== END AC currencies-empty-store ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- Include only currencies with at least one stored rate.
+- Sort currency codes in ascending order and use EUR as the base.
+- Do not access the database outside the generated persistence library.
+
+=== END ARTIFACT ===
+=== BEGIN ARTIFACT FEATURE-API-Rates.md ===
+# FEATURE: API Rates
+
+| Field | Value |
+|-------|-------|
+| Version | 20261105 V1 |
+| Description | Returns rates for an effective publication date or the latest publication. |
+| Depends On | ARCHITECTURE.md, DATABASE.md |
+| Provides | GET /rates/{date}, GET /rates/latest |
+| Consumes | app_server.create_app, rates.list |
+
+## Questions
+
+- None.
+
+## Purpose
+
+Return the rates from the latest ECB publication on or before a requested date, or from the latest publication when requested through `/rates/latest`.
+
+## Behavior
+
+- A date request echoes the requested date and returns the effective publication date.
+- A request before the first publication returns 404; a malformed calendar date returns 422.
+- `/rates/latest` uses the latest stored publication and reports `latest` as the requested value.
+- Rates are returned as the stored text, with EUR as the base.
+
+## Programmatic Acceptance
+
+=== AC rates-effective-date ===
+Intent: A date without a publication resolves to the latest seeded publication on or before it, and the returned rates preserve their input text.
+Requires: python-package=pytest; scope=test
+Requires: python-package=fastapi; scope=test
+Requires: python-package=httpx2; scope=test
+
+from app_server.testing import web_client
+from persistence.testing import db_session
+
+requested = &quot;2099-01-03&quot;
+publication = &quot;2099-01-02&quot;
+currency = &quot;ZZZ&quot;
+rate = &quot;0.943&quot;
+with db_session() as db:
+    db.rates.upsert(date=publication, currency=currency, rate=rate)
+
+client = web_client()
+response = client.get(f&quot;/rates/{requested}&quot;)
+assert response.status_code == 200
+body = response.json()
+assert body[&quot;date&quot;] == publication
+assert body[&quot;requested&quot;] == requested
+assert body[&quot;base&quot;] == &quot;EUR&quot;
+assert body[&quot;rates&quot;][currency] == rate
+=== END AC rates-effective-date ===
+
+=== AC rates-latest ===
+Intent: The latest route returns rates from the latest seeded publication and identifies the request as latest.
+Requires: python-package=pytest; scope=test
+Requires: python-package=fastapi; scope=test
+Requires: python-package=httpx2; scope=test
+
+from app_server.testing import web_client
+from persistence.testing import db_session
+
+publication = &quot;2099-01-04&quot;
+currency = &quot;YYY&quot;
+rate = &quot;7.45&quot;
+with db_session() as db:
+    db.rates.upsert(date=publication, currency=currency, rate=rate)
+
+client = web_client()
+response = client.get(&quot;/rates/latest&quot;)
+assert response.status_code == 200
+body = response.json()
+assert body[&quot;date&quot;] == publication
+assert body[&quot;requested&quot;] == &quot;latest&quot;
+assert body[&quot;base&quot;] == &quot;EUR&quot;
+assert body[&quot;rates&quot;][currency] == rate
+=== END AC rates-latest ===
+
+=== AC rates-errors ===
+Intent: The date route returns 404 when no publication exists by the requested date and 422 for a malformed calendar date.
+Requires: python-package=pytest; scope=test
+Requires: python-package=fastapi; scope=test
+Requires: python-package=httpx2; scope=test
+
+from app_server.testing import web_client
+from persistence.testing import db_session
+
+publication = &quot;2099-01-02&quot;
+currency = &quot;ZZZ&quot;
+rate = &quot;0.943&quot;
+with db_session() as db:
+    db.rates.upsert(date=publication, currency=currency, rate=rate)
+
+client = web_client()
+not_found = client.get(&quot;/rates/1999-01-01&quot;)
+assert not_found.status_code == 404
+malformed = client.get(&quot;/rates/2099-13-01&quot;)
+assert malformed.status_code == 422
+=== END AC rates-errors ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- Resolve dates using stored publications only, never a hardcoded calendar or rate.
+- Preserve each rate’s stored text in JSON.
+- Return 404 when no publication is on or before the request and 422 for malformed dates.
+
+=== END ARTIFACT ===
+=== BEGIN ARTIFACT FEATURE-API-Convert.md ===
+# FEATURE: API Convert
+
+| Field | Value |
+|-------|-------|
+| Version | 20261105 V1 |
+| Description | Converts amounts between currencies using effective ECB rates. |
+| Depends On | ARCHITECTURE.md, DATABASE.md |
+| Provides | GET /convert |
+| Consumes | app_server.create_app, rates.list |
+
+## Questions
+
+- None.
+
+## Purpose
+
+Convert an amount between two currencies using ECB rates for the effective publication date. EUR has an implicit rate of one. Compute with `Decimal`, preserving the original amount string in the response.
+
+## Behavior
+
+- The amount must match `[0-9]+(\.[0-9]+)?`; required inputs and malformed values return 422.
+- The optional date uses the latest publication on or before it; without a date, use the latest publication.
+- A currency without an effective rate returns 404.
+- The returned cross-rate is rounded half-even to six decimal places. The result is computed from unrounded source rates and rounded half-even to two decimal places.
+
+## Programmatic Acceptance
+
+=== AC convert-derived-values ===
+Intent: Conversion returns the effective date, echoes the supplied amount, and computes the cross-rate and result from stored Decimal rates with the specified rounding.
+Requires: python-package=pytest; scope=test
+Requires: python-package=fastapi; scope=test
+Requires: python-package=httpx2; scope=test
+
+from decimal import Decimal, ROUND_HALF_EVEN
+from app_server.testing import web_client
+from persistence.testing import db_session
+
+publication = &quot;2099-01-02&quot;
+from_currency = &quot;ZZZ&quot;
+to_currency = &quot;YYY&quot;
+from_rate = &quot;2&quot;
+to_rate = &quot;5&quot;
+amount = &quot;2.00&quot;
+expected_rate = (Decimal(to_rate) / Decimal(from_rate)).quantize(
+    Decimal(&quot;0.000001&quot;), rounding=ROUND_HALF_EVEN
+)
+expected_result = (Decimal(amount) * Decimal(to_rate) / Decimal(from_rate)).quantize(
+    Decimal(&quot;0.01&quot;), rounding=ROUND_HALF_EVEN
+)
+with db_session() as db:
+    db.rates.upsert(date=publication, currency=from_currency, rate=from_rate)
+    db.rates.upsert(date=publication, currency=to_currency, rate=to_rate)
+
+client = web_client()
+response = client.get(
+    &quot;/convert&quot;,
+    params={&quot;from&quot;: from_currency, &quot;to&quot;: to_currency, &quot;amount&quot;: amount, &quot;date&quot;: publication},
+)
+assert response.status_code == 200
+body = response.json()
+assert body[&quot;date&quot;] == publication
+assert body[&quot;from&quot;] == from_currency
+assert body[&quot;to&quot;] == to_currency
+assert body[&quot;amount&quot;] == amount
+assert body[&quot;rate&quot;] == f&quot;{expected_rate:.6f}&quot;
+assert body[&quot;result&quot;] == f&quot;{expected_result:.2f}&quot;
+=== END AC convert-derived-values ===
+
+=== AC convert-validation-and-missing-rate ===
+Intent: Conversion rejects a missing required amount and malformed amount with 422, and an unavailable currency with 404.
+Requires: python-package=pytest; scope=test
+Requires: python-package=fastapi; scope=test
+Requires: python-package=httpx2; scope=test
+
+from app_server.testing import web_client
+from persistence.testing import db_session
+
+publication = &quot;2099-01-02&quot;
+currency = &quot;ZZZ&quot;
+rate = &quot;2&quot;
+with db_session() as db:
+    db.rates.upsert(date=publication, currency=currency, rate=rate)
+
+client = web_client()
+missing = client.get(&quot;/convert&quot;, params={&quot;from&quot;: currency, &quot;to&quot;: currency})
+assert missing.status_code == 422
+malformed = client.get(
+    &quot;/convert&quot;, params={&quot;from&quot;: currency, &quot;to&quot;: currency, &quot;amount&quot;: &quot;1x&quot;}
+)
+assert malformed.status_code == 422
+unknown = client.get(
+    &quot;/convert&quot;, params={&quot;from&quot;: currency, &quot;to&quot;: &quot;XXX&quot;, &quot;amount&quot;: &quot;1&quot;}
+)
+assert unknown.status_code == 404
+=== END AC convert-validation-and-missing-rate ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- Use `Decimal` for all arithmetic; never convert rates or amounts to floating point.
+- Compute the result from the unrounded source rates, not the rounded response rate.
+- Preserve the supplied amount string and use half-even rounding at the specified output boundaries.
+- Do not access the database outside the generated persistence library.
+
+=== END ARTIFACT ===</pre></article>
+</main>
+</body>
+</html>

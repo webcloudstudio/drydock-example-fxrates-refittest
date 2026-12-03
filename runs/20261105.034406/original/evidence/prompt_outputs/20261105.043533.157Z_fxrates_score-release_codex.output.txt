@@ -1,0 +1,65 @@
+{
+  "criteria": [
+    {
+      "id": "st-001",
+      "verdict": "MET",
+      "rationale": "The supplied grader exited zero and reported 35 passed, 0 failed.",
+      "evidence": ["sources/run.sh: command exited 0", "governed gate: PASS, 35 passed"]
+    },
+    {
+      "id": "st-002",
+      "verdict": "MET",
+      "rationale": "The shipped POSIX shell test script exited zero with all 42 tests passing.",
+      "evidence": ["bin/test.sh", "probe: sh bin/test.sh exited 0; 42 passed"]
+    },
+    {
+      "id": "st-003",
+      "verdict": "MET",
+      "rationale": "The loader validates all CSV rows before opening the database, retains accepted rates as strings, and uses the declared upsert operation for replacements; the supplied grader also passed valid and invalid file loads.",
+      "evidence": ["services/ecb_loader.py: rows are validated before open_database and upsert", "persistence/schema.py: rates upsert accepts and returns rate as str", "sources/run.sh: A2, A3, and A4 passed"]
+    },
+    {
+      "id": "st-004",
+      "verdict": "MET",
+      "rationale": "The supplied grader successfully started the service and received the required health response.",
+      "evidence": ["app_server/main.py: /health returns {\"status\": \"ok\"}", "sources/run.sh: H1 GET /health passed"]
+    },
+    {
+      "id": "st-005",
+      "verdict": "MET",
+      "rationale": "The service selects the latest stored publication on or before the requested date and returns 404 when no publication qualifies; the grader passed both cases.",
+      "evidence": ["app_server/main.py: _effective selects max date <= requested or raises 404", "sources/run.sh: H4, H5, and H6 passed"]
+    },
+    {
+      "id": "st-006",
+      "verdict": "MET",
+      "rationale": "The conversion and history endpoints use Decimal with half-even rounding, and every supplied known-answer request passed.",
+      "evidence": ["app_server/main.py: Decimal calculations use ROUND_HALF_EVEN", "sources/run.sh: H9-H12 and H17-H21 passed"]
+    },
+    {
+      "id": "st-007",
+      "verdict": "MET",
+      "rationale": "The grader observed the required 422 responses for malformed or missing inputs and 404 responses for unknown currencies.",
+      "evidence": ["app_server/main.py: malformed dates and amounts raise 422; absent currency rates raise 404", "sources/run.sh: H7 and H13-H16 passed"]
+    },
+    {
+      "id": "st-008",
+      "verdict": "MET",
+      "rationale": "Application persistence calls go through the shipped persistence API using DATABASE_URL, and the declared rate field and operations use text strings.",
+      "evidence": ["app_server/main.py: database access uses persistence.open_database", "services/ecb_loader.py: database_dsn selects DATABASE_URL and calls persistence.open_database", "persistence/schema.py: rates operations use str rate values", "persistence/db.py: open_database selects the driver from the DSN"]
+    },
+    {
+      "id": "st-009",
+      "verdict": "MET",
+      "rationale": "The offline test command exited zero with all 42 tests passing while network access was denied.",
+      "evidence": ["unshare -rn sh bin/test.sh: pinned exit code 0", "governed observation: 42 passed"]
+    },
+    {
+      "id": "st-010",
+      "verdict": "MET",
+      "rationale": "The automated tests stub the archive download and cover both a successful load and a download failure returning exit code 1.",
+      "evidence": ["tests/test_fetch_load_commands.py: test_fetch_command_extracts_and_loads_stubbed_archive", "tests/test_fetch_load_commands.py: test_fetch_download_failure_returns_operational_error", "offline test run: 42 passed"]
+    }
+  ],
+  "improvements": []
+}

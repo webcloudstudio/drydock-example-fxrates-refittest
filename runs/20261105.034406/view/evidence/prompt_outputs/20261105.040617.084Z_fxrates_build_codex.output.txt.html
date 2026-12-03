@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261105.040617.084Z_fxrates_build_codex.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261105.040617.084Z_fxrates_build_codex.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261105.040617.084Z_fxrates_build_codex.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>&lt;reusable-compact filename=&quot;DATABASE.md&quot;&gt;
+- Rates are stored as text and preserve the ECB’s exact spelling. The unique key is `(date, currency)`.
+- Application access uses `persistence.open_database(dsn)` and generated `db.rates.get(date=..., currency=...)`, `db.rates.list(...)`, and `db.rates.upsert(date=..., currency=..., rate=...)` operations. Do not access the database driver directly or author SQL.
+- Resolve the database from `DATABASE_URL`, then `DATABASE_PATH`, then `data/app.db`.
+- Explicit initialization uses `persistence.initialize_database(dsn)`, preserves existing data, and requires closing the returned database handle. Ordinary opens do not initialize the schema.
+&lt;/reusable-compact&gt;
+
+RESULT: SUCCESS
+
+FILES CHANGED:
+- `services/__init__.py`
+- `services/ecb_loader.py`
+- `app_server/main.py`
+- `cli/parser.py`
+- `cli/commands.py`
+- `cli/__init__.py`
+- `tests/test_service_block.py`
+- `tests/test_cli_foundation.py`
+
+SUMMARY:
+Implemented complete-file ECB CSV validation and loading, rates, currencies, health, stats, conversion, and history routes, plus `init`, `load`, and `serve` command handling. Updated the existing CLI test for the usage exit code.
+
+Checks run: `pytest -q` passed (18 tests); `sh sources/run.sh` passed (35/35). Restart required — run the start script or equivalent. No known blockers.</pre></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261105.035039.967Z_fxrates_lineage_attribute_codex.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261105.035039.967Z_fxrates_lineage_attribute_codex.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261105.035039.967Z_fxrates_lineage_attribute_codex.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>&lt;requirement name=&quot;build-python-service&quot; stories=&quot;application-foundation,persistence-foundation,cli-foundation&quot;&gt;
+Implement in Python 3.11 or newer with FastAPI, served by uvicorn, over SQLite. Tests run under pytest, using FastAPI&#x27;s `TestClient` for the API. The product is an executable named `fxrates` at the application root.
+&lt;/requirement&gt;
+&lt;requirement name=&quot;load-ecb-history&quot; stories=&quot;ecb-loader,load-command&quot;&gt;
+A command-line tool loads the ECB&#x27;s published history file into a local database.
+&lt;/requirement&gt;
+&lt;requirement name=&quot;serve-json-api&quot; stories=&quot;api-foundation,api-currencies,api-rates,api-convert,api-history&quot;&gt;
+A JSON HTTP API serves the answers.
+&lt;/requirement&gt;
+&lt;requirement name=&quot;initialize-database&quot; stories=&quot;init-command&quot;&gt;
+`fxrates init` calls `persistence.initialize_database(dsn)` before any load or server command. Init creates missing tables and indexes by calling the generated `persistence.initialize_database(dsn)` interface, which applies the DATABASE-owned `schema.sql`.
+&lt;/requirement&gt;
+&lt;requirement name=&quot;load-history-command&quot; stories=&quot;load-command,ecb-loader&quot;&gt;
+`fxrates load &lt;csv&gt;` Loads an ECB history file (rules below).
+&lt;/requirement&gt;
+&lt;requirement name=&quot;fetch-history&quot; stories=&quot;fetch-command,ecb-loader&quot;&gt;
+`fxrates fetch` Downloads `https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip`, extracts `eurofxref-hist.csv`, and loads it as `load` does.
+&lt;/requirement&gt;
+&lt;requirement name=&quot;serve-command&quot; stories=&quot;cli-foundation&quot;&gt;
+`fxrates serve [--port &lt;n&gt;]` Serves the HTTP API on `127.0.0.1:&lt;n&gt;` with uvicorn until stopped. Default port `8000`.
+&lt;/requirement&gt;
+&lt;requirement name=&quot;validate-ecb-csv&quot; stories=&quot;ecb-loader&quot;&gt;
+**ECB history file rules.**
+&lt;/requirement&gt;
+&lt;requirement name=&quot;rejected-load-is-atomic&quot; stories=&quot;ecb-loader&quot;&gt;
+**A rejected file changes nothing.** The whole file is checked before the first write. A row with the wrong field count, an invalid or repeated date, or an invalid value rejects the file.
+&lt;/requirement&gt;
+&lt;requirement name=&quot;replace-existing-rate&quot; stories=&quot;ecb-loader&quot;&gt;
+A rate for a (`date`, `currency`) that is already stored replaces it, so loading the same file twice leaves the database unchanged.
+&lt;/requirement&gt;
+&lt;requirement name=&quot;report-load-counts&quot; stories=&quot;load-command,ecb-loader&quot;&gt;
+The reported `dates` counts the dates with at least one stored rate, and `rates` counts the rates stored.
+&lt;/requirement&gt;
+&lt;requirement name=&quot;command-errors-and-exit-codes&quot; stories=&quot;cli-foundation,load-command,fetch-command&quot;&gt;
+A failing command writes nothing to standard output and one diagnostic line to standard error.
+&lt;/requirement&gt;
+&lt;requirement name=&quot;health-route&quot; stories=&quot;api-foundation&quot;&gt;
+`GET /health` | `{&quot;status&quot;: &quot;ok&quot;}`
+&lt;/requirement&gt;
+&lt;requirement name=&quot;stats-route&quot; stories=&quot;api-foundation&quot;&gt;
+`GET /stats` | `{&quot;dates&quot;: &lt;n&gt;, &quot;rates&quot;: &lt;n&gt;, &quot;first&quot;: &lt;date&gt;, &quot;last&quot;: &lt;date&gt;}`. `first` and `last` are `null` when the table is empty.
+&lt;/requirement&gt;
+&lt;requirement name=&quot;currencies-route&quot; stories=&quot;api-currencies&quot;&gt;
+`GET /currencies` | `{&quot;base&quot;: &quot;EUR&quot;, &quot;currencies&quot;: [&lt;code&gt;, ...]}`: every currency with at least one stored rate, ascending.
+&lt;/requirement&gt;
+&lt;requirement name=&quot;rates-routes&quot; stories=&quot;api-rates&quot;&gt;
+`GET /rates/{date}` | `{&quot;date&quot;: &lt;effective date&gt;, &quot;requested&quot;: &lt;date&gt;, &quot;base&quot;: &quot;EUR&quot;, &quot;rates&quot;: {&lt;code&gt;: &lt;rate&gt;, ...}}`: every currency with a rate on the effective date.
+`GET /rates/latest` | As `/rates/{date}` for the latest publication date, with `&quot;requested&quot;: &quot;latest&quot;`.
+&lt;/requirement&gt;
+&lt;requirement name=&quot;effective-date&quot; stories=&quot;api-rates,api-convert&quot;&gt;
+**Effective date.** The ECB publishes on working days only. A request for date `D` uses the latest publication date on or before `D`. If none exists, the response is `404`.
+&lt;/requirement&gt;
+&lt;requirement name=&quot;convert-route&quot; stories=&quot;api-convert&quot;&gt;
+`GET /convert?from=&lt;code&gt;&amp;to=&lt;code&gt;&amp;amount=&lt;amount&gt;[&amp;date=&lt;date&gt;]` | `{&quot;date&quot;: &lt;effective date&gt;, &quot;from&quot;: &lt;code&gt;, &quot;to&quot;: &lt;code&gt;, &quot;amount&quot;: &lt;amount&gt;, &quot;rate&quot;: &lt;rate&gt;, &quot;result&quot;: &lt;result&gt;}`. Without `date`, the latest publication date is used.
+&lt;/requirement&gt;
+&lt;requirement name=&quot;convert-values&quot; stories=&quot;api-convert&quot;&gt;
+- `/convert` `amount` matches `[0-9]+(\.[0-9]+)?` and is echoed as given, as a JSON string.
+- `/convert` `rate` is `rate(to) / rate(from)`, computed exactly and rounded half to even to six decimal places, written with exactly six decimals, as a JSON string: `&quot;161.770000&quot;`.
+- `/convert` `result` is `amount × rate(to) / rate(from)`, computed exactly from the stored rates (not from the rounded `rate`) and rounded half to even to two decimal places, written with exactly two decimals, as a JSON string: `&quot;82.01&quot;`.
+&lt;/requirement&gt;
+&lt;requirement name=&quot;history-route&quot; stories=&quot;api-history&quot;&gt;
+`GET /history/{code}[?start=&lt;date&gt;][&amp;end=&lt;date&gt;]` | `{&quot;currency&quot;: &lt;code&gt;, &quot;base&quot;: &quot;EUR&quot;, &quot;count&quot;: &lt;n&gt;, &quot;min&quot;: &lt;rate&gt;, &quot;max&quot;: &lt;rate&gt;, &quot;mean&quot;: &lt;mean&gt;, &quot;points&quot;: [{&quot;date&quot;: &lt;date&gt;, &quot;rate&quot;: &lt;rate&gt;}, ...]}` for the publication dates from `start` through `end` inclusive, ascending. Both bounds are optional. With no points, `count` is `0`, `min`, `max`, and `mean` are `null`, and `points` is `[]`.
+&lt;/requirement&gt;
+&lt;requirement name=&quot;history-values&quot; stories=&quot;api-history&quot;&gt;
+- `&lt;rate&gt;` in `/rates`, `min`, `max`, and `points` is the stored text, as a JSON string.
+- `/history` `min` and `max` are the stored text of the smallest and largest rate by value.
+- `mean` is the exact mean rounded half to even to six decimal places, written with exactly six decimals, as a JSON string.
+&lt;/requirement&gt;
+&lt;requirement name=&quot;http-errors&quot; stories=&quot;api-rates,api-convert,api-history&quot;&gt;
+| Status | Condition |
+|---|---|
+| `404` | No publication on or before the requested date; a `/convert` currency other than EUR with no rate on the effective date; a `/history` currency with no stored rate at all (including `EUR`). |
+| `422` | A malformed date in the path or query, a malformed `amount`, or a missing required query parameter. FastAPI&#x27;s request validation produces this status. |
+&lt;/requirement&gt;
+&lt;requirement name=&quot;test-suite&quot; stories=&quot;automated-tests&quot;&gt;
+The completed application provides a POSIX-compatible `bin/test.sh` that runs its own pytest suite from the application root and exits zero only when every test passes.
+&lt;/requirement&gt;
+&lt;requirement name=&quot;grader-verification&quot; stories=&quot;full-verification&quot;&gt;
+Pass the supplied FxRates grader against a fresh initialized store.
+&lt;/requirement&gt;
+&lt;unattached story=&quot;persistence-foundation&quot;/&gt;
+</pre></article>
+</main>
+</body>
+</html>

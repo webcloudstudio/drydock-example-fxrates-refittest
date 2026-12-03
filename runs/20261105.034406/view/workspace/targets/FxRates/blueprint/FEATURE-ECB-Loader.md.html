@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/blueprint/FEATURE-ECB-Loader.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/blueprint/FEATURE-ECB-Loader.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/FxRates/blueprint/FEATURE-ECB-Loader.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: 29275f15-84ea-45d4-8c93-8ab75c80dd31 drydock_core_id: 29275f15-84ea-45d4-8c93-8ab75c80dd31</p>
+<hr>
+<h1>FEATURE: ECB Loader</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261105 V1</td></tr><tr><td>Description</td><td>Validates ECB history CSV files completely before atomically replacing stored rates.</td></tr><tr><td>Depends On</td><td>DATABASE.md, ARCHITECTURE.md</td></tr><tr><td>Provides</td><td>load_ecb_file</td></tr><tr><td>Consumes</td><td>rates.upsert</td></tr></tbody></table></div>
+<h2>Purpose</h2>
+<p>Load ECB history files into the configured rates store. The loader owns parsing, complete-file validation, and the write boundary; the CLI load and fetch commands call this interface.</p>
+<h2>Processing Contract</h2>
+<ul><li>Read the entire CSV before the first persistence write.</li><li>The header begins with <code>Date</code>; remaining nonempty fields are three-letter uppercase currency codes. Ignore a trailing empty field caused by the ECB&#x27;s trailing comma.</li><li>For each row, require a real calendar date in <code>YYYY-MM-DD</code> form, unique within the file, and exactly one value per currency after trailing-empty-field handling.</li><li>Accept <code>N/A</code> as an absent rate and do not store it. Every other rate must match <code>[0-9]+(\.[0-9]+)?</code> and be nonzero.</li><li>Reject the whole file if any header, row width, date, duplicate date, or rate is invalid. A rejected file performs no writes.</li><li>Store accepted rate strings exactly as supplied, replacing existing values for the same date and currency through <code>rates.upsert</code>.</li><li>Report the number of distinct dates with at least one stored rate and the number of rates stored from the file.</li></ul>
+<h2>Interface</h2>
+<p><code>load_ecb_file(path)</code> returns the counts needed by the command layer: dates with at least one non-N/A rate and non-N/A rates in the accepted file. It raises a validation error for rejected content and an operational error when the file cannot be read.</p>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC loader-preserves-text ===<br>Intent: The loader stores supplied published rate text without normalization and replaces a matching stored rate.<br>Requires: python-package=pytest; scope=test</p>
+<p>import csv import tempfile from pathlib import Path from persistence.testing import db_session from services.ecb_loader import load_ecb_file</p>
+<p>date = &quot;2099-01-02&quot; currency = &quot;ZZZ&quot; published = &quot;0.943&quot; replacement = &quot;0.9430&quot;</p>
+<p>with db_session() as db: db.rates.upsert(date=date, currency=currency, rate=replacement)</p>
+<p>with tempfile.TemporaryDirectory() as directory: path = Path(directory) / &quot;history.csv&quot; with path.open(&quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as stream: writer = csv.writer(stream, lineterminator=&quot;\n&quot;) writer.writerow([&quot;Date&quot;, currency, &quot;&quot;]) writer.writerow([date, published, &quot;&quot;]) result = load_ecb_file(path) with db_session() as db: row = db.rates.get(date=date, currency=currency) assert row is not None assert row.rate == published</p>
+<p>=== END AC loader-preserves-text ===</p>
+<p>=== AC loader-rejects-without-writing ===<br>Intent: A malformed rate in any row rejects the complete file before its valid earlier row can be stored.<br>Requires: python-package=pytest; scope=test</p>
+<p>import csv import tempfile from pathlib import Path from persistence.testing import db_session from services.ecb_loader import load_ecb_file</p>
+<p>valid_date = &quot;2099-01-03&quot; invalid_date = &quot;2099-01-04&quot; currency = &quot;ZZZ&quot;</p>
+<p>with db_session() as db: before = len(db.rates.list())</p>
+<p>with tempfile.TemporaryDirectory() as directory: path = Path(directory) / &quot;history.csv&quot; with path.open(&quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as stream: writer = csv.writer(stream, lineterminator=&quot;\n&quot;) writer.writerow([&quot;Date&quot;, currency, &quot;&quot;]) writer.writerow([valid_date, &quot;1.25&quot;, &quot;&quot;]) writer.writerow([invalid_date, &quot;1.0x&quot;, &quot;&quot;]) try: load_ecb_file(path) except ValueError: pass else: raise AssertionError(&quot;invalid file was accepted&quot;)</p>
+<p>with db_session() as db: rows = db.rates.list() assert not any(row.date in {valid_date, invalid_date} and row.currency == currency for row in rows) === END AC loader-rejects-without-writing ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>Validate the full file before the first write.</li><li>Do not use floating-point arithmetic or normalize published rate strings.</li><li>Do not reach SQLite except through the generated persistence package.</li></ul></article>
+</main>
+</body>
+</html>

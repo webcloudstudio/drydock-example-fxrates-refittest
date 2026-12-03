@@ -1,0 +1,19 @@
+Implemented both requested stories.
+
+Tests passed:
+- `sh bin/test.sh` — 47 passed
+- `sh sources/run.sh` — 35 passed
+
+FILES CHANGED:
+- `services/ecb_loader.py`
+- `cli/commands.py`
+- `app_server/main.py`
+- `tests/test_refit_features.py`
+
+SUMMARY:
+Added read-only `validate` command and optional `/currencies?prefix=` filtering with regression coverage.
+
+BLOCKERS:
+- None
+
+Restart required — Python server changes are included.

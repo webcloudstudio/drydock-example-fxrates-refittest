@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261115.011743.972Z_fxrates_refit_codex.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261115.011743.972Z_fxrates_refit_codex.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261115.011743.972Z_fxrates_refit_codex.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>=== changes/TICKET-001-Uat-Currencies-Prefix.md ===
+# CHANGE: Filter currencies by prefix
+
+| Field       | Value |
+|-------------|-------|
+| Version     | 2026-11-14 V1 |
+| Description | Adds optional prefix filtering to GET /currencies. |
+| Amends      | FEATURE-API-Currencies.md |
+| Depends On  | FEATURE-API-Currencies.md, ARCHITECTURE.md, DATABASE.md |
+| Scope       | amending |
+
+This amending ticket supersedes only the sections listed under `## Amended Sections`.
+
+## Amended Sections
+
+- Behavior
+- Programmatic Acceptance
+
+## Summary
+
+Add an optional `prefix` query parameter to `GET /currencies`. When supplied, the endpoint returns only currencies whose codes start with that prefix, in ascending order; without the parameter, the response remains unchanged. The base currency is always EUR.
+
+## Programmatic Acceptance
+
+=== AC uat-currencies-prefix ===
+Intent: The prefix query parameter filters the currency list; without it the list is unchanged.
+Requires: python-package=fastapi; scope=test
+Requires: python-package=httpx2; scope=test
+
+from app_server.testing import web_client
+from persistence.testing import db_session
+
+with db_session() as db:
+    for currency in (&quot;QQA&quot;, &quot;QQB&quot;, &quot;QXA&quot;):
+        db.rates.upsert(date=&quot;2096-01-02&quot;, currency=currency, rate=&quot;2&quot;)
+client = web_client()
+body = client.get(&quot;/currencies?prefix=QQ&quot;).json()
+assert body[&quot;base&quot;] == &quot;EUR&quot;
+assert body[&quot;currencies&quot;] == [&quot;QQA&quot;, &quot;QQB&quot;]
+everything = client.get(&quot;/currencies&quot;).json()[&quot;currencies&quot;]
+assert {&quot;QQA&quot;, &quot;QQB&quot;, &quot;QXA&quot;} &lt;= set(everything)
+assert everything == sorted(everything)
+=== END AC uat-currencies-prefix ===
+
+## User Acceptance
+
+- `GET /currencies?prefix=QQ` returns only stored currency codes beginning with `QQ`, sorted ascending, while retaining `EUR` as the base.
+- `GET /currencies` without a prefix returns the unchanged complete sorted currency list.
+
+## Guardrails
+
+- Include only currencies with at least one stored rate.
+- Sort currency codes in ascending order.
+- Always use EUR as the base currency.
+- Do not access the database outside the generated persistence library.
+
+## Questions
+
+- None.
+=== END changes/TICKET-001-Uat-Currencies-Prefix.md ===
+
+=== MANIFEST_ROWS ===
+## story 1: Filter currencies by prefix
+id:           ticket-001-filter-currencies-by-prefix
+summary:      Add optional prefix filtering to the GET /currencies endpoint.
+implements:   changes/TICKET-001-Uat-Currencies-Prefix.md
+context:      FEATURE-API-Currencies.md, ARCHITECTURE.md
+depends:
+instructions: |
+  Update GET /currencies to accept an optional prefix query parameter. When supplied, return only stored currency codes beginning with that prefix, sorted ascending, while always returning EUR as the base. Preserve the existing response when prefix is omitted. Add or update tests to satisfy the ticket acceptance criterion.
+state:        pending
+=== END MANIFEST_ROWS ===</pre></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/blueprint/FEATURE-API-Rates.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/blueprint/FEATURE-API-Rates.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/FxRates/blueprint/FEATURE-API-Rates.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: 5dd0576c-59e9-439d-94a8-d0994fd8b37f drydock_core_id: 5dd0576c-59e9-439d-94a8-d0994fd8b37f</p>
+<hr>
+<h1>FEATURE: API Rates</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261105 V1</td></tr><tr><td>Description</td><td>Returns rates for an effective publication date or the latest publication.</td></tr><tr><td>Depends On</td><td>ARCHITECTURE.md, DATABASE.md</td></tr><tr><td>Provides</td><td>GET /rates/{date}, GET /rates/latest</td></tr><tr><td>Consumes</td><td>app_server.create_app, rates.list</td></tr></tbody></table></div>
+<h2>Purpose</h2>
+<p>Return the rates from the latest ECB publication on or before a requested date, or from the latest publication when requested through <code>/rates/latest</code>.</p>
+<h2>Behavior</h2>
+<ul><li>A date request echoes the requested date and returns the effective publication date.</li><li>A request before the first publication returns 404; a malformed calendar date returns 422.</li><li><code>/rates/latest</code> uses the latest stored publication and reports <code>latest</code> as the requested value.</li><li>Rates are returned as the stored text, with EUR as the base.</li></ul>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC rates-effective-date ===<br>Intent: A date without a publication resolves to the latest seeded publication on or before it, and the returned rates preserve their input text.<br>Requires: python-package=pytest; scope=test<br>Requires: python-package=fastapi; scope=test<br>Requires: python-package=httpx2; scope=test</p>
+<p>from app_server.testing import web_client from persistence.testing import db_session</p>
+<p>requested = &quot;2099-01-03&quot; publication = &quot;2099-01-02&quot; currency = &quot;ZZZ&quot; rate = &quot;0.943&quot; with db_session() as db: db.rates.upsert(date=publication, currency=currency, rate=rate)</p>
+<p>client = web_client() response = client.get(f&quot;/rates/{requested}&quot;) assert response.status_code == 200 body = response.json() assert body[&quot;date&quot;] == publication assert body[&quot;requested&quot;] == requested assert body[&quot;base&quot;] == &quot;EUR&quot; assert body[&quot;rates&quot;][currency] == rate === END AC rates-effective-date ===</p>
+<p>=== AC rates-latest ===<br>Intent: The latest route returns rates from the latest seeded publication and identifies the request as latest.<br>Requires: python-package=pytest; scope=test<br>Requires: python-package=fastapi; scope=test<br>Requires: python-package=httpx2; scope=test</p>
+<p>from app_server.testing import web_client from persistence.testing import db_session</p>
+<p>publication = &quot;2099-01-04&quot; currency = &quot;YYY&quot; rate = &quot;7.45&quot; with db_session() as db: db.rates.upsert(date=publication, currency=currency, rate=rate)</p>
+<p>client = web_client() response = client.get(&quot;/rates/latest&quot;) assert response.status_code == 200 body = response.json() assert body[&quot;date&quot;] == publication assert body[&quot;requested&quot;] == &quot;latest&quot; assert body[&quot;base&quot;] == &quot;EUR&quot; assert body[&quot;rates&quot;][currency] == rate === END AC rates-latest ===</p>
+<p>=== AC rates-errors ===<br>Intent: The date route returns 404 when no publication exists by the requested date and 422 for a malformed calendar date.<br>Requires: python-package=pytest; scope=test<br>Requires: python-package=fastapi; scope=test<br>Requires: python-package=httpx2; scope=test</p>
+<p>from app_server.testing import web_client from persistence.testing import db_session</p>
+<p>publication = &quot;2099-01-02&quot; currency = &quot;ZZZ&quot; rate = &quot;0.943&quot; with db_session() as db: db.rates.upsert(date=publication, currency=currency, rate=rate)</p>
+<p>client = web_client() not_found = client.get(&quot;/rates/1999-01-01&quot;) assert not_found.status_code == 404 malformed = client.get(&quot;/rates/2099-13-01&quot;) assert malformed.status_code == 422 === END AC rates-errors ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>Resolve dates using stored publications only, never a hardcoded calendar or rate.</li><li>Preserve each rate’s stored text in JSON.</li><li>Return 404 when no publication is on or before the request and 422 for malformed dates.</li></ul></article>
+</main>
+</body>
+</html>

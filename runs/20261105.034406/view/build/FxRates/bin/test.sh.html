@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates/bin/test.sh</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates/bin/test.sh</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/FxRates/bin/test.sh">Raw file</a></div></header>
+<article class="doc"><pre>#!/bin/sh
+# CommandCenter Operation
+# Name: Run offline pytest suite
+set -eu
+
+ROOT=$(CDPATH= cd -- &quot;$(dirname -- &quot;$0&quot;)/..&quot; &amp;&amp; pwd)
+cd &quot;$ROOT&quot;
+if [ -x &quot;$ROOT/.venv/bin/python&quot; ]; then
+    exec &quot;$ROOT/.venv/bin/python&quot; -m pytest -q &quot;$@&quot;
+fi
+exec python3 -m pytest -q &quot;$@&quot;
+</pre></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+RESULT: SUCCESS
+
+FILES CHANGED:
+- `cli/__init__.py`
+- `cli/__main__.py`
+- `cli/commands.py`
+- `cli/parser.py`
+- `cli/testing.py`
+- `fxrates`
+- `tests/test_cli_foundation.py`
+- `tests/test_rates_persistence_foundation.py`
+
+SUMMARY:
+Added the executable and in-process CLI runner, with parsing and dispatch separated. The generated persistence files already matched the rates schema and operations, so I left them unchanged. Verified with `.venv/bin/pytest -q`: **12 passed**.
+
+BLOCKERS:
+- None.

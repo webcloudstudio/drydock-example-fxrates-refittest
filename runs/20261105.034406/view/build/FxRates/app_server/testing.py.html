@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates/app_server/testing.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates/app_server/testing.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/FxRates/app_server/testing.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Testing helpers for the FastAPI application.&quot;&quot;&quot;
+
+from fastapi.testclient import TestClient
+
+from app_server.main import create_app
+
+
+def web_client() -&gt; TestClient:
+    &quot;&quot;&quot;Return a test client for a freshly created application.&quot;&quot;&quot;
+    return TestClient(create_app())
+</pre></article>
+</main>
+</body>
+</html>

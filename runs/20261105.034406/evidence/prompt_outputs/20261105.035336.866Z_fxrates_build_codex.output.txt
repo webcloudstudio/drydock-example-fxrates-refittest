@@ -1,0 +1,22 @@
+<reusable-compact filename="ARCHITECTURE.md">
+- `app_server.main` exposes `create_app() -> FastAPI` and a module-level `app`; feature routes belong to their owning stories.
+- `app_server.testing.web_client()` returns `TestClient(create_app())`.
+- The app and CLI use the configured SQLite database through the shipped persistence package. Database location precedence: `DATABASE_URL`, `DATABASE_PATH`, then `data/app.db`; ordinary opens do not initialize the schema.
+- Python 3.11+; use FastAPI, Uvicorn, pytest, and the root `fxrates` executable. Do not access a database driver outside `persistence`.
+</reusable-compact>
+
+RESULT: SUCCESS
+
+FILES CHANGED:
+- pyproject.toml
+- uv.lock
+- app_server/__init__.py
+- app_server/main.py
+- app_server/testing.py
+- tests/test_app_factory.py
+
+SUMMARY:
+Added the FastAPI factory, module-level app, and TestClient helper, with tests for both declared acceptance contracts. `uv run pytest -q` passed: 5 tests. Dependencies were resolved together through `uv`.
+
+BLOCKERS:
+- None

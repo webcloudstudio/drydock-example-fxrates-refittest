@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompts/20261105.035020.817Z_fxrates_plan_codex.prompt.md</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompts/20261105.035020.817Z_fxrates_plan_codex.prompt.md</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompts/20261105.035020.817Z_fxrates_plan_codex.prompt.md">Raw file</a></div></header>
+<article class="doc"><p>&lt;pblock label=&quot;Plan artifact repair&quot; kind=&quot;repair&quot;&gt;</p>
+<h1>Plan Artifact Repair</h1>
+<p>Drydock accepted the Plan response shape but rejected the emitted Blueprint artifact(s) below. Repair only the deterministic defect. Preserve all unrelated content, contracts, headings, decisions, and acceptance assertions byte-for-byte where possible. Preserve valid assertions and the required behavior coverage. Keep a supplied-suite gate as a suite gate; never add vacuous assertions to satisfy a count. Every DECISIONS.json is the sole decision disclosure surface; do not emit Markdown question sections. Each criterion is an isolated script: import or assign every name inside that criterion, including Decimal and rounding constants. Declare every external import and transport inside its AC block. Preserve published text without converting it into an arithmetic oracle. Derive expected row order from fixture data and the declared sort keys, including ties. Server-start criteria use bounded endpoint/port readiness probes and retain diagnostics. For a selection-probe defect, preserve the product, corpus path, selected scope and assertions. Author runner arguments as string literals or literal string bindings; canonical os.path.abspath(&quot;literal-path&quot;) with import os is also supported. Avoid getcwd f-strings, dynamic imports and runtime argument construction. Use only listing flags and count formats the supplied runner implements; never remove the probe.</p>
+<p>Emit each artifact below in exactly this form, and emit no other text:</p>
+<p>=== BEGIN ARTIFACT &lt;FILENAME&gt; === &lt;the complete file body&gt; === END ARTIFACT ===</p>
+<p>The filename appears once, in the opening delimiter. The closing delimiter is the constant token above and never carries a name. Before sending, count opening and closing artifact lines: the counts must match. Finish every body before writing its complete closing line; reserve room for it. The final nonblank line of the response is exactly &#x27;=== END ARTIFACT ===&#x27;, including all trailing equals signs.</p>
+<p>Emit exactly one such block for each of: FEATURE-CLI-Foundation.md.</p>
+<p>Repair pass: 1</p>
+<p>Deterministic validation defect: FEATURE-CLI-Foundation.md [cli-runner-tuple]: calls CLI <code>init</code>, provided by story <code>init-command</code> at block 3, after story <code>cli-foundation</code> builds at block 2; test this story&#x27;s own interface here and retain CLI integration coverage on a later story after all required capabilities exist; do not add a dependency cycle</p>
+<p>Normative Compass sections. They bind every assertion you write or retain, including one you add to satisfy the defect above.</p>
+<h2>Constraints</h2>
+<ul><li>Implement in Python 3.11 or newer with FastAPI and uvicorn over SQLite.</li><li>Provide an executable named <code>fxrates</code> at the application root, invoked as <code>./fxrates &lt;command&gt;</code>.</li></ul>
+<p><code>fxrates serve</code> runs the server in the foreground and stops cleanly on SIGTERM.</p>
+<ul><li>Read the database location from <code>DATABASE_URL</code>, then <code>DATABASE_PATH</code>, then <code>data/app.db</code>.</li><li>Store rates as the ECB&#x27;s published text; compute with <code>decimal</code>, never with floating point.</li><li>Check a file in full before its first write.</li><li>Tests stub the ECB download; no test opens a network connection.</li><li>Diagnostics go to standard error and are never compared.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>Do not modify, rewrite, regenerate, or substitute any file under <code>sources/</code>.</li><li>Do not read <code>sources/run.sh</code> or any supplied data file from application code. Data reaches the</li></ul>
+<p>database only through <code>fxrates load</code> or <code>fxrates fetch</code>.</p>
+<ul><li>Do not hardcode a rate, a date, a count, or a computed value. Every value comes from a query.</li><li>Do not open a database driver outside the shipped persistence library.</li></ul>
+<h2>Verification Protocol</h2>
+<div class="scroll"><table><thead><tr><th>Story kind</th><th>Command</th><th>Asserts</th></tr></thead><tbody><tr><td>Every behavioral story</td><td><code>sh bin/test.sh</code></td><td>exit <code>0</code></td></tr><tr><td>Terminal story (once, last)</td><td><code>sh sources/run.sh</code></td><td>exit <code>0</code></td></tr></tbody></table></div>
+<p>&lt;!-- drydock:build-write-guardrail:start --&gt;</p>
+<p>Original FEATURE-CLI-Foundation.md, in the same form your reply must use: === BEGIN ARTIFACT FEATURE-CLI-Foundation.md ===</p>
+<h1>FEATURE: CLI Foundation</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261105 V1</td></tr><tr><td>Description</td><td>Establishes the root executable and in-process CLI entry points for FxRates.</td></tr><tr><td>Depends On</td><td>ARCHITECTURE.md</td></tr><tr><td>Provides</td><td>fxrates executable, cli.main, cli.testing.cli_runner</td></tr><tr><td>Consumes</td><td>—</td></tr></tbody></table></div>
+<h2>Questions</h2>
+<ul><li>None.</li></ul>
+<h2>Purpose</h2>
+<p>Provide the executable and Python interfaces that later command stories use to deliver <code>init</code>, <code>load</code>, <code>fetch</code>, and <code>serve</code>. This story establishes those entry points without implementing command behavior.</p>
+<h2>Interface</h2>
+<ul><li><code>./fxrates &lt;command&gt;</code> is executable from the application root.</li><li><code>cli.main(argv: list[str] | None = None) -&gt; int</code> is the command dispatcher.</li><li><code>cli.testing.cli_runner(*args: str) -&gt; tuple[int, str, str]</code> invokes <code>main</code> in process and returns exit code, stdout, and stderr.</li><li>Individual command stories own their commands and responses.</li></ul>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC cli-entrypoints ===<br>Intent: The root executable exists and the CLI main and in-process runner expose their declared interfaces.<br>Requires: python-package=pytest; scope=test</p>
+<p>import os from cli import main from cli.testing import cli_runner</p>
+<p>assert callable(main) assert callable(cli_runner) assert os.path.isfile(&quot;fxrates&quot;) assert os.access(&quot;fxrates&quot;, os.X_OK) === END AC cli-entrypoints ===</p>
+<p>=== AC cli-runner-tuple ===<br>Intent: The in-process runner returns an exit code and captured output streams for a command invocation.<br>Requires: python-package=pytest; scope=test</p>
+<p>from cli.testing import cli_runner</p>
+<p>result = cli_runner(&quot;init&quot;) assert isinstance(result, tuple) assert len(result) == 3 assert isinstance(result[0], int) assert isinstance(result[1], str) assert isinstance(result[2], str) === END AC cli-runner-tuple ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>Keep command-specific behavior in the stories that implement each command.</li><li>The executable delegates to the declared <code>cli.main</code> entry point.</li><li>Diagnostics are written to standard error.</li></ul>
+<p>=== END ARTIFACT === &lt;/pblock&gt;</p></article>
+</main>
+</body>
+</html>

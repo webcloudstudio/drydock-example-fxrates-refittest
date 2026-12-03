@@ -1,0 +1,15 @@
+RESULT: SUCCESS
+
+FILES CHANGED:
+- bin/test.sh
+- conftest.py
+- tests/test_api_contract.py
+- tests/test_init_command.py
+- tests/test_loader_validation.py
+- tests/test_service_block.py
+
+SUMMARY:
+Updated the API tests to account for preloaded ECB currencies and use the seeded conversion date. Added the POSIX test runner and offline coverage for API contracts, initialization, and loader validation. `sh bin/test.sh` passed: 42 tests.
+
+BLOCKERS:
+- None

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates/tests/test_rates_persistence_foundation.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates/tests/test_rates_persistence_foundation.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/FxRates/tests/test_rates_persistence_foundation.py">Raw file</a></div></header>
+<article class="doc"><pre>from persistence.testing import db_session
+
+
+def test_rates_get_reads_upserted_published_text() -&gt; None:
+    with db_session() as db:
+        key = {&quot;date&quot;: &quot;2099-01-02&quot;, &quot;currency&quot;: &quot;ZZZ&quot;}
+        db.rates.upsert(**key, rate=&quot;0.9430&quot;)
+        row = db.rates.get(**key)
+        assert row is not None
+        assert (row.date, row.currency, row.rate) == (key[&quot;date&quot;], key[&quot;currency&quot;], &quot;0.9430&quot;)
+
+
+def test_rates_list_filters_and_orders_rows() -&gt; None:
+    with db_session() as db:
+        rows = [
+            (&quot;2099-01-03&quot;, &quot;ZZZ&quot;, &quot;1.5&quot;),
+            (&quot;2099-01-02&quot;, &quot;ZZZ&quot;, &quot;7.45&quot;),
+            (&quot;2099-01-02&quot;, &quot;YYY&quot;, &quot;0.943&quot;),
+        ]
+        for date, currency, rate in rows:
+            db.rates.upsert(date=date, currency=currency, rate=rate)
+        observed = db.rates.list(date=&quot;2099-01-02&quot;)
+        assert [(row.date, row.currency, row.rate) for row in observed] == [
+            (&quot;2099-01-02&quot;, &quot;YYY&quot;, &quot;0.943&quot;),
+            (&quot;2099-01-02&quot;, &quot;ZZZ&quot;, &quot;7.45&quot;),
+        ]
+
+
+def test_rates_upsert_replaces_existing_value() -&gt; None:
+    with db_session() as db:
+        key = {&quot;date&quot;: &quot;2099-01-04&quot;, &quot;currency&quot;: &quot;ZZZ&quot;}
+        db.rates.upsert(**key, rate=&quot;0.943&quot;)
+        db.rates.upsert(**key, rate=&quot;0.9430&quot;)
+        row = db.rates.get(**key)
+        assert row is not None
+        assert row.rate == &quot;0.9430&quot;
+</pre></article>
+</main>
+</body>
+</html>

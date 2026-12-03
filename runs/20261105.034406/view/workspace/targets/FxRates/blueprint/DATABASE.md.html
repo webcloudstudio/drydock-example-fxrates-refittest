@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/blueprint/DATABASE.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/blueprint/DATABASE.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/FxRates/blueprint/DATABASE.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: 279bb521-d2f0-4273-841f-0f4bedaeffcf drydock_core_id: 279bb521-d2f0-4273-841f-0f4bedaeffcf</p>
+<hr>
+<h1>DATABASE: FxRates</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261105 V1</td></tr><tr><td>Description</td><td>Persistence contract for ECB currency rates.</td></tr><tr><td>Depends On</td><td>ARCHITECTURE.md</td></tr><tr><td>Provides</td><td>rates.get, rates.list, rates.upsert</td></tr></tbody></table></div>
+<h2>Persistence Boundary</h2>
+<div class="scroll"><table><thead><tr><th>Boundary</th><th>Rule</th></tr></thead><tbody><tr><td>Raw storage access</td><td>Only the generated <code>persistence/</code> package reaches the store.</td></tr><tr><td>Caller dependency</td><td>Features use the declared rate access patterns and DTOs, not the schema.</td></tr><tr><td>Implementation</td><td>Generated from this file at the DATABASE build step; application code does not write persistence code or SQL.</td></tr></tbody></table></div>
+<h2>Access Patterns</h2>
+<h3>FEATURE-ECB-001 — Retrieve a rate by publication date and currency</h3>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Owner</td><td>DATABASE.md</td></tr><tr><td>Access</td><td>read</td></tr><tr><td>Repository operation</td><td><code>rates.get</code></td></tr><tr><td>Compatibility</td><td>unchanged</td></tr></tbody></table></div>
+<p>Input: <code>RatesGetInput</code></p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td>date</td><td>str</td></tr><tr><td>currency</td><td>str</td></tr></tbody></table></div>
+<p>Output: <code>RatesGetOutput</code></p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td>date</td><td>str</td></tr><tr><td>currency</td><td>str</td></tr><tr><td>rate</td><td>str</td></tr></tbody></table></div>
+<h3>FEATURE-ECB-002 — List rates with optional date and currency filters</h3>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Owner</td><td>DATABASE.md</td></tr><tr><td>Access</td><td>read</td></tr><tr><td>Repository operation</td><td><code>rates.list</code></td></tr><tr><td>Kind</td><td>list</td></tr><tr><td>Match</td><td><code>date</code>, <code>currency</code></td></tr><tr><td>Order</td><td><code>date</code> asc, <code>currency</code> asc</td></tr><tr><td>Compatibility</td><td>unchanged</td></tr></tbody></table></div>
+<p>Input: <code>RatesListInput</code></p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td>date</td><td>str</td></tr><tr><td>currency</td><td>str</td></tr></tbody></table></div>
+<p>Output: <code>RatesListOutput</code></p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td>date</td><td>str</td></tr><tr><td>currency</td><td>str</td></tr><tr><td>rate</td><td>str</td></tr></tbody></table></div>
+<h3>FEATURE-ECB-003 — Insert or replace a rate</h3>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Owner</td><td>DATABASE.md</td></tr><tr><td>Access</td><td>write</td></tr><tr><td>Repository operation</td><td><code>rates.upsert</code></td></tr><tr><td>Kind</td><td>upsert</td></tr><tr><td>Match</td><td><code>date</code>, <code>currency</code></td></tr><tr><td>Compatibility</td><td>unchanged</td></tr></tbody></table></div>
+<p>Input: <code>RatesUpsertInput</code></p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td>date</td><td>str</td></tr><tr><td>currency</td><td>str</td></tr><tr><td>rate</td><td>str</td></tr></tbody></table></div>
+<p>Output: <code>RatesUpsertOutput</code></p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td>date</td><td>str</td></tr><tr><td>currency</td><td>str</td></tr><tr><td>rate</td><td>str</td></tr></tbody></table></div>
+<h2>Schemas</h2>
+<h2><code>rates</code></h2>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Type</th><th>Notes</th></tr></thead><tbody><tr><td>date</td><td>TEXT NOT NULL</td><td>ECB publication date in YYYY-MM-DD form.</td></tr><tr><td>currency</td><td>TEXT NOT NULL</td><td>Three-letter uppercase currency code.</td></tr><tr><td>rate</td><td>TEXT NOT NULL</td><td>Published ECB rate text, preserved exactly.</td></tr><tr><td>id</td><td>INTEGER PK</td><td>Generated surrogate primary key.</td></tr></tbody></table></div>
+<ul><li>UNIQUE (date, currency)</li><li>INDEX (currency, date)</li></ul>
+<h2>Migrations</h2>
+<p>Each relational change has one staged record in <code>migrations/MIGRATION-&lt;AccessPatternId&gt;.md</code>. The record carries upgrade and downgrade snippets and progresses from planned to built when the DATABASE build story completes.</p>
+<div class="scroll"><table><thead><tr><th>Access Pattern</th><th>Revision</th><th>State</th></tr></thead><tbody><tr><td>FEATURE-ECB-001</td><td>1</td><td>planned</td></tr><tr><td>FEATURE-ECB-002</td><td>2</td><td>planned</td></tr><tr><td>FEATURE-ECB-003</td><td>3</td><td>planned</td></tr></tbody></table></div>
+<h2>Config (.env)</h2>
+<div class="scroll"><table><thead><tr><th>Key</th><th>Type</th><th>Required</th><th>Notes</th></tr></thead><tbody><tr><td>DATABASE_URL</td><td>SQLite DSN or path</td><td>No</td><td>Takes precedence when set.</td></tr><tr><td>DATABASE_PATH</td><td>SQLite path</td><td>No</td><td>Used when DATABASE_URL is unset.</td></tr><tr><td>—</td><td>—</td><td>No</td><td>Defaults to <code>data/app.db</code> when neither variable is set.</td></tr></tbody></table></div>
+<h2>File Stores</h2>
+<div class="scroll"><table><thead><tr><th>Store</th><th>Root dir</th><th>Notes</th></tr></thead><tbody><tr><td>—</td><td>—</td><td>None.</td></tr></tbody></table></div>
+<h2>External Services</h2>
+<div class="scroll"><table><thead><tr><th>Service</th><th>Wrapper</th><th>Notes</th></tr></thead><tbody><tr><td>—</td><td>—</td><td>None.</td></tr></tbody></table></div>
+<h2>External Libraries</h2>
+<div class="scroll"><table><thead><tr><th>Library</th><th>Ownership</th><th>Distribution</th><th>Consumer Contract</th></tr></thead><tbody><tr><td>Generated persistence package</td><td>Persistence boundary</td><td>Shipped library and generated schema</td><td>All application database access uses <code>open_database</code> and declared <code>db.rates</code> operations; explicit initialization uses <code>initialize_database</code>.</td></tr></tbody></table></div>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC rates-get-roundtrip ===<br>Intent: The generated get operation retrieves a rate by its unique date and currency key after it has been stored.<br>Requires: python-package=pytest; scope=test</p>
+<p>from persistence.testing import db_session</p>
+<p>with db_session() as db: date = &quot;2099-01-02&quot; currency = &quot;ZZZ&quot; rate = &quot;0.943&quot; db.rates.upsert(date=date, currency=currency, rate=rate) row = db.rates.get(date=date, currency=currency) assert row is not None assert (row.date, row.currency, row.rate) == (date, currency, rate) === END AC rates-get-roundtrip ===</p>
+<p>=== AC rates-list-roundtrip ===<br>Intent: The generated list operation returns stored rates in ascending date and currency order and preserves the supplied rate text.<br>Requires: python-package=pytest; scope=test</p>
+<p>from persistence.testing import db_session</p>
+<p>with db_session() as db: rows_to_store = [ (&quot;2099-01-03&quot;, &quot;ZZZ&quot;, &quot;1.5&quot;), (&quot;2099-01-02&quot;, &quot;YYY&quot;, &quot;0.943&quot;), (&quot;2099-01-02&quot;, &quot;ZZZ&quot;, &quot;7.45&quot;), ] for date, currency, rate in rows_to_store: db.rates.upsert(date=date, currency=currency, rate=rate) observed = db.rates.list() expected = sorted(rows_to_store, key=lambda item: (item[0], item[1])) actual = [(row.date, row.currency, row.rate) for row in observed if (row.date, row.currency) in {(d, c) for d, c, _ in rows_to_store}] assert actual == expected === END AC rates-list-roundtrip ===</p>
+<p>=== AC rates-upsert-replaces ===<br>Intent: The generated upsert operation atomically replaces the stored text for an existing date and currency key.<br>Requires: python-package=pytest; scope=test</p>
+<p>from persistence.testing import db_session</p>
+<p>with db_session() as db: date = &quot;2099-01-04&quot; currency = &quot;ZZZ&quot; first_rate = &quot;0.943&quot; replacement_rate = &quot;0.9430&quot; db.rates.upsert(date=date, currency=currency, rate=first_rate) db.rates.upsert(date=date, currency=currency, rate=replacement_rate) row = db.rates.get(date=date, currency=currency) assert row is not None assert row.rate == replacement_rate === END AC rates-upsert-replaces ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>Store rates as text and preserve the ECB&#x27;s published spelling exactly.</li><li>Declare the natural unique key as <code>(date, currency)</code>; replacing that key must not create a duplicate.</li><li>Application code accesses SQLite only through the generated persistence library and never opens a driver directly.</li><li>Initialization is performed through the persistence initializer and preserves existing data.</li></ul></article>
+</main>
+</body>
+</html>

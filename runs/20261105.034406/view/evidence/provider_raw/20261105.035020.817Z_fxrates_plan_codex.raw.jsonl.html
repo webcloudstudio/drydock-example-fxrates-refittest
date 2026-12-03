@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/provider_raw/20261105.035020.817Z_fxrates_plan_codex.raw.jsonl</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/provider_raw/20261105.035020.817Z_fxrates_plan_codex.raw.jsonl</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/provider_raw/20261105.035020.817Z_fxrates_plan_codex.raw.jsonl">Raw file</a></div></header>
+<article class="doc"><pre>{&quot;type&quot;:&quot;thread.started&quot;,&quot;thread_id&quot;:&quot;01a1a9d4-3c44-7ef2-8aa5-be419c0800b4&quot;}
+{&quot;type&quot;:&quot;turn.started&quot;}
+{&quot;type&quot;:&quot;item.completed&quot;,&quot;item&quot;:{&quot;id&quot;:&quot;item_0&quot;,&quot;type&quot;:&quot;agent_message&quot;,&quot;text&quot;:&quot;=== BEGIN ARTIFACT FEATURE-CLI-Foundation.md ===\n# FEATURE: CLI Foundation\n\n| Field       | Value |\n|-------------|-------|\n| Version     | 20261105 V1 |\n| Description | Establishes the root executable and in-process CLI entry points for FxRates. |\n| Depends On  | ARCHITECTURE.md |\n| Provides    | fxrates executable, cli.main, cli.testing.cli_runner |\n| Consumes    | — |\n\n## Questions\n\n- None.\n\n## Purpose\n\nProvide the executable and Python interfaces that later command stories use to deliver `init`, `load`, `fetch`, and `serve`. This story establishes those entry points without implementing command behavior.\n\n## Interface\n\n- `./fxrates &lt;command&gt;` is executable from the application root.\n- `cli.main(argv: list[str] | None = None) -&gt; int` is the command dispatcher.\n- `cli.testing.cli_runner(*args: str) -&gt; tuple[int, str, str]` invokes `main` in process and returns exit code, stdout, and stderr.\n- Individual command stories own their commands and responses.\n\n## Programmatic Acceptance\n\n=== AC cli-entrypoints ===\nIntent: The root executable exists and the CLI main and in-process runner expose their declared interfaces.\nRequires: python-package=pytest; scope=test\n\nimport os\nfrom cli import main\nfrom cli.testing import cli_runner\n\nassert callable(main)\nassert callable(cli_runner)\nassert os.path.isfile(\&quot;fxrates\&quot;)\nassert os.access(\&quot;fxrates\&quot;, os.X_OK)\n=== END AC cli-entrypoints ===\n\n=== AC cli-runner-tuple ===\nIntent: The in-process runner returns an exit code and captured output streams for a command invocation.\nRequires: python-package=pytest; scope=test\n\nfrom cli.testing import cli_runner\n\nresult = cli_runner(\&quot;--help\&quot;)\nassert isinstance(result, tuple)\nassert len(result) == 3\nassert isinstance(result[0], int)\nassert isinstance(result[1], str)\nassert isinstance(result[2], str)\n=== END AC cli-runner-tuple ===\n\n## User Acceptance\n\n- None.\n\n## Guardrails\n\n- Keep command-specific behavior in the stories that implement each command.\n- The executable delegates to the declared `cli.main` entry point.\n- Diagnostics are written to standard error.\n=== END ARTIFACT&quot;}}
+{&quot;type&quot;:&quot;turn.completed&quot;,&quot;usage&quot;:{&quot;input_tokens&quot;:14800,&quot;cached_input_tokens&quot;:11520,&quot;cache_write_input_tokens&quot;:0,&quot;output_tokens&quot;:473,&quot;reasoning_output_tokens&quot;:0}}
+</pre></article>
+</main>
+</body>
+</html>

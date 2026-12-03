@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates/tests/test_refit_features.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates/tests/test_refit_features.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/FxRates/tests/test_refit_features.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Regression coverage for the read-only validator and currency prefix filter.&quot;&quot;&quot;
+
+from cli.testing import cli_runner
+from persistence.testing import committed_session
+from app_server.testing import web_client
+
+
+def test_validate_reports_counts_without_opening_database(tmp_path, monkeypatch):
+    path = tmp_path / &quot;ok.csv&quot;
+    path.write_text(
+        &quot;Date,USD,JPY\n2025-01-02,2,150\n2025-01-03,4,160\n2025-01-06,6,180\n&quot;,
+        encoding=&quot;utf-8&quot;,
+    )
+
+    def fail_if_opened(_dsn):
+        raise AssertionError(&quot;validate must not open the database&quot;)
+
+    monkeypatch.setattr(&quot;services.ecb_loader.open_database&quot;, fail_if_opened)
+    code, out, err = cli_runner(&quot;validate&quot;, str(path))
+
+    assert (code, out, err) == (0, &quot;dates,rates\n3,6\n&quot;, &quot;&quot;)
+
+
+def test_validate_rejects_later_invalid_row_with_no_output(tmp_path):
+    path = tmp_path / &quot;bad.csv&quot;
+    path.write_text(
+        &quot;Date,USD,JPY\n2025-01-02,2,150\n2025-01-03,0,160\n&quot;,
+        encoding=&quot;utf-8&quot;,
+    )
+
+    code, out, err = cli_runner(&quot;validate&quot;, str(path))
+
+    assert code == 3
+    assert out == &quot;&quot;
+    assert err.count(&quot;\n&quot;) == 1
+    assert &quot;3&quot; in err
+
+
+def test_validate_missing_file_and_missing_argument_have_distinct_statuses(tmp_path):
+    assert cli_runner(&quot;validate&quot;, str(tmp_path / &quot;missing.csv&quot;))[0] == 1
+    assert cli_runner(&quot;validate&quot;)[0] == 2
+
+
+def test_currencies_prefix_filters_sorted_codes_and_preserves_base():
+    with committed_session() as db:
+        for currency in (&quot;QQA&quot;, &quot;QQB&quot;, &quot;QXA&quot;):
+            db.rates.upsert(date=&quot;2096-01-02&quot;, currency=currency, rate=&quot;2&quot;)
+
+    client = web_client()
+    filtered = client.get(&quot;/currencies?prefix=QQ&quot;)
+    all_currencies = client.get(&quot;/currencies&quot;)
+
+    assert filtered.status_code == 200
+    assert filtered.json() == {&quot;base&quot;: &quot;EUR&quot;, &quot;currencies&quot;: [&quot;QQA&quot;, &quot;QQB&quot;]}
+    assert all_currencies.status_code == 200
+    assert {&quot;QQA&quot;, &quot;QQB&quot;, &quot;QXA&quot;} &lt;= set(all_currencies.json()[&quot;currencies&quot;])
+    assert all_currencies.json()[&quot;currencies&quot;] == sorted(all_currencies.json()[&quot;currencies&quot;])
+</pre></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates/tests/test_init_command.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates/tests/test_init_command.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/FxRates/tests/test_init_command.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Initialization remains safe to repeat and preserves existing rates.&quot;&quot;&quot;
+
+import os
+import subprocess
+import sys
+
+from persistence import initialize_database, open_database
+
+
+def test_init_command_is_idempotent_and_preserves_existing_data(tmp_path):
+    dsn = str(tmp_path / &quot;init.db&quot;)
+    db = initialize_database(dsn)
+    db.rates.upsert(date=&quot;2099-05-01&quot;, currency=&quot;INI&quot;, rate=&quot;3.1400&quot;)
+    db.close()
+    env = os.environ.copy()
+    env[&quot;DATABASE_PATH&quot;] = dsn
+    env.pop(&quot;DATABASE_URL&quot;, None)
+    for _ in range(2):
+        result = subprocess.run([sys.executable, &quot;-m&quot;, &quot;cli&quot;, &quot;init&quot;], env=env)
+        assert result.returncode == 0
+    db = open_database(dsn)
+    try:
+        row = db.rates.get(date=&quot;2099-05-01&quot;, currency=&quot;INI&quot;)
+        assert row is not None and row.rate == &quot;3.1400&quot;
+    finally:
+        db.close()
+</pre></article>
+</main>
+</body>
+</html>

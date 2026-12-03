@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates/tests/test_fetch_load_commands.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates/tests/test_fetch_load_commands.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/FxRates/tests/test_fetch_load_commands.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;CLI behavior for loading local ECB files and fetching the ECB archive.&quot;&quot;&quot;
+
+import csv
+import io
+import zipfile
+from unittest.mock import patch
+
+from cli.testing import cli_runner
+from persistence.testing import committed_session
+
+
+def _archive(csv_bytes: bytes) -&gt; bytes:
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, &quot;w&quot;) as zipped:
+        zipped.writestr(&quot;eurofxref-hist.csv&quot;, csv_bytes)
+    return buffer.getvalue()
+
+
+def test_load_command_prints_date_and_rate_counts():
+    code, out, err = cli_runner(&quot;load&quot;, &quot;sources/eurofxref-hist_2025-01.csv&quot;)
+    rows = list(csv.reader(io.StringIO(out)))
+    assert code == 0
+    assert rows[0] == [&quot;dates&quot;, &quot;rates&quot;]
+    assert len(rows[1]) == 2
+    assert err == &quot;&quot;
+
+
+def test_load_command_rejects_missing_and_extra_arguments():
+    assert cli_runner(&quot;load&quot;)[0] == 2
+    assert cli_runner(&quot;load&quot;, &quot;one.csv&quot;, &quot;two.csv&quot;)[0] == 2
+
+
+def test_load_command_reports_unreadable_and_invalid_files():
+    assert cli_runner(&quot;load&quot;, &quot;sources/no-such-file.csv&quot;)[0] == 1
+    assert cli_runner(&quot;load&quot;, &quot;sources/eurofxref-hist_bad.csv&quot;)[0] == 3
+
+
+def test_fetch_command_extracts_and_loads_stubbed_archive():
+    payload = _archive(b&quot;Date,ZZZ,\n2099-01-02,0.943,\n&quot;)
+    with patch(&quot;services.ecb_fetch.download_archive&quot;, return_value=payload):
+        code, out, err = cli_runner(&quot;fetch&quot;)
+    rows = list(csv.reader(io.StringIO(out)))
+    assert code == 0
+    assert rows == [[&quot;dates&quot;, &quot;rates&quot;], [&quot;1&quot;, &quot;1&quot;]]
+    assert err == &quot;&quot;
+    with committed_session() as db:
+        row = db.rates.get(date=&quot;2099-01-02&quot;, currency=&quot;ZZZ&quot;)
+    assert row is not None and row.rate == &quot;0.943&quot;
+
+
+def test_fetch_download_failure_returns_operational_error():
+    with patch(&quot;services.ecb_fetch.download_archive&quot;, side_effect=OSError(&quot;offline&quot;)):
+        code, out, err = cli_runner(&quot;fetch&quot;)
+    assert code == 1
+    assert out == &quot;&quot;
+    assert err.count(&quot;\n&quot;) == 1
+
+
+def test_fetch_rejects_archive_without_expected_csv_member():
+    payload = _archive(b&quot;Date,ZZZ,\n2099-01-02,0.943,\n&quot;).replace(
+        b&quot;eurofxref-hist.csv&quot;, b&quot;other.csv&quot;
+    )
+    with patch(&quot;services.ecb_fetch.download_archive&quot;, return_value=payload):
+        code, out, err = cli_runner(&quot;fetch&quot;)
+    assert code == 1
+    assert out == &quot;&quot;
+    assert err.count(&quot;\n&quot;) == 1
+</pre></article>
+</main>
+</body>
+</html>

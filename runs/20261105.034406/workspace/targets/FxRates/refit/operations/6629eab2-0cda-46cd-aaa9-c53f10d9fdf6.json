@@ -1,0 +1,524 @@
+{
+  "events": [
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "a039fddb-5168-43eb-b93f-8cb9b0bdb486",
+        "core_id": "a039fddb-5168-43eb-b93f-8cb9b0bdb486",
+        "criteria": [
+          {
+            "criterion_id": "e4b69f8f-87bb-5f9b-bec7-31b1b9bb9d9e",
+            "local_id": "app-factory-contract",
+            "revision_sha256": "39742dd794cc109612e35a62c4d190b44257837204e2d8568b6e5304a20f5ebe"
+          },
+          {
+            "criterion_id": "5ca40be2-362c-5591-b90c-fc2d926d5dad",
+            "local_id": "factory-is-independent-of-feature-routes",
+            "revision_sha256": "416c00c517a97907d88305c47d2b542d9bf38df82d8339288cf9641426d836ec"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "6629eab2-0cda-46cd-aaa9-c53f10d9fdf6:0",
+        "operation_id": "6629eab2-0cda-46cd-aaa9-c53f10d9fdf6",
+        "parent_revision": null,
+        "request_id": null,
+        "revision": 1,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/ARCHITECTURE.md",
+        "source_sha256": "afd7c8d62e33a5327807931fbd3bae11f0bd6243c425c083b05f8dbd50a0e4ba"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "279bb521-d2f0-4273-841f-0f4bedaeffcf",
+        "core_id": "279bb521-d2f0-4273-841f-0f4bedaeffcf",
+        "criteria": [
+          {
+            "criterion_id": "1069cd83-46a9-57ee-bf2c-cabd95f6224b",
+            "local_id": "rates-get-roundtrip",
+            "revision_sha256": "1eb9afc074566d1beaeed223c55566716f1dd800ae2b1ac9529bbbb3c4c38208"
+          },
+          {
+            "criterion_id": "f3c2280c-7f06-59ec-a20d-f4cd8239d9e8",
+            "local_id": "rates-list-roundtrip",
+            "revision_sha256": "c019f9bba2fe242a02c71ea14b720131fc338d16b96b1c2116cfb8c2229411e7"
+          },
+          {
+            "criterion_id": "a100fd53-fbda-5ce9-a542-fd2e84d7d5d9",
+            "local_id": "rates-upsert-replaces",
+            "revision_sha256": "071ab31592241f485c9445c2cd4a7bb4b776f27252a3b6f785371293ae4cb862"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "6629eab2-0cda-46cd-aaa9-c53f10d9fdf6:1",
+        "operation_id": "6629eab2-0cda-46cd-aaa9-c53f10d9fdf6",
+        "parent_revision": null,
+        "request_id": null,
+        "revision": 1,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/DATABASE.md",
+        "source_sha256": "b308423056d4375b42a2164b2ca99eaf754332ef4436348bbfe753461ce1d551"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "5b25bcbe-3a8b-4e47-857c-82a0732eb644",
+        "core_id": "5b25bcbe-3a8b-4e47-857c-82a0732eb644",
+        "criteria": [
+          {
+            "criterion_id": "bf1d093a-f3dc-5818-a715-63848d5cd800",
+            "local_id": "convert-derived-values",
+            "revision_sha256": "139229d7775aa125fff447ed61c8a94e5e5e79993eab8e271c8db7ddbf3f4eaa"
+          },
+          {
+            "criterion_id": "5f74fc1c-8e2d-518e-8fb6-3d56f69ab11d",
+            "local_id": "convert-validation-and-missing-rate",
+            "revision_sha256": "70969dbbeadac16a54e3d20b4e6b203a93128ac583285a0b37a0292734c6ad7c"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "6629eab2-0cda-46cd-aaa9-c53f10d9fdf6:2",
+        "operation_id": "6629eab2-0cda-46cd-aaa9-c53f10d9fdf6",
+        "parent_revision": null,
+        "request_id": null,
+        "revision": 1,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/FEATURE-API-Convert.md",
+        "source_sha256": "0361cb31ef4961fe08c3378e0917830ae8f9c5d3235d2f37cbc228e3a61b6c0b"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "377b9beb-0a65-405d-86c7-8cdc50bff783",
+        "core_id": "377b9beb-0a65-405d-86c7-8cdc50bff783",
+        "criteria": [
+          {
+            "criterion_id": "3e9da123-2d89-5b81-bc17-7a593843df30",
+            "local_id": "currencies-endpoint",
+            "revision_sha256": "6661801c322b946abdc09d58bb92b96ba8c7d74f95490f89e05c8c8fa49ef63f"
+          },
+          {
+            "criterion_id": "a70daa55-007a-538d-b4b1-3477bf87d066",
+            "local_id": "currencies-empty-store",
+            "revision_sha256": "a0c066ecf8277bb7ef482748e805b5df5799327da65790158cf238a6afd4b6b9"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "6629eab2-0cda-46cd-aaa9-c53f10d9fdf6:3",
+        "operation_id": "6629eab2-0cda-46cd-aaa9-c53f10d9fdf6",
+        "parent_revision": null,
+        "request_id": null,
+        "revision": 1,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/FEATURE-API-Currencies.md",
+        "source_sha256": "23e2b6bf121c2e210cc7e8e1299d23c6312fdbd1cb5c4348c10f182075be91a0"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "4788fa59-d332-4ee2-b8e6-4fdb7bc67b38",
+        "core_id": "4788fa59-d332-4ee2-b8e6-4fdb7bc67b38",
+        "criteria": [
+          {
+            "criterion_id": "e975eb61-e1f3-5ddc-aa5f-1a890cb53def",
+            "local_id": "health-endpoint",
+            "revision_sha256": "9ec789d0f5bfcd9f9d6936f0856edc63e7e260aea33c562e5637d01a00efc68b"
+          },
+          {
+            "criterion_id": "87547704-92f3-5e55-8ba5-0ea4d55a0aaf",
+            "local_id": "stats-empty-store",
+            "revision_sha256": "88dad1cf433aab8f0f232caab84058c8eeef7346a3a7b260549ccb1946166116"
+          },
+          {
+            "criterion_id": "db292c30-ed7d-5268-a9db-5d45468445f6",
+            "local_id": "stats-populated-store",
+            "revision_sha256": "3c8c0f6e6a665077ae6f86210abdc2ab1e24a6d14eca8f28167cd9d9fb7910b7"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "6629eab2-0cda-46cd-aaa9-c53f10d9fdf6:4",
+        "operation_id": "6629eab2-0cda-46cd-aaa9-c53f10d9fdf6",
+        "parent_revision": null,
+        "request_id": null,
+        "revision": 1,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/FEATURE-API-Health-Stats.md",
+        "source_sha256": "6bfd809e61dba05705b6114199364d6ffee28f47a7cd2655af53ac2f912b32c6"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "99293ea3-3d76-4af6-a9b5-599a9e42a1d5",
+        "core_id": "99293ea3-3d76-4af6-a9b5-599a9e42a1d5",
+        "criteria": [
+          {
+            "criterion_id": "f8f78590-20e1-5eff-9af5-be7950bc494b",
+            "local_id": "history-range",
+            "revision_sha256": "63eb14dbbf7bba54222050af4152d344ec91428ba46f7131b86960227063ef66"
+          },
+          {
+            "criterion_id": "34b66b3a-4b9a-5288-8e7d-50bb446b3b9c",
+            "local_id": "history-empty-range",
+            "revision_sha256": "81c3775cff3bbc8cdd0986cc5aed2df3eb25078565e3686d07bd9922dc454d45"
+          },
+          {
+            "criterion_id": "35f32569-dd92-5888-b737-0c4fecf5e524",
+            "local_id": "history-errors",
+            "revision_sha256": "834d9f6604168ff1546257618085448b61c64569a85eed4596b72ba44a8fde43"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "6629eab2-0cda-46cd-aaa9-c53f10d9fdf6:5",
+        "operation_id": "6629eab2-0cda-46cd-aaa9-c53f10d9fdf6",
+        "parent_revision": null,
+        "request_id": null,
+        "revision": 1,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/FEATURE-API-History.md",
+        "source_sha256": "d205de6faea8e5a81cfdf684bfbd02dbe4c0e9cdef025b9bd2dc91a184ba3ad3"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "5dd0576c-59e9-439d-94a8-d0994fd8b37f",
+        "core_id": "5dd0576c-59e9-439d-94a8-d0994fd8b37f",
+        "criteria": [
+          {
+            "criterion_id": "c335e5bd-af83-5099-aaa9-e7a8a3fb51a6",
+            "local_id": "rates-effective-date",
+            "revision_sha256": "07c3ae3fd2ea0083b554fe4fef7e76f230669b74fb5da16a93955bbbc2626c24"
+          },
+          {
+            "criterion_id": "d697fdd1-ea3c-5778-b915-8e2af0c78837",
+            "local_id": "rates-latest",
+            "revision_sha256": "4460b362c5dfb3a11a52060061844583cb94b812c08c549510428d3e8ee619de"
+          },
+          {
+            "criterion_id": "dedf6d7b-3761-563b-bfd8-82082e699dde",
+            "local_id": "rates-errors",
+            "revision_sha256": "2ca004b374f8e5599b539fcc46489a9f76bd3e5bbd94780f5320923c09ce2858"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "6629eab2-0cda-46cd-aaa9-c53f10d9fdf6:6",
+        "operation_id": "6629eab2-0cda-46cd-aaa9-c53f10d9fdf6",
+        "parent_revision": null,
+        "request_id": null,
+        "revision": 1,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/FEATURE-API-Rates.md",
+        "source_sha256": "ca485cb56eb78c50d3559e62408672f3d2c8c5e6d9053637a13c0eeb520cbf0d"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "4caff0b8-a7b0-422c-a42c-5821ee59c2d5",
+        "core_id": "4caff0b8-a7b0-422c-a42c-5821ee59c2d5",
+        "criteria": [
+          {
+            "criterion_id": "9f5ca040-de44-5fcf-ba35-cd67ad29696a",
+            "local_id": "cli-entrypoints",
+            "revision_sha256": "098ecc5dd643c60e8e19e0d15aff89d47fdef78132b0b3278140ffcd042d73c1"
+          },
+          {
+            "criterion_id": "d3aca8e1-d851-5ce8-abc7-94fb71969957",
+            "local_id": "cli-runner-tuple",
+            "revision_sha256": "3c28ee096a5ee2046e39850369ee20174fe4ea46e083dc5eb72ec9f3e581ff72"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "6629eab2-0cda-46cd-aaa9-c53f10d9fdf6:7",
+        "operation_id": "6629eab2-0cda-46cd-aaa9-c53f10d9fdf6",
+        "parent_revision": null,
+        "request_id": null,
+        "revision": 1,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/FEATURE-CLI-Foundation.md",
+        "source_sha256": "90e02f25a62e47206f32e957ec1d418d3bb040519e7b4a05b30e144ca109b7c3"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "02ca5f68-5861-4260-98ae-5594c6f10726",
+        "core_id": "02ca5f68-5861-4260-98ae-5594c6f10726",
+        "criteria": [
+          {
+            "criterion_id": "f13daa9f-dadd-5d65-be5e-32e5c8754962",
+            "local_id": "init-uses-selected-store",
+            "revision_sha256": "1772883705920d0abb68960b90c517820cb3afdbd099a433fcc3b412e0b09b38"
+          },
+          {
+            "criterion_id": "58676b3e-e09a-5fe4-af41-602ed9af94e8",
+            "local_id": "init-preserves-existing-rate",
+            "revision_sha256": "2f4a8bf531bf408929bc410f22148eaef80455ce136f260fd323d5eaedb0d30b"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "6629eab2-0cda-46cd-aaa9-c53f10d9fdf6:8",
+        "operation_id": "6629eab2-0cda-46cd-aaa9-c53f10d9fdf6",
+        "parent_revision": null,
+        "request_id": null,
+        "revision": 1,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/FEATURE-Database-Init.md",
+        "source_sha256": "84c1c552d82606e3a0399953d26ea2da5f6875ca323f3a5126c1ef5468eb414c"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "3ac2d9e4-01ef-45ac-9a2a-3f9e70b16732",
+        "core_id": "3ac2d9e4-01ef-45ac-9a2a-3f9e70b16732",
+        "criteria": [
+          {
+            "criterion_id": "f6749703-49a1-5aea-a9f3-713ff834472b",
+            "local_id": "fetch-success-with-stub",
+            "revision_sha256": "42778c56f017bb2f111d5183ef28aea5692fe80092b8daa93c033bcd8bf80bc1"
+          },
+          {
+            "criterion_id": "49953f0a-51ae-5d19-afb9-7ee2e86f5c44",
+            "local_id": "fetch-download-failure",
+            "revision_sha256": "f3daadbaeda982b7dd2e81e0908aa16f90442e7cf2a2edf279d1e01e7b5ea02c"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "6629eab2-0cda-46cd-aaa9-c53f10d9fdf6:9",
+        "operation_id": "6629eab2-0cda-46cd-aaa9-c53f10d9fdf6",
+        "parent_revision": null,
+        "request_id": null,
+        "revision": 1,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/FEATURE-ECB-Fetch.md",
+        "source_sha256": "7826200fe0f1c62e61b9ee172d6a763c60ffb2614d602ad81ff97dfce2682ecc"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "77903acf-e43a-4627-a14b-2f312530ced1",
+        "core_id": "77903acf-e43a-4627-a14b-2f312530ced1",
+        "criteria": [
+          {
+            "criterion_id": "7f32d4e4-52c3-5f60-8fc7-398c4e55b246",
+            "local_id": "load-command-summary",
+            "revision_sha256": "d6093d9400494dc0ea7647a960d86d76cda3b78e4ed316ad8b17a58394501ecc"
+          },
+          {
+            "criterion_id": "848378e1-5f81-5dcc-9c2b-a268d8152c28",
+            "local_id": "load-command-usage",
+            "revision_sha256": "32c20658e38596e81f7c59c4aee4049c612dd24bd48875e9f27f5e6b86aaf1a5"
+          },
+          {
+            "criterion_id": "bba898f7-2f95-54e6-bd73-859303c99400",
+            "local_id": "load-command-operational-error",
+            "revision_sha256": "12dd24d6a58e7a322c99ba1d292590b8c15a4874ecbb49c4ac0b0e514a63d407"
+          },
+          {
+            "criterion_id": "9f4efd98-3d85-56a5-b333-4a410145f105",
+            "local_id": "load-command-rejected-file",
+            "revision_sha256": "aef10e346f6014d18191604fa499d44dd78b2c8eba84d6e480e8642defcfb0d2"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "6629eab2-0cda-46cd-aaa9-c53f10d9fdf6:10",
+        "operation_id": "6629eab2-0cda-46cd-aaa9-c53f10d9fdf6",
+        "parent_revision": null,
+        "request_id": null,
+        "revision": 1,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/FEATURE-ECB-Load-Command.md",
+        "source_sha256": "0e67238a6d7f70170f7d2b602b5af5a9c03d0588113ab88c374bfee9a26bbfff"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "29275f15-84ea-45d4-8c93-8ab75c80dd31",
+        "core_id": "29275f15-84ea-45d4-8c93-8ab75c80dd31",
+        "criteria": [
+          {
+            "criterion_id": "cecbb107-6c16-57a8-9f97-3976b76613db",
+            "local_id": "loader-preserves-text",
+            "revision_sha256": "b86da43a19e670ed67da501139637330e586033d0b32c7d233434f0e4f2a337d"
+          },
+          {
+            "criterion_id": "80a4b527-6812-5f12-9f70-b50af51341bc",
+            "local_id": "loader-rejects-without-writing",
+            "revision_sha256": "cab01fc0025db55723f6827f3b06b892a114fc9bf9660f6b325237c116867003"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "6629eab2-0cda-46cd-aaa9-c53f10d9fdf6:11",
+        "operation_id": "6629eab2-0cda-46cd-aaa9-c53f10d9fdf6",
+        "parent_revision": null,
+        "request_id": null,
+        "revision": 1,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/FEATURE-ECB-Loader.md",
+        "source_sha256": "a4e1747d2b1379f8fdb6b561bb5fee693ecb2cd102d492cff0c7db37697c3503"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "994da6cb-f1b6-4add-a920-e3e7f4e968e1",
+        "core_id": "994da6cb-f1b6-4add-a920-e3e7f4e968e1",
+        "criteria": [
+          {
+            "criterion_id": "abe60271-cc2b-50c6-bcd3-51e07fde9de3",
+            "local_id": "test-runner-contract",
+            "revision_sha256": "4c2d3fe32714342da3ac79098c32009f4ec0d21ae80b6fcd4a5d027af7140f72"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "6629eab2-0cda-46cd-aaa9-c53f10d9fdf6:12",
+        "operation_id": "6629eab2-0cda-46cd-aaa9-c53f10d9fdf6",
+        "parent_revision": null,
+        "request_id": null,
+        "revision": 1,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/FEATURE-Test-Suite.md",
+        "source_sha256": "48db1f1cec642fec0696cae5fdd98d6e8a5b1110e9c8db2220a06483ba2f0a49"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "0eb18ef8-52e5-43f4-8b2e-d5d21e203d7f",
+        "core_id": "0eb18ef8-52e5-43f4-8b2e-d5d21e203d7f",
+        "criteria": [
+          {
+            "criterion_id": "5908df45-ac93-533e-a191-dbbd3a668745",
+            "local_id": "supplied-grader",
+            "revision_sha256": "64e494284f2c3f3c1ff343e847665be6e472caca1b1098d1234c6cce69280dfa"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "6629eab2-0cda-46cd-aaa9-c53f10d9fdf6:13",
+        "operation_id": "6629eab2-0cda-46cd-aaa9-c53f10d9fdf6",
+        "parent_revision": null,
+        "request_id": null,
+        "revision": 1,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/VERIFICATION.md",
+        "source_sha256": "159ca90e19672f13cd33b6138b60664b06bc2a5808e9d89154cf66826ba4a689"
+      }
+    }
+  ],
+  "expected_head": "e776915964308ba3f030710450e9681f9a04ee28",
+  "kind": "sync",
+  "message": "Record Refit source revisions",
+  "operation_id": "6629eab2-0cda-46cd-aaa9-c53f10d9fdf6",
+  "payload": {},
+  "phase": "complete",
+  "schema_version": 1,
+  "source_commit": "2fef45dfd8ffe695d8159496c2fbf0bbdbb433ad",
+  "writes": {
+    "blueprint/ARCHITECTURE.md": {
+      "post_sha256": "50874869ddf0098687586a1ae5a645292abb618574e9d7a92cd562d9b9bec5e6",
+      "pre_sha256": "afd7c8d62e33a5327807931fbd3bae11f0bd6243c425c083b05f8dbd50a0e4ba"
+    },
+    "blueprint/DATABASE.md": {
+      "post_sha256": "d0b6a05788ff6f1bea6e2a9d1828d589a298800b762d616a55eeace1b3827232",
+      "pre_sha256": "b308423056d4375b42a2164b2ca99eaf754332ef4436348bbfe753461ce1d551"
+    },
+    "blueprint/FEATURE-API-Convert.md": {
+      "post_sha256": "661c005d05258f6aa8e107cc5269415c9190eb5f089c2172d396ab7c7238dc87",
+      "pre_sha256": "0361cb31ef4961fe08c3378e0917830ae8f9c5d3235d2f37cbc228e3a61b6c0b"
+    },
+    "blueprint/FEATURE-API-Currencies.md": {
+      "post_sha256": "669c7c8479c9ff4d3fdf82abdef927f67cd32043e70bb23b1b1dff09f4d10fdd",
+      "pre_sha256": "23e2b6bf121c2e210cc7e8e1299d23c6312fdbd1cb5c4348c10f182075be91a0"
+    },
+    "blueprint/FEATURE-API-Health-Stats.md": {
+      "post_sha256": "0592b948eb203244b08a8f1bc26f4c33e41da613a7953dbb4b63b63d079b23e6",
+      "pre_sha256": "6bfd809e61dba05705b6114199364d6ffee28f47a7cd2655af53ac2f912b32c6"
+    },
+    "blueprint/FEATURE-API-History.md": {
+      "post_sha256": "03db1091fc232916a66cf497c5896f3afdf6f13c72230d361044a7a5907a2751",
+      "pre_sha256": "d205de6faea8e5a81cfdf684bfbd02dbe4c0e9cdef025b9bd2dc91a184ba3ad3"
+    },
+    "blueprint/FEATURE-API-Rates.md": {
+      "post_sha256": "a172f85079fc29f9d326ce5db8a95cd63fb8a23c34744bb2682223da7deedfab",
+      "pre_sha256": "ca485cb56eb78c50d3559e62408672f3d2c8c5e6d9053637a13c0eeb520cbf0d"
+    },
+    "blueprint/FEATURE-CLI-Foundation.md": {
+      "post_sha256": "2b2f0c1f57b45549ab904346d39f4778d75131673263a78ffce9bf87aa4ca094",
+      "pre_sha256": "90e02f25a62e47206f32e957ec1d418d3bb040519e7b4a05b30e144ca109b7c3"
+    },
+    "blueprint/FEATURE-Database-Init.md": {
+      "post_sha256": "cea857ce64e0b525b773e95654cad6bf5ac4b1f7260b657765803a7ef61406fd",
+      "pre_sha256": "84c1c552d82606e3a0399953d26ea2da5f6875ca323f3a5126c1ef5468eb414c"
+    },
+    "blueprint/FEATURE-ECB-Fetch.md": {
+      "post_sha256": "a29ed3d249d71110636b720b39e882d2e2da3c5b16f7ee60f1c76edb5bca4b66",
+      "pre_sha256": "7826200fe0f1c62e61b9ee172d6a763c60ffb2614d602ad81ff97dfce2682ecc"
+    },
+    "blueprint/FEATURE-ECB-Load-Command.md": {
+      "post_sha256": "3528eb8dbc565625b166b0cc6233ce3897e2e0f602ca04a020f0afc292f5f9b6",
+      "pre_sha256": "0e67238a6d7f70170f7d2b602b5af5a9c03d0588113ab88c374bfee9a26bbfff"
+    },
+    "blueprint/FEATURE-ECB-Loader.md": {
+      "post_sha256": "7a517f488b49e6a87aba85b05387e255ee1d7cca80a35ccbd81186b753d5bd42",
+      "pre_sha256": "a4e1747d2b1379f8fdb6b561bb5fee693ecb2cd102d492cff0c7db37697c3503"
+    },
+    "blueprint/FEATURE-Test-Suite.md": {
+      "post_sha256": "c26b5495b30dbbc5da15d114458d687be4200f5df1d4922cff0eded616e0990e",
+      "pre_sha256": "48db1f1cec642fec0696cae5fdd98d6e8a5b1110e9c8db2220a06483ba2f0a49"
+    },
+    "blueprint/VERIFICATION.md": {
+      "post_sha256": "83373148467ea5fa027a0ccd314b38f4801e8eeb534d912d885ab46dbadd24bb",
+      "pre_sha256": "159ca90e19672f13cd33b6138b60664b06bc2a5808e9d89154cf66826ba4a689"
+    }
+  }
+}

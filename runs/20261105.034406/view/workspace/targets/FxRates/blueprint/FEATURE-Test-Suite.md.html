@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/blueprint/FEATURE-Test-Suite.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/blueprint/FEATURE-Test-Suite.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/FxRates/blueprint/FEATURE-Test-Suite.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: 994da6cb-f1b6-4add-a920-e3e7f4e968e1 drydock_core_id: 994da6cb-f1b6-4add-a920-e3e7f4e968e1</p>
+<hr>
+<h1>FEATURE: Offline Test Suite</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261105 V1</td></tr><tr><td>Description</td><td>Provides an offline pytest suite and a POSIX test runner for FxRates.</td></tr><tr><td>Depends On</td><td>FEATURE-Database-Init.md, FEATURE-ECB-Fetch.md, FEATURE-ECB-Load-Command.md, FEATURE-API-Health-Stats.md, FEATURE-API-Currencies.md, FEATURE-API-Rates.md, FEATURE-API-Convert.md, FEATURE-API-History.md</td></tr><tr><td>Provides</td><td>bin/test.sh, pytest suite</td></tr><tr><td>Consumes</td><td>fxrates init, fxrates load, fxrates fetch, GET /health, GET /stats, GET /currencies, GET /rates/{date}, GET /rates/latest, GET /convert, GET /history/{code}</td></tr></tbody></table></div>
+<h2>Purpose</h2>
+<p>Supply the project&#x27;s automated verification suite and a POSIX-compatible <code>bin/test.sh</code> that runs pytest from the application root. The runner exits zero only when every test passes.</p>
+<h2>Test Requirements</h2>
+<ul><li>Cover each CLI command, usage behavior, exit code, and output contract.</li><li>Cover every loader validation rule, atomic rejection, exact rate text storage, and replacement of an existing date/currency rate.</li><li>Cover all API routes, effective-date resolution, rounding, required and malformed parameters, unknown currencies, and empty history ranges.</li><li>Cover initialization of a missing store, repeated initialization, and preservation of existing rates.</li><li>Stub fetch downloads for successful extraction/loading and operational download failure; tests must not access the network.</li><li>Each test owns its records and uses an isolated initialized database. Initialize through the application init command or generated persistence initializer before table operations.</li><li>Keep the suite offline and deterministic. Do not delete or replace the configured working application database.</li></ul>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC test-runner-contract ===<br>Intent: The project&#x27;s POSIX test runner executes the pytest suite and returns success when the suite passes.<br>Requires: executable=sh; scope=test</p>
+<p>import subprocess</p>
+<p>result = subprocess.run([&quot;sh&quot;, &quot;bin/test.sh&quot;], capture_output=True, text=True) print(result.stdout) print(result.stderr) assert result.returncode == 0 === END AC test-runner-contract ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>Fetch tests replace the download with a stub and never use the network.</li><li>Tests use isolated initialized stores and preserve the configured working database.</li><li><code>bin/test.sh</code> is POSIX-compatible and reports success only if all tests pass.</li></ul></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+Drydock 0.8.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Drydock status — workspace
+
+Target: FxRates
+   Phase:     Implement
+   State:     14 pending
+   Detail:    5 imported · 14 authored · metadata planned
+   Analysis:  Ready · 11 stories · 0 questions · 0 blockers
+   Plan:      14 pending
+   Next Step: drydock build FxRates  (frontier: Establish the Python application structure and FastAPI app factory.)
+   11-5:      ✅  drydock build status FxRates
+   11-5:      ✅  drydock plan verify FxRates
+   11-5:      ✅  drydock plan FxRates --override
+   11-5:      ✅  drydock analyze FxRates
+   11-5:      ✅  drydock import FxRates /mnt/c/Users/barlo/projects/drydock/uat/FxRates/runs/20261105.034406/sources --format markdown
+

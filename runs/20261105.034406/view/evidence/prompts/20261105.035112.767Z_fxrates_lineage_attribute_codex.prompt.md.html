@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompts/20261105.035112.767Z_fxrates_lineage_attribute_codex.prompt.md</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompts/20261105.035112.767Z_fxrates_lineage_attribute_codex.prompt.md</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompts/20261105.035112.767Z_fxrates_lineage_attribute_codex.prompt.md">Raw file</a></div></header>
+<article class="doc"><h1>Attribute Stories to Source Requirements</h1>
+<p>You are the lineage attribution agent. You are given one imported source file and the complete list of stories that already exist for this Target. Identify the distinct requirements the source states, and for each one name the stories that implement it.</p>
+<p>This is a matching task against a closed set. Every story you may name is listed in <code>&lt;stories&gt;</code>. You are not decomposing work, proposing new stories, or judging whether the existing stories are correct.</p>
+<h2>Method</h2>
+<ol><li>Read the source and identify each distinct requirement it states. A requirement is a thing the</li></ol>
+<p>system must do, at whatever granularity the author wrote it. One sentence may state one requirement that several stories implement — for example &quot;add a table and show it on screen&quot; is one requirement implemented by a schema story, a route story, and a view story. Do not split a requirement to make the mapping tidier, and do not merge two requirements that a reader would act on separately.</p>
+<ol><li>Give each requirement a short kebab-case name that describes it. The name is an identifier, not</li></ol>
+<p>a summary: <code>mark-book-read</code>, not <code>the-reader-can-mark-a-book-as-read</code>.</p>
+<ol><li>For each requirement, list every story that implements any part of it. A story may implement</li></ol>
+<p>more than one requirement; a requirement may need more than one story.</p>
+<ol><li>List any story that implements no requirement in the source as <code>&lt;unattached&gt;</code>. This is expected</li></ol>
+<p>and correct for foundational work — application scaffolding, configuration, shared UI framing, test harnesses — that the author never asked for by name. Do not force such a story onto an unrelated requirement.</p>
+<h2>Rules</h2>
+<ul><li>Copy story ids byte-for-byte from <code>&lt;stories&gt;</code>, preserving underscores, hyphens, and case; never invent or normalize one.</li><li>Every story appears in one or more requirement <code>stories</code> attributes, or once as <code>&lt;unattached&gt;</code>, never both.</li><li>Quote the requirement text verbatim from the source in the tag body. Do not paraphrase it.</li><li>Emit nothing but the tags below. No preamble, no commentary, no explanation.</li></ul>
+<h2>Output</h2>
+<pre><code>&lt;requirement name=&quot;add-remove-books&quot; stories=&quot;add-book,remove-book,database&quot;&gt;
+The reader can add a book with a title and author, view the books in the order added, and remove a book.
+&lt;/requirement&gt;
+&lt;requirement name=&quot;reject-empty-fields&quot; stories=&quot;validate-book&quot;&gt;
+An empty title or author is rejected with a clear error message.
+&lt;/requirement&gt;
+&lt;unattached story=&quot;architecture&quot;/&gt;
+&lt;unattached story=&quot;ui-general&quot;/&gt;</code></pre>
+<h1>Attribution job</h1>
+<p>&lt;source name=&quot;eurofxref-hist_2025-01.csv&quot;&gt; Date,USD,JPY,GBP,CHF,SEK,CAD,AUD,CNY,HRK, 2025-01-31,1.0393,160.99,0.83608,0.9449,11.474,1.5035,1.6702,7.5363,N/A, 2025-01-30,1.0403,160.32,0.83685,0.9441,11.47,1.4997,1.6705,7.5436,N/A, 2025-01-29,1.0396,161.5,0.83723,0.943,11.4555,1.5011,1.671,7.5385,N/A, 2025-01-28,1.0421,161.86,0.83868,0.9441,11.478,1.5019,1.6698,7.5517,N/A, 2025-01-27,1.053,162.21,0.84106,0.9453,11.496,1.5096,1.67,7.6306,N/A, 2025-01-24,1.0472,163.9,0.84413,0.9494,11.459,1.5015,1.66,7.5891,N/A, 2025-01-23,1.0404,162.58,0.84468,0.9442,11.4685,1.4984,1.6594,7.5829,N/A, 2025-01-22,1.0443,162.72,0.84466,0.9449,11.467,1.4972,1.6603,7.5892,N/A, 2025-01-21,1.0357,161.26,0.84553,0.9427,11.475,1.4963,1.6639,7.5443,N/A, 2025-01-20,1.0316,161.36,0.84588,0.9429,11.4945,1.4924,1.6627,7.5431,N/A, 2025-01-17,1.0298,160.23,0.84453,0.9394,11.506,1.4864,1.6646,7.5474,N/A, 2025-01-16,1.0272,160.46,0.84258,0.9376,11.485,1.4776,1.6574,7.5311,N/A, 2025-01-15,1.03,161.75,0.84313,0.9394,11.5015,1.4784,1.6616,7.5515,N/A, 2025-01-14,1.0245,161.63,0.84288,0.9395,11.512,1.4744,1.6601,7.5108,N/A, 2025-01-13,1.0198,160.22,0.8416,0.9346,11.5055,1.4699,1.6578,7.4771,N/A, 2025-01-10,1.0304,162.86,0.83693,0.9416,11.497,1.4845,1.6655,7.5542,N/A, 2025-01-09,1.0305,162.56,0.83808,0.9397,11.4945,1.4831,1.663,7.5558,N/A, 2025-01-08,1.0286,162.94,0.83403,0.9379,11.5125,1.4803,1.66,7.5413,N/A, 2025-01-07,1.0393,163.86,0.82915,0.9426,11.475,1.4878,1.6557,7.6142,N/A, 2025-01-06,1.0426,163.25,0.83098,0.9396,11.4645,1.4914,1.6555,7.6284,N/A, 2025-01-03,1.0299,161.77,0.82993,0.9362,11.4395,1.4842,1.6556,7.5371,N/A, 2025-01-02,1.0321,162.04,0.83118,0.9371,11.4223,1.4885,1.6618,7.5338,N/A, &lt;/source&gt;</p>
+<p>&lt;stories&gt; &lt;story id=&quot;application-foundation&quot; implements=&quot;ARCHITECTURE.md&quot;&gt;Establish the Python application structure and FastAPI app factory.&lt;/story&gt; &lt;story id=&quot;persistence-foundation&quot; implements=&quot;DATABASE.md&quot;&gt;Declare the rates schema and generated persistence operations.&lt;/story&gt; &lt;story id=&quot;cli-foundation&quot; implements=&quot;FEATURE-CLI-Foundation.md&quot;&gt;Establish the fxrates executable and in-process CLI runner interface.&lt;/story&gt; &lt;story id=&quot;ecb-loader&quot; implements=&quot;FEATURE-ECB-Loader.md&quot;&gt;Validate complete ECB CSV files and atomically replace stored rates.&lt;/story&gt; &lt;story id=&quot;api-currencies&quot; implements=&quot;FEATURE-API-Currencies.md&quot;&gt;List currencies represented by stored rates.&lt;/story&gt; &lt;story id=&quot;api-foundation&quot; implements=&quot;FEATURE-API-Health-Stats.md&quot;&gt;Serve health and database statistics routes.&lt;/story&gt; &lt;story id=&quot;api-rates&quot; implements=&quot;FEATURE-API-Rates.md&quot;&gt;Return rates for an effective publication date or the latest publication.&lt;/story&gt; &lt;story id=&quot;api-convert&quot; implements=&quot;FEATURE-API-Convert.md&quot;&gt;Convert amounts between currencies with exact decimal arithmetic.&lt;/story&gt; &lt;story id=&quot;api-history&quot; implements=&quot;FEATURE-API-History.md&quot;&gt;Return bounded currency history and exact summary statistics.&lt;/story&gt; &lt;story id=&quot;init-command&quot; implements=&quot;FEATURE-Database-Init.md&quot;&gt;Initialize the selected database through the persistence initializer.&lt;/story&gt; &lt;story id=&quot;fetch-command&quot; implements=&quot;FEATURE-ECB-Fetch.md&quot;&gt;Fetch, extract, and load ECB history with download failures reported.&lt;/story&gt; &lt;story id=&quot;load-command&quot; implements=&quot;FEATURE-ECB-Load-Command.md&quot;&gt;Expose validated ECB file loading through the CLI.&lt;/story&gt; &lt;story id=&quot;automated-tests&quot; implements=&quot;FEATURE-Test-Suite.md&quot;&gt;Provide an offline pytest suite and POSIX test runner.&lt;/story&gt; &lt;story id=&quot;full-verification&quot; implements=&quot;VERIFICATION.md&quot;&gt;Pass the supplied FxRates grader against a fresh initialized store.&lt;/story&gt; &lt;/stories&gt;</p></article>
+</main>
+</body>
+</html>

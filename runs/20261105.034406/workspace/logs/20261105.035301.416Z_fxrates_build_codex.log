@@ -1,0 +1,149 @@
+Drydock 0.8.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Build: FxRates
+scope: entire project
+frontier: application-foundation
+git: baseline application 64fb7894c53c
+git: baseline FxRates c405ab9d4ccf
+
+BLOCK block-1  name="Block 1 · Foundational"  calls_max=7
+  story=application-foundation  "Establish the Python application structure and FastAPI app factory."
+
+  [call 1/7]  kind=initial  llm=codex/gpt-6-luna
+git: block-1 | python.md, ARCHITECTURE.md | call=1 | app=2bde07f1dd0e target=90b09fcb275a
+    result=ok  rc=0  execution=20261105.035336.866Z-f9ede8fa
+    status  2/2 checks passed
+      story=application-foundation  2/2 checks passed
+        check=e4b69f8f-87bb-5f9b-bec7-31b1b9bb9d9e  PASS
+        check=5ca40be2-362c-5591-b90c-fc2d926d5dad  PASS
+git: block-1 | python.md, ARCHITECTURE.md | call=1 | app=unchanged target=c0de3eff7d15
+
+  DONE  story=application-foundation  state=closed/implemented  execution=20261105.035336.866Z-f9ede8fa  elapsed=3m52s
+git: block-1 | python.md, ARCHITECTURE.md | step_completed | app=unchanged target=31a59d5bf5ac
+
+BLOCK block-2  name="Block 2 · Foundational"  calls_max=7
+  story=persistence-foundation  "Declare the rates schema and generated persistence operations."
+  story=cli-foundation  "Establish the fxrates executable and in-process CLI runner interface."
+
+  [call 1/7]  kind=initial  llm=codex/gpt-6-luna
+git: block-2 | DATABASE.md, FEATURE-CLI-Foundation.md | call=1 | app=217dbd044229 target=e302190eb3fa
+    result=ok  rc=0  execution=20261105.035938.106Z-562ce859
+    status  5/5 checks passed
+      story=persistence-foundation  3/3 checks passed
+        check=1069cd83-46a9-57ee-bf2c-cabd95f6224b  PASS
+        check=f3c2280c-7f06-59ec-a20d-f4cd8239d9e8  PASS
+        check=a100fd53-fbda-5ce9-a542-fd2e84d7d5d9  PASS
+      story=cli-foundation  2/2 checks passed
+        check=9f5ca040-de44-5fcf-ba35-cd67ad29696a  PASS
+        check=d3aca8e1-d851-5ce8-abc7-94fb71969957  PASS
+git: block-2 | DATABASE.md, FEATURE-CLI-Foundation.md | call=1 | app=6b46023f7859 target=b12d8bf9ed10
+
+  DONE  story=persistence-foundation  state=closed/implemented  execution=20261105.035938.106Z-562ce859  elapsed=3m26s
+git: block-2 | DATABASE.md, FEATURE-CLI-Foundation.md | step_completed | app=unchanged target=e100f1ddb8dd
+
+BLOCK block-3  name="Block 3 · Service"  calls_max=7
+  story=ecb-loader  "Validate complete ECB CSV files and atomically replace stored rates."
+  story=api-currencies  "List currencies represented by stored rates."
+  story=api-foundation  "Serve health and database statistics routes."
+  story=api-rates  "Return rates for an effective publication date or the latest publication."
+  story=api-convert  "Convert amounts between currencies with exact decimal arithmetic."
+  story=api-history  "Return bounded currency history and exact summary statistics."
+  story=init-command  "Initialize the selected database through the persistence initializer."
+
+  [call 1/7]  kind=initial  llm=codex/gpt-6-luna
+git: block-3 | FEATURE-ECB-Loader.md, FEATURE-API-Currencies.md, FEATURE-API-Health-Stats.md, FEATURE-API-Rates.md, FEATURE-API-Convert.md, FEATURE-API-History.md, FEATURE-Database-Init.md | call=1 | app=69e32f2653e7 target=04f6cb5b4df2
+    result=ok  rc=0  execution=20261105.040617.084Z-5557532d
+    status  17/17 checks passed
+      story=init-command  2/2 checks passed
+        check=f13daa9f-dadd-5d65-be5e-32e5c8754962  PASS
+        check=58676b3e-e09a-5fe4-af41-602ed9af94e8  PASS
+      story=ecb-loader  2/2 checks passed
+        check=cecbb107-6c16-57a8-9f97-3976b76613db  PASS
+        check=80a4b527-6812-5f12-9f70-b50af51341bc  PASS
+      story=api-currencies  2/2 checks passed
+        check=3e9da123-2d89-5b81-bc17-7a593843df30  PASS
+        check=a70daa55-007a-538d-b4b1-3477bf87d066  PASS
+      story=api-foundation  3/3 checks passed
+        check=e975eb61-e1f3-5ddc-aa5f-1a890cb53def  PASS
+        check=87547704-92f3-5e55-8ba5-0ea4d55a0aaf  PASS
+        check=db292c30-ed7d-5268-a9db-5d45468445f6  PASS
+      story=api-convert  2/2 checks passed
+        check=bf1d093a-f3dc-5818-a715-63848d5cd800  PASS
+        check=5f74fc1c-8e2d-518e-8fb6-3d56f69ab11d  PASS
+      story=api-rates  3/3 checks passed
+        check=c335e5bd-af83-5099-aaa9-e7a8a3fb51a6  PASS
+        check=d697fdd1-ea3c-5778-b915-8e2af0c78837  PASS
+        check=dedf6d7b-3761-563b-bfd8-82082e699dde  PASS
+      story=api-history  3/3 checks passed
+        check=f8f78590-20e1-5eff-9af5-be7950bc494b  PASS
+        check=34b66b3a-4b9a-5288-8e7d-50bb446b3b9c  PASS
+        check=35f32569-dd92-5888-b737-0c4fecf5e524  PASS
+git: block-3 | FEATURE-ECB-Loader.md, FEATURE-API-Currencies.md, FEATURE-API-Health-Stats.md, FEATURE-API-Rates.md, FEATURE-API-Convert.md, FEATURE-API-History.md, FEATURE-Database-Init.md | call=1 | app=a0cb2275ae9a target=aaa61950fb2f
+
+  DONE  story=ecb-loader  state=closed/implemented  execution=20261105.040617.084Z-5557532d  elapsed=9m08s
+git: block-3 | FEATURE-ECB-Loader.md, FEATURE-API-Currencies.md, FEATURE-API-Health-Stats.md, FEATURE-API-Rates.md, FEATURE-API-Convert.md, FEATURE-API-History.md, FEATURE-Database-Init.md | step_completed | app=unchanged target=bbdc4310a125
+
+BLOCK block-4  name="Block 4 · Service"  calls_max=7
+  story=fetch-command  "Fetch, extract, and load ECB history with download failures reported."
+  story=load-command  "Expose validated ECB file loading through the CLI."
+
+  [call 1/7]  kind=initial  llm=codex/gpt-6-luna
+git: block-4 | FEATURE-ECB-Fetch.md, FEATURE-ECB-Load-Command.md | call=1 | app=c9b409007562 target=7c096e1f6d3b
+    result=ok  rc=0  execution=20261105.041500.277Z-40579edc
+    status  6/6 checks passed
+      story=fetch-command  2/2 checks passed
+        check=f6749703-49a1-5aea-a9f3-713ff834472b  PASS
+        check=49953f0a-51ae-5d19-afb9-7ee2e86f5c44  PASS
+      story=load-command  4/4 checks passed
+        check=7f32d4e4-52c3-5f60-8fc7-398c4e55b246  PASS
+        check=848378e1-5f81-5dcc-9c2b-a268d8152c28  PASS
+        check=bba898f7-2f95-54e6-bd73-859303c99400  PASS
+        check=9f4efd98-3d85-56a5-b333-4a410145f105  PASS
+git: block-4 | FEATURE-ECB-Fetch.md, FEATURE-ECB-Load-Command.md | call=1 | app=37fd90928cd0 target=722757216e78
+
+  DONE  story=fetch-command  state=closed/implemented  execution=20261105.041500.277Z-40579edc  elapsed=3m45s
+git: block-4 | FEATURE-ECB-Fetch.md, FEATURE-ECB-Load-Command.md | step_completed | app=unchanged target=3e37b427d96c
+
+BLOCK block-5  name="Block 5 · Service"  calls_max=7
+  story=automated-tests  "Provide an offline pytest suite and POSIX test runner."
+
+  [call 1/7]  kind=initial  llm=codex/gpt-6-luna
+git: block-5 | FEATURE-Test-Suite.md | call=1 | app=32d3f9bb80fc target=bdc7d0588532
+    result=ok  rc=0  execution=20261105.041920.951Z-01f9815e
+    status  0/1 checks passed
+      story=automated-tests  0/1 checks passed
+        check=abe60271-cc2b-50c6-bcd3-51e07fde9de3  FAIL  cases=43/45 passed
+      Case counts are per check; scopes may overlap and are not additive.
+git: block-5 | FEATURE-Test-Suite.md | call=1 | app=56c0cce1edc5 target=4340365e435b
+
+  [call 2/7]  kind=repair(1/6)  llm=codex/gpt-6-luna
+git: block-5 | FEATURE-Test-Suite.md | call=2 | app=1856788286ac target=bad37d297ff6
+    result=ok  rc=0  execution=20261105.042342.315Z-e26ae87d
+    status  1/1 checks passed
+      story=automated-tests  1/1 checks passed
+        check=abe60271-cc2b-50c6-bcd3-51e07fde9de3  PASS
+git: block-5 | FEATURE-Test-Suite.md | call=2 | app=965b4f068451 target=3c24ccb56149
+
+  DONE  story=automated-tests  state=closed/implemented  execution=20261105.042342.315Z-e26ae87d  elapsed=8m27s
+git: block-5 | FEATURE-Test-Suite.md | step_completed | app=unchanged target=3358246de2c7
+
+BLOCK block-6  name="Block 6 · Service"  calls_max=7
+  story=full-verification  "Pass the supplied FxRates grader against a fresh initialized store."
+
+  [call 1/7]  kind=initial  llm=codex/gpt-6-luna
+git: block-6 | VERIFICATION.md | call=1 | app=638d5982393c target=f3e8f37ecd24
+    result=ok  rc=0  execution=20261105.042945.948Z-e4afe573
+    status  1/1 checks passed
+      story=full-verification  1/1 checks passed
+        check=5908df45-ac93-533e-a191-dbbd3a668745  PASS  cases=35/35 passed
+      Case counts are per check; scopes may overlap and are not additive.
+git: block-6 | VERIFICATION.md | call=1 | app=08da546b51e2 target=6b2187cf8b5d
+
+  DONE  story=full-verification  state=closed/implemented  execution=20261105.042945.948Z-e4afe573  elapsed=2m59s
+git: block-6 | VERIFICATION.md | step_completed | app=unchanged target=ed49ea95b3f2
+git: build complete application 235cc4398d7f
+git: build complete FxRates 42b2407c075e
+cleanup: removed 1 candidate
+
+result: 14 built, 0 failed, 0 unchanged
+elapsed: 40 minutes 2 seconds
+Target - committed project workspace git store

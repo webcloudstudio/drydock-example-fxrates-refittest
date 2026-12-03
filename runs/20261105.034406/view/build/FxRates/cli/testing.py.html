@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates/cli/testing.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates/cli/testing.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/FxRates/cli/testing.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Helpers for exercising the CLI without starting a process.&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import contextlib
+import io
+
+from cli import main
+
+
+def cli_runner(*args: str) -&gt; tuple[int, str, str]:
+    &quot;&quot;&quot;Return ``(exit_code, stdout, stderr)`` for an in-process invocation.&quot;&quot;&quot;
+    stdout = io.StringIO()
+    stderr = io.StringIO()
+    with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+        code = main(list(args))
+    return code, stdout.getvalue(), stderr.getvalue()
+</pre></article>
+</main>
+</body>
+</html>

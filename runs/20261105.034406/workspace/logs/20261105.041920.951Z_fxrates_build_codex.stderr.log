@@ -1,0 +1,4 @@
+2026-11-05T04:20:42.082115Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /mnt/c/Users/barlo/projects/drydock/uat/FxRates/runs/20261105.034406/build/FxRates/.git/drydock-candidates/951d9b17-aadd-442a-9ed4-20803b6bad14/application/tests/test_cli_foundation.py:
+def test_unknown_command_returns_failure():
+    code, _, _ = cli_runner("unknown")
+    assert code == 2

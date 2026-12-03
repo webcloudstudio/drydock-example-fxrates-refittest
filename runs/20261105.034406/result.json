@@ -1,0 +1,349 @@
+{
+  "acceptance_status": "PASS",
+  "assertions": {
+    "defect_ownership_undetermined": 0,
+    "failed": 0,
+    "passed": 28,
+    "unverified": 0
+  },
+  "attestations": [],
+  "build_passes": 1,
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "/home/barlo/projects/drydock/uat/FxRates_RefitTest/tests/scenario.py",
+        "change"
+      ],
+      "cwd": "build/FxRates",
+      "elapsed_ms": 364,
+      "label": "01-refit-F01-1-oracle",
+      "llm_executions": [],
+      "purpose": "Write every change: Blueprint edit, ticket, plain-text request, database edit",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/01-refit-F01-1-oracle.stderr.log",
+      "stdout_path": "evidence/commands/01-refit-F01-1-oracle.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python",
+        "-m",
+        "drydock",
+        "refit",
+        "FxRates"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 26198,
+      "label": "02-refit-F01-2-drydock",
+      "llm_executions": [
+        "20261115.011743.972Z-59035a9f"
+      ],
+      "purpose": "drydock refit: turn every change into Manifest work",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/02-refit-F01-2-drydock.stderr.log",
+      "stdout_path": "evidence/commands/02-refit-F01-2-drydock.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python",
+        "-m",
+        "drydock",
+        "status",
+        "FxRates",
+        "--ready"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 186,
+      "label": "03-refit-F01-3-ready",
+      "llm_executions": [],
+      "purpose": "Ask whether any story is ready to build (status --ready)",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/03-refit-F01-3-ready.stderr.log",
+      "stdout_path": "evidence/commands/03-refit-F01-3-ready.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python",
+        "-m",
+        "drydock",
+        "build",
+        "FxRates",
+        "--override",
+        "--repair-attempts",
+        "6"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 170983,
+      "label": "04-refit-F01-3-build-1",
+      "llm_executions": [
+        "20261115.011815.459Z-d740b353",
+        "20261115.011924.503Z-e34e9a7a"
+      ],
+      "purpose": "Build every story that is ready, with repair calls on failed checks",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/04-refit-F01-3-build-1.stderr.log",
+      "stdout_path": "evidence/commands/04-refit-F01-3-build-1.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python",
+        "-m",
+        "drydock",
+        "status",
+        "FxRates",
+        "--ready"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 151,
+      "label": "05-refit-F01-3-ready",
+      "llm_executions": [],
+      "purpose": "Ask whether any story is ready to build (status --ready)",
+      "returncode": 1,
+      "stderr_path": "evidence/commands/05-refit-F01-3-ready.stderr.log",
+      "stdout_path": "evidence/commands/05-refit-F01-3-ready.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python",
+        "-m",
+        "drydock",
+        "status",
+        "FxRates",
+        "--check"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 107,
+      "label": "06-refit-F01-3-complete",
+      "llm_executions": [],
+      "purpose": "Confirm every story is implemented (status --check)",
+      "returncode": 1,
+      "stderr_path": "evidence/commands/06-refit-F01-3-complete.stderr.log",
+      "stdout_path": "evidence/commands/06-refit-F01-3-complete.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python",
+        "-m",
+        "drydock",
+        "build",
+        "status",
+        "FxRates"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 144,
+      "label": "07-after-refit-F01-3-build-status",
+      "llm_executions": [],
+      "purpose": "Status snapshot for the report",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/07-after-refit-F01-3-build-status.stderr.log",
+      "stdout_path": "evidence/commands/07-after-refit-F01-3-build-status.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python",
+        "-m",
+        "drydock",
+        "status",
+        "FxRates"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 198,
+      "label": "08-after-refit-F01-3-target-status",
+      "llm_executions": [],
+      "purpose": "Status snapshot for the report",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/08-after-refit-F01-3-target-status.stderr.log",
+      "stdout_path": "evidence/commands/08-after-refit-F01-3-target-status.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python",
+        "-m",
+        "drydock",
+        "status"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 75,
+      "label": "09-after-refit-F01-3-workspace-status",
+      "llm_executions": [],
+      "purpose": "Status snapshot for the report",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/09-after-refit-F01-3-workspace-status.stderr.log",
+      "stdout_path": "evidence/commands/09-after-refit-F01-3-workspace-status.stdout.log"
+    },
+    {
+      "argv": [
+        "python3",
+        "/home/barlo/projects/drydock/uat/FxRates_RefitTest/tests/scenario.py",
+        "test"
+      ],
+      "cwd": "build/FxRates",
+      "elapsed_ms": 3798,
+      "label": "10-refit-F01-4-oracle",
+      "llm_executions": [],
+      "purpose": "Test the built application: 35-check suite plus one live check per change",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/10-refit-F01-4-oracle.stderr.log",
+      "stdout_path": "evidence/commands/10-refit-F01-4-oracle.stdout.log"
+    },
+    {
+      "argv": [
+        "python3",
+        "/home/barlo/projects/drydock/uat/FxRates_RefitTest/tests/scenario.py",
+        "integrate"
+      ],
+      "cwd": "build/FxRates",
+      "elapsed_ms": 256,
+      "label": "11-refit-F02-1-oracle",
+      "llm_executions": [],
+      "purpose": "drydock refit integrate: fold the validator ticket into the Load Blueprint",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/11-refit-F02-1-oracle.stderr.log",
+      "stdout_path": "evidence/commands/11-refit-F02-1-oracle.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python",
+        "-m",
+        "drydock",
+        "refit",
+        "FxRates"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 256,
+      "label": "12-refit-F02-2-drydock",
+      "llm_executions": [],
+      "purpose": "drydock refit: integration must schedule nothing",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/12-refit-F02-2-drydock.stderr.log",
+      "stdout_path": "evidence/commands/12-refit-F02-2-drydock.stdout.log"
+    },
+    {
+      "argv": [
+        "python3",
+        "/home/barlo/projects/drydock/uat/FxRates_RefitTest/tests/scenario.py",
+        "nothing-owed"
+      ],
+      "cwd": "build/FxRates",
+      "elapsed_ms": 39,
+      "label": "13-refit-F02-3-oracle",
+      "llm_executions": [],
+      "purpose": "Check there is nothing to build",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/13-refit-F02-3-oracle.stderr.log",
+      "stdout_path": "evidence/commands/13-refit-F02-3-oracle.stdout.log"
+    },
+    {
+      "argv": [
+        "sh",
+        "sources/run.sh"
+      ],
+      "cwd": "build/FxRates",
+      "elapsed_ms": 3708,
+      "label": "14-test",
+      "llm_executions": [],
+      "purpose": "",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/14-test.stderr.log",
+      "stdout_path": "evidence/commands/14-test.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python",
+        "-m",
+        "drydock",
+        "score",
+        "ac",
+        "FxRates"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 8677,
+      "label": "15-score-acceptance",
+      "llm_executions": [],
+      "purpose": "",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/15-score-acceptance.stderr.log",
+      "stdout_path": "evidence/commands/15-score-acceptance.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python",
+        "-m",
+        "drydock",
+        "score",
+        "build",
+        "FxRates"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 147,
+      "label": "16-score-build-report",
+      "llm_executions": [],
+      "purpose": "",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/16-score-build-report.stderr.log",
+      "stdout_path": "evidence/commands/16-score-build-report.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python",
+        "-m",
+        "drydock",
+        "score",
+        "release",
+        "FxRates"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 99427,
+      "label": "17-score-release",
+      "llm_executions": [
+        "20261115.012126.140Z-6b066580"
+      ],
+      "purpose": "",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/17-score-release.stderr.log",
+      "stdout_path": "evidence/commands/17-score-release.stdout.log"
+    }
+  ],
+  "degraded": [],
+  "elapsed_ms": 314787,
+  "environment": {
+    "drydock_version": "0.8.0",
+    "effort": "",
+    "finished_at": "2026-11-15T01:22:58.117675Z",
+    "git_commit": "c47d403ec3f5633a1ca47b0cadbe20d94be412f4",
+    "model": "gpt-5.6-luna",
+    "original_run": "/home/barlo/projects/drydock/uat/FxRates/runs/20261105.034406",
+    "plan_model": "",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "provider": "codex",
+    "python_version": "3.12.13",
+    "requested_model": "gpt-5.6-luna",
+    "started_at": "2026-11-15T01:17:43.324903Z"
+  },
+  "error": "",
+  "evidence_dir": "evidence",
+  "execution_status": "PASS",
+  "expected_verdict": "PASSED",
+  "fixture": "FxRates_RefitTest",
+  "observed_verdict": "PASSED",
+  "output_dir": ".",
+  "release_verdict": "PASSED",
+  "resumed_from": "refit",
+  "run_id": "20261105.034406",
+  "score_exit_codes": {
+    "acceptance": 0,
+    "build-report": 0,
+    "release": 0
+  },
+  "status": "passed",
+  "target": "FxRates",
+  "usage": {
+    "cached_input_tokens": 836864,
+    "calls": 4,
+    "fresh_input_tokens": 106977,
+    "input_tokens": 943841,
+    "invalid_records": 0,
+    "llm_elapsed_ms": 271549,
+    "output_tokens": 12152
+  }
+}

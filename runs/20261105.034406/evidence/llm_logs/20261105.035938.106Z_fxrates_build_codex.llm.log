@@ -1,0 +1,3 @@
+  Completed CODEX/gpt-6-luna (build)  rc=0
+    elapsed=1m 20.0s   cached=169,856 (81% hit)   uncached=38,948   out=2,983   tps=37.3
+  tokens: cached=169,856 (81% hit) · uncached=38,948 · out=2,983

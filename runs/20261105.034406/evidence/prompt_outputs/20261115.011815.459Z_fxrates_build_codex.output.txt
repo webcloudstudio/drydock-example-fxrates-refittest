@@ -1,0 +1,13 @@
+RESULT: SUCCESS
+
+FILES CHANGED:
+- app_server/main.py
+- tests/test_api_contract.py
+
+SUMMARY:
+Implemented newest-100 default history behavior while preserving bounded queries and exact Decimal statistics. Added regression coverage.
+
+Checks passed: 43 pytest tests; `sources/run.sh` 35/35.
+
+BLOCKERS:
+- None

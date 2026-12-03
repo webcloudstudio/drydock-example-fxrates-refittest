@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates/cli/parser.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates/cli/parser.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/FxRates/cli/parser.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Argument parser construction for the FxRates command line.&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import argparse
+
+
+def build_parser() -&gt; argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog=&quot;fxrates&quot;, description=&quot;ECB currency rates service&quot;)
+    parser.add_argument(&quot;command&quot;, nargs=&quot;?&quot;, help=&quot;command to run&quot;)
+    parser.add_argument(&quot;path&quot;, nargs=&quot;?&quot;)
+    parser.add_argument(&quot;extra&quot;, nargs=&quot;?&quot;)
+    parser.add_argument(&quot;--host&quot;, default=&quot;127.0.0.1&quot;)
+    parser.add_argument(&quot;--port&quot;, type=int, default=8000)
+    return parser
+</pre></article>
+</main>
+</body>
+</html>

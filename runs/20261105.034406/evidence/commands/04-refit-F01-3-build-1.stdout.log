@@ -1,0 +1,59 @@
+Drydock 0.8.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Build: FxRates
+scope: entire project
+frontier: persistence-foundation
+git: baseline application 81a0d0688e3f
+git: baseline FxRates ba01bf162eec
+
+  DONE  story=persistence-foundation  state=closed/implemented  elapsed=0.8s
+git: block-2 | DATABASE.md | step_completed | app=unchanged target=3afb6e0802b5
+
+BLOCK block-3  name="Block 3 · Service"  calls_max=7
+  story=api-history  "Return bounded currency history and exact summary statistics."
+  gates=ecb-loader,api-currencies,api-foundation,api-rates,api-convert,init-command
+
+  [call 1/7]  kind=initial  llm=codex/gpt-5.6-luna
+git: block-3 | FEATURE-API-History.md | call=1 | app=8ac66dd8deaa target=ca40cc61547d
+    result=ok  rc=0  execution=20261115.011815.459Z-d740b353
+    status  4/4 checks passed
+      story=api-history  4/4 checks passed
+        check=f8f78590-20e1-5eff-9af5-be7950bc494b  PASS
+        check=34b66b3a-4b9a-5288-8e7d-50bb446b3b9c  PASS
+        check=35f32569-dd92-5888-b737-0c4fecf5e524  PASS
+        check=c874874c-c77f-5efe-81d8-ac351ff500f6  PASS
+git: block-3 | FEATURE-API-History.md | call=1 | app=unchanged target=2e5a1f7c0a83
+
+  DONE  story=api-history  state=closed/implemented  execution=20261115.011815.459Z-d740b353  elapsed=1m08s
+git: block-3 | FEATURE-API-History.md | step_completed | app=unchanged target=f97a22af322a
+
+BLOCK block-7  name="Block 7 · Service"  calls_max=7
+  story=feature-ecb-load-command-refit-001  "Read-only CSV validator"
+  story=ticket-001-filter-currencies-by-prefix  "Filter currencies by prefix"
+
+  [call 1/7]  kind=initial  llm=codex/gpt-5.6-luna
+git: block-7 | FEATURE-ECB-Load-Command_refit_001.md, changes/TICKET-001-Uat-Currencies-Prefix.md | call=1 | app=c2ed01308d2d target=3c8013e4d3bd
+    result=ok  rc=0  execution=20261115.011924.503Z-e34e9a7a
+    status  11/11 checks passed
+      story=feature-ecb-load-command-refit-001  11/11 checks passed
+        check=3e9da123-2d89-5b81-bc17-7a593843df30  PASS
+        check=a70daa55-007a-538d-b4b1-3477bf87d066  PASS
+        check=8388e9a9-e6b3-54b4-821a-80d0619189e2  PASS
+        check=5d329c3e-8ab3-5075-92e8-652191b2808c  PASS
+        check=d1696129-c193-530b-8fe3-ebcc2f415765  PASS
+        check=f4321828-510a-5074-a428-ba35607a8aa3  PASS
+        check=b51f53d3-64b7-552f-be95-34bd1bcd899e  PASS
+        check=7f32d4e4-52c3-5f60-8fc7-398c4e55b246  PASS
+        check=848378e1-5f81-5dcc-9c2b-a268d8152c28  PASS
+        check=bba898f7-2f95-54e6-bd73-859303c99400  PASS
+        check=9f4efd98-3d85-56a5-b333-4a410145f105  PASS
+git: block-7 | FEATURE-ECB-Load-Command_refit_001.md, changes/TICKET-001-Uat-Currencies-Prefix.md | call=1 | app=unchanged target=616cdfeb64c5
+
+  DONE  story=feature-ecb-load-command-refit-001  state=closed/implemented  execution=20261115.011924.503Z-e34e9a7a  elapsed=1m39s
+git: block-7 | FEATURE-ECB-Load-Command_refit_001.md, changes/TICKET-001-Uat-Currencies-Prefix.md | step_completed | app=unchanged target=d80318d201c7
+git: build complete FxRates f43c28e242c7
+cleanup: removed 1 candidate
+
+result: 4 built, 0 failed, 0 unchanged
+elapsed: 2 minutes 50 seconds
+time: agent 2m34s (2 calls) · checks 14s (7 runs, 37 checks) · other 3s
+Target - committed project workspace git store

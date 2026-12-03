@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/evidence/block-1.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/evidence/block-1.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/FxRates/evidence/block-1.md">Raw file</a></div></header>
+<article class="doc"><h1>Evidence: Block 1 · Foundational (block-1)</h1>
+<ul><li>block type: block</li><li>date: 2026-11-04</li><li>resulting state: closed/verified</li><li>story points (combined assembled cost): 5296</li><li>execution id: 20261105.035336.866Z-f9ede8fa</li></ul>
+<h2>Stories built</h2>
+<ul><li>Establish the Python application structure and FastAPI app factory. (application-foundation) [story]</li></ul>
+<h2>Acceptance tooling authorization</h2>
+<ul><li>ARCHITECTURE.md#e4b69f8f-87bb-5f9b-bec7-31b1b9bb9d9e: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>ARCHITECTURE.md#e4b69f8f-87bb-5f9b-bec7-31b1b9bb9d9e: python-package=httpx2; scope=test; authorization=Drydock test environment</li><li>ARCHITECTURE.md#5ca40be2-362c-5591-b90c-fc2d926d5dad: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>ARCHITECTURE.md#5ca40be2-362c-5591-b90c-fc2d926d5dad: python-package=httpx2; scope=test; authorization=Drydock test environment</li></ul>
+<h2>Reusable compacts</h2>
+<ul><li>ARCHITECTURE_compact.md</li></ul>
+<h2>Stacked context</h2>
+<ul><li>implements: python.md (SP 973)</li><li>compass: COMPASS.md (SP 752)</li><li>implements: ARCHITECTURE.md (SP 1037)</li><li>stack: common.md (SP 1812)</li><li>stack: fastapi.md (SP 667)</li></ul>
+<h2>Build directory changes</h2>
+<ul><li>app_server/<strong>init</strong>.py</li><li>app_server/main.py</li><li>app_server/testing.py</li><li>pyproject.toml</li><li>tests/test_app_factory.py</li><li>uv.lock</li></ul>
+<h2>Pre-build acceptance observation</h2>
+<ul><li>RED: e4b69f8f-87bb-5f9b-bec7-31b1b9bb9d9e (ARCHITECTURE.md)</li></ul>
+<p>intent: The application factory and module-level app are importable, and the published helper creates a FastAPI TestClient. error: foundation not built: <code>app_server</code> is the package the web-server foundation (django.md, fastapi.md, flask.md) builds, and the build directory has no <code>app_server/</code>. The criterion exercises the built application, so it was not run.</p>
+<ul><li>RED: 5ca40be2-362c-5591-b90c-fc2d926d5dad (ARCHITECTURE.md)</li></ul>
+<p>intent: The foundation factory responds as a FastAPI application before feature routes are added. error: foundation not built: <code>app_server</code> is the package the web-server foundation (django.md, fastapi.md, flask.md) builds, and the build directory has no <code>app_server/</code>. The criterion exercises the built application, so it was not run.</p>
+<h2>Post-build programmatic acceptance</h2>
+<ul><li>PASS: e4b69f8f-87bb-5f9b-bec7-31b1b9bb9d9e (ARCHITECTURE.md)</li></ul>
+<p>intent: The application factory and module-level app are importable, and the published helper creates a FastAPI TestClient. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/FxRates/.git/drydock-candidates/951d9b17-aadd-442a-9ed4-20803b6bad14/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: 5ca40be2-362c-5591-b90c-fc2d926d5dad (ARCHITECTURE.md)</li></ul>
+<p>intent: The foundation factory responds as a FastAPI application before feature routes are added. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/FxRates/.git/drydock-candidates/951d9b17-aadd-442a-9ed4-20803b6bad14/application/.venv/bin/python provisioning: not required return code: 0</p>
+<h2>Build summary</h2>
+<p>&lt;reusable-compact filename=&quot;ARCHITECTURE.md&quot;&gt;</p>
+<ul><li><code>app_server.main</code> exposes <code>create_app() -&gt; FastAPI</code> and a module-level <code>app</code>; feature routes belong to their owning stories.</li><li><code>app_server.testing.web_client()</code> returns <code>TestClient(create_app())</code>.</li><li>The app and CLI use the configured SQLite database through the shipped persistence package. Database location precedence: <code>DATABASE_URL</code>, <code>DATABASE_PATH</code>, then <code>data/app.db</code>; ordinary opens do not initialize the schema.</li><li>Python 3.11+; use FastAPI, Uvicorn, pytest, and the root <code>fxrates</code> executable. Do not access a database driver outside <code>persistence</code>.</li></ul>
+<p>&lt;/reusable-compact&gt;</p>
+<p>RESULT: SUCCESS</p>
+<p>FILES CHANGED:</p>
+<ul><li>pyproject.toml</li><li>uv.lock</li><li>app_server/<strong>init</strong>.py</li><li>app_server/main.py</li><li>app_server/testing.py</li><li>tests/test_app_factory.py</li></ul>
+<p>SUMMARY: Added the FastAPI factory, module-level app, and TestClient helper, with tests for both declared acceptance contracts. <code>uv run pytest -q</code> passed: 5 tests. Dependencies were resolved together through <code>uv</code>.</p>
+<p>BLOCKERS:</p>
+<ul><li>None</li></ul></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/blueprint/FEATURE-ECB-Fetch.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/blueprint/FEATURE-ECB-Fetch.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/FxRates/blueprint/FEATURE-ECB-Fetch.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: 3ac2d9e4-01ef-45ac-9a2a-3f9e70b16732 drydock_core_id: 3ac2d9e4-01ef-45ac-9a2a-3f9e70b16732</p>
+<hr>
+<h1>FEATURE: ECB Fetch</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261105 V1</td></tr><tr><td>Description</td><td>Downloads, extracts, validates, and loads the ECB history archive.</td></tr><tr><td>Depends On</td><td>ARCHITECTURE.md, FEATURE-CLI-Foundation.md, FEATURE-ECB-Loader.md</td></tr><tr><td>Provides</td><td>fxrates fetch</td></tr><tr><td>Consumes</td><td>cli.main, load_ecb_file</td></tr></tbody></table></div>
+<h2>Purpose</h2>
+<p><code>fxrates fetch</code> downloads the ECB history ZIP, extracts <code>eurofxref-hist.csv</code>, and passes that file through the same complete validation and atomic loading behavior as <code>fxrates load</code>.</p>
+<h2>Behavior</h2>
+<ul><li>Download <code>https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip</code>.</li><li>Extract the <code>eurofxref-hist.csv</code> member and load it using <code>load_ecb_file</code>.</li><li>On success, report the same two-line CSV summary as <code>fxrates load</code>.</li><li>A download failure returns exit code 1, writes no standard output, and writes one diagnostic line to standard error.</li><li>Tests replace the downloader with a stub; tests never require a network connection.</li></ul>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC fetch-success-with-stub ===<br>Intent: Fetch extracts the expected CSV member from a stubbed ZIP download and loads its rates.<br>Requires: python-package=pytest; scope=test</p>
+<p>import io import zipfile from unittest.mock import patch from cli.testing import cli_runner from persistence.testing import db_session</p>
+<p>csv_bytes = b&quot;Date,ZZZ,\n2099-01-02,0.943,\n&quot; archive = io.BytesIO() with zipfile.ZipFile(archive, &quot;w&quot;) as zipped: zipped.writestr(&quot;eurofxref-hist.csv&quot;, csv_bytes) payload = archive.getvalue()</p>
+<p>with patch(&quot;services.ecb_fetch.download_archive&quot;, return_value=payload): code, out, err = cli_runner(&quot;fetch&quot;) assert code == 0 with db_session() as db: row = db.rates.get(date=&quot;2099-01-02&quot;, currency=&quot;ZZZ&quot;) assert row is not None assert row.rate == &quot;0.943&quot; === END AC fetch-success-with-stub ===</p>
+<p>=== AC fetch-download-failure ===<br>Intent: A failing stubbed download returns the operational failure exit code without writing rate data.<br>Requires: python-package=pytest; scope=test</p>
+<p>from unittest.mock import patch from cli.testing import cli_runner</p>
+<p>with patch(&quot;services.ecb_fetch.download_archive&quot;, side_effect=OSError(&quot;offline&quot;)): code, out, err = cli_runner(&quot;fetch&quot;) assert code == 1 assert out == &quot;&quot; === END AC fetch-download-failure ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>Use the same loader validation and atomicity rules as the file-loading command.</li><li>Do not access the network in automated tests; replace the download with a stub.</li><li>Extract the named CSV member without modifying staged source assets.</li><li>Report operational failures through exit code 1 and standard-error diagnostics.</li></ul></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+Drydock 0.8.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Drydock status
+
+  Target          /mnt/c/Users/barlo/projects/drydock/uat/FxRates/runs/20261105.034406/workspace/targets/FxRates
+  Name            drydock FxRates Uat Case
+  Description     Drydock uat - FxRates is the web-service kit and the first to exercise FastAPI. The source is an
+                  original brief for a currency rates service: a command line loads the European Central Bank euro…
+  Phase           Implement
+  State           14 pending
+  Metadata        planned · approved
+  Sources         5 imported · 14 authored blueprint files
+  Analysis        Ready · 11 stories · 0 questions · 0 blockers
+  Blueprint       ✓  0 errors · 0 warnings
+  Plan            14 pending
+  Frontier        application-foundation: Establish the Python application structure and FastAPI app factory.
+  Workflow        4 steps
+                  Initialize         complete at 2026-11-05T03:44:11.336+00:00
+                  Import             complete at 2026-11-05T03:44:16.127+00:00
+                  Analyze            complete at 2026-11-05T03:45:27.734+00:00
+                  Plan               complete at 2026-11-05T03:52:36.025+00:00
+  Next step       drydock build FxRates  (frontier: Establish the Python application structure and FastAPI app factory.)

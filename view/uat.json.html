@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>uat.json</title>
+<link rel="stylesheet" href="../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Project document</div><h1>uat.json</h1><div class="filenav"><a href="../index.html">&larr; Report</a><a href="../uat.json">Raw file</a></div></header>
+<article class="doc"><pre>{
+  &quot;target&quot;: &quot;FxRates&quot;,
+  &quot;expect&quot;: {
+    &quot;verdict&quot;: &quot;PASSED&quot;
+  },
+  &quot;sources&quot;: [
+    &quot;sources/INSTRUCTIONS.md&quot;,
+    &quot;sources/eurofxref-hist_2025-01.csv&quot;,
+    &quot;sources/eurofxref-hist_2025-02-03_04.csv&quot;,
+    &quot;sources/eurofxref-hist_bad.csv&quot;,
+    &quot;bin/run.sh&quot;
+  ],
+  &quot;sea_trials&quot;: &quot;inputs/SEA_TRIALS.md&quot;,
+  &quot;technology_stack&quot;: &quot;inputs/TECHNOLOGY_STACK.md&quot;,
+  &quot;compass&quot;: &quot;inputs/COMPASS.md&quot;,
+  &quot;metadata&quot;: &quot;inputs/METADATA.md&quot;,
+  &quot;acceptance&quot;: {
+    &quot;full&quot;: [
+      &quot;sh&quot;,
+      &quot;sources/run.sh&quot;
+    ]
+  },
+  &quot;requires_original_run&quot;: true,
+  &quot;refit_phases&quot;: [
+    {
+      &quot;id&quot;: &quot;F01&quot;,
+      &quot;title&quot;: &quot;All changes in one refit and one build&quot;,
+      &quot;steps&quot;: [
+        {
+          &quot;oracle&quot;: [
+            &quot;python3&quot;,
+            &quot;{kit}/tests/scenario.py&quot;,
+            &quot;change&quot;
+          ],
+          &quot;purpose&quot;: &quot;Write every change: Blueprint edit, ticket, plain-text request, database edit&quot;
+        },
+        {
+          &quot;drydock&quot;: [
+            &quot;refit&quot;,
+            &quot;{target}&quot;
+          ],
+          &quot;purpose&quot;: &quot;drydock refit: turn every change into Manifest work&quot;
+        },
+        {
+          &quot;build&quot;: true,
+          &quot;purpose&quot;: &quot;Build everything the changes reset, with repair&quot;
+        },
+        {
+          &quot;oracle&quot;: [
+            &quot;python3&quot;,
+            &quot;{kit}/tests/scenario.py&quot;,
+            &quot;test&quot;
+          ],
+          &quot;purpose&quot;: &quot;Test the built application: 35-check suite plus one live check per change&quot;
+        }
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;F02&quot;,
+      &quot;title&quot;: &quot;Integrate the built ticket into its Blueprint&quot;,
+      &quot;steps&quot;: [
+        {
+          &quot;oracle&quot;: [
+            &quot;python3&quot;,
+            &quot;{kit}/tests/scenario.py&quot;,
+            &quot;integrate&quot;
+          ],
+          &quot;purpose&quot;: &quot;drydock refit integrate: fold the validator ticket into the Load Blueprint&quot;
+        },
+        {
+          &quot;drydock&quot;: [
+            &quot;refit&quot;,
+            &quot;{target}&quot;
+          ],
+          &quot;purpose&quot;: &quot;drydock refit: integration must schedule nothing&quot;
+        },
+        {
+          &quot;oracle&quot;: [
+            &quot;python3&quot;,
+            &quot;{kit}/tests/scenario.py&quot;,
+            &quot;nothing-owed&quot;
+          ],
+          &quot;purpose&quot;: &quot;Check there is nothing to build&quot;
+        }
+      ]
+    }
+  ]
+}
+</pre></article>
+</main>
+</body>
+</html>

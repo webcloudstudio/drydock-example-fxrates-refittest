@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates/tests/test_cli_foundation.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates/tests/test_cli_foundation.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/FxRates/tests/test_cli_foundation.py">Raw file</a></div></header>
+<article class="doc"><pre>import os
+
+from cli import main
+from cli.testing import cli_runner
+
+
+def test_main_is_callable_and_returns_status() -&gt; None:
+    assert callable(main)
+    assert isinstance(main([&quot;--help&quot;]), int)
+
+
+def test_root_executable_exists_and_is_executable() -&gt; None:
+    assert os.path.isfile(&quot;fxrates&quot;)
+    assert os.access(&quot;fxrates&quot;, os.X_OK)
+
+
+def test_cli_runner_returns_exit_code_and_captured_streams() -&gt; None:
+    result = cli_runner(&quot;--help&quot;)
+    assert isinstance(result, tuple)
+    assert len(result) == 3
+    assert isinstance(result[0], int)
+    assert isinstance(result[1], str)
+    assert isinstance(result[2], str)
+
+
+def test_unknown_command_returns_failure() -&gt; None:
+    code, _, _ = cli_runner(&quot;unknown&quot;)
+    assert code == 2
+</pre></article>
+</main>
+</body>
+</html>

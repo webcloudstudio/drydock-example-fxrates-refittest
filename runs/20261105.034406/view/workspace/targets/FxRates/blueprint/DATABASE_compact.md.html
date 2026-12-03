@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/blueprint/DATABASE_compact.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/blueprint/DATABASE_compact.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/FxRates/blueprint/DATABASE_compact.md">Raw file</a></div></header>
+<article class="doc"><p>&lt;!-- Compacted from DATABASE.md sha256=d0b6a05788ff6f1bea6e2a9d1828d589a298800b762d616a55eeace1b3827232 on 2026-11-04 by drydock build agent --&gt;</p>
+<ul><li>Rates are stored as text and preserve the ECB’s exact spelling. The unique key is <code>(date, currency)</code>.</li><li>Application access uses <code>persistence.open_database(dsn)</code> and generated <code>db.rates.get(date=..., currency=...)</code>, <code>db.rates.list(...)</code>, and <code>db.rates.upsert(date=..., currency=..., rate=...)</code> operations. Do not access the database driver directly or author SQL.</li><li>Resolve the database from <code>DATABASE_URL</code>, then <code>DATABASE_PATH</code>, then <code>data/app.db</code>.</li><li>Explicit initialization uses <code>persistence.initialize_database(dsn)</code>, preserves existing data, and requires closing the returned database handle. Ordinary opens do not initialize the schema.</li></ul></article>
+</main>
+</body>
+</html>

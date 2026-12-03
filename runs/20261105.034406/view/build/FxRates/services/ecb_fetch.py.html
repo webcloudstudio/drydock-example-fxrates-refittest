@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates/services/ecb_fetch.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates/services/ecb_fetch.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/FxRates/services/ecb_fetch.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Download and load the ECB history archive.&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import io
+import urllib.request
+import zipfile
+
+from services.ecb_loader import load_ecb_file
+
+ECB_ARCHIVE_URL = &quot;https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip&quot;
+
+
+def download_archive() -&gt; bytes:
+    &quot;&quot;&quot;Return the ECB history ZIP payload.&quot;&quot;&quot;
+    with urllib.request.urlopen(ECB_ARCHIVE_URL, timeout=30) as response:
+        return response.read()
+
+
+def load_ecb_archive(payload: bytes) -&gt; tuple[int, int]:
+    &quot;&quot;&quot;Extract the expected CSV member and pass it through the shared loader.&quot;&quot;&quot;
+    with zipfile.ZipFile(io.BytesIO(payload)) as archive:
+        csv_bytes = archive.read(&quot;eurofxref-hist.csv&quot;)
+    # Keep extraction ephemeral; the loader remains the sole validation and write path.
+    import tempfile
+    from pathlib import Path
+
+    temp_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(prefix=&quot;fxrates-&quot;, suffix=&quot;.csv&quot;, delete=False) as stream:
+            temp_path = Path(stream.name)
+            stream.write(csv_bytes)
+        return load_ecb_file(temp_path)
+    finally:
+        if temp_path is not None:
+            temp_path.unlink(missing_ok=True)
+</pre></article>
+</main>
+</body>
+</html>

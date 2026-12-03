@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/blueprint/ARCHITECTURE_compact.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/blueprint/ARCHITECTURE_compact.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/FxRates/blueprint/ARCHITECTURE_compact.md">Raw file</a></div></header>
+<article class="doc"><p>&lt;!-- Compacted from ARCHITECTURE.md sha256=50874869ddf0098687586a1ae5a645292abb618574e9d7a92cd562d9b9bec5e6 on 2026-11-04 by drydock build agent --&gt;</p>
+<ul><li><code>app_server.main</code> exposes <code>create_app() -&gt; FastAPI</code> and a module-level <code>app</code>; feature routes belong to their owning stories.</li><li><code>app_server.testing.web_client()</code> returns <code>TestClient(create_app())</code>.</li><li>The app and CLI use the configured SQLite database through the shipped persistence package. Database location precedence: <code>DATABASE_URL</code>, <code>DATABASE_PATH</code>, then <code>data/app.db</code>; ordinary opens do not initialize the schema.</li><li>Python 3.11+; use FastAPI, Uvicorn, pytest, and the root <code>fxrates</code> executable. Do not access a database driver outside <code>persistence</code>.</li></ul></article>
+</main>
+</body>
+</html>

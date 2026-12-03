@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates/conftest.py</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates/conftest.py</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../build/FxRates/conftest.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Use a disposable initialized store for ordinary local pytest runs.&quot;&quot;&quot;
+
+import os
+import subprocess
+import sys
+
+import pytest
+
+
+@pytest.fixture(scope=&quot;session&quot;, autouse=True)
+def isolated_test_store(tmp_path_factory):
+    &quot;&quot;&quot;Honor an injected test store; otherwise provision a temporary database.&quot;&quot;&quot;
+    if os.environ.get(&quot;DATABASE_URL&quot;) or os.environ.get(&quot;DATABASE_PATH&quot;):
+        yield
+        return
+    store = tmp_path_factory.mktemp(&quot;fxrates-tests&quot;) / &quot;rates.db&quot;
+    os.environ[&quot;DATABASE_PATH&quot;] = str(store)
+    result = subprocess.run(
+        [sys.executable, &quot;-m&quot;, &quot;cli&quot;, &quot;init&quot;], capture_output=True, text=True
+    )
+    if result.returncode != 0:
+        pytest.fail(&quot;could not initialize isolated pytest database&quot;)
+    yield
+    os.environ.pop(&quot;DATABASE_PATH&quot;, None)
+</pre></article>
+</main>
+</body>
+</html>

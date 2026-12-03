@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates/app_server/main.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates/app_server/main.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/FxRates/app_server/main.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;FastAPI application and currency rate routes.&quot;&quot;&quot;
+from __future__ import annotations
+
+import re
+from datetime import date
+from decimal import Decimal, ROUND_HALF_EVEN
+
+from fastapi import FastAPI, HTTPException, Query
+
+from persistence import open_database
+from services.ecb_loader import database_dsn
+
+
+def _rows():
+    db = open_database(database_dsn())
+    try:
+        return db.rates.list()
+    finally:
+        db.close()
+
+
+def _valid_date(value: str) -&gt; str:
+    try:
+        parsed = date.fromisoformat(value)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=&quot;invalid date&quot;) from exc
+    if parsed.isoformat() != value:
+        raise HTTPException(status_code=422, detail=&quot;invalid date&quot;)
+    return value
+
+
+def _effective(rows, requested: str | None):
+    dates = sorted({row.date for row in rows})
+    if requested is None:
+        requested = &quot;latest&quot;
+        chosen = dates[-1] if dates else None
+    else:
+        _valid_date(requested)
+        chosen = max((item for item in dates if item &lt;= requested), default=None)
+    if chosen is None:
+        raise HTTPException(status_code=404, detail=&quot;publication not found&quot;)
+    return requested, chosen
+
+
+def create_app() -&gt; FastAPI:
+    &quot;&quot;&quot;Create the FxRates ASGI application.&quot;&quot;&quot;
+    app = FastAPI()
+
+    @app.get(&quot;/health&quot;)
+    def health():
+        return {&quot;status&quot;: &quot;ok&quot;}
+
+    @app.get(&quot;/stats&quot;)
+    def stats():
+        rows = _rows()
+        dates = sorted({row.date for row in rows})
+        return {&quot;dates&quot;: len(dates), &quot;rates&quot;: len(rows), &quot;first&quot;: dates[0] if dates else None, &quot;last&quot;: dates[-1] if dates else None}
+
+    @app.get(&quot;/currencies&quot;)
+    def currencies(prefix: str | None = Query(None)):
+        currencies = sorted({row.currency for row in _rows()})
+        if prefix is not None:
+            currencies = [currency for currency in currencies if currency.startswith(prefix)]
+        return {&quot;base&quot;: &quot;EUR&quot;, &quot;currencies&quot;: currencies}
+
+    @app.get(&quot;/rates/latest&quot;)
+    def latest_rates():
+        return rate_response(None)
+
+    def rate_response(requested):
+        rows = _rows()
+        asked, effective = _effective(rows, requested)
+        values = {row.currency: row.rate for row in rows if row.date == effective}
+        return {&quot;date&quot;: effective, &quot;requested&quot;: asked, &quot;base&quot;: &quot;EUR&quot;, &quot;rates&quot;: values}
+
+    @app.get(&quot;/rates/{requested}&quot;)
+    def rates_by_date(requested: str):
+        return rate_response(requested)
+
+    @app.get(&quot;/convert&quot;)
+    def convert(from_code: str = Query(alias=&quot;from&quot;), to_code: str = Query(alias=&quot;to&quot;), amount: str = Query(...), requested: str | None = Query(None, alias=&quot;date&quot;)):
+        if not re.fullmatch(r&quot;[0-9]+(?:\.[0-9]+)?&quot;, amount):
+            raise HTTPException(status_code=422, detail=&quot;invalid amount&quot;)
+        rows = _rows()
+        asked, effective = _effective(rows, requested)
+        selected = {row.currency: Decimal(row.rate) for row in rows if row.date == effective}
+        source = Decimal(1) if from_code == &quot;EUR&quot; else selected.get(from_code)
+        target = Decimal(1) if to_code == &quot;EUR&quot; else selected.get(to_code)
+        if source is None or target is None:
+            raise HTTPException(status_code=404, detail=&quot;currency rate not found&quot;)
+        cross = target / source
+        result = Decimal(amount) * target / source
+        return {&quot;date&quot;: effective, &quot;from&quot;: from_code, &quot;to&quot;: to_code, &quot;amount&quot;: amount,
+                &quot;rate&quot;: f&quot;{cross.quantize(Decimal(&#x27;0.000001&#x27;), rounding=ROUND_HALF_EVEN):.6f}&quot;,
+                &quot;result&quot;: f&quot;{result.quantize(Decimal(&#x27;0.01&#x27;), rounding=ROUND_HALF_EVEN):.2f}&quot;}
+
+    @app.get(&quot;/history/{code}&quot;)
+    def history(code: str, start: str | None = None, end: str | None = None):
+        if start is not None: _valid_date(start)
+        if end is not None: _valid_date(end)
+        all_rows = _rows()
+        currency_rows = [row for row in all_rows if row.currency == code]
+        if not currency_rows:
+            raise HTTPException(status_code=404, detail=&quot;currency history not found&quot;)
+        points = [row for row in currency_rows if (start is None or row.date &gt;= start) and (end is None or row.date &lt;= end)]
+        points.sort(key=lambda row: row.date)
+        if start is None and end is None:
+            points = points[-100:]
+        if not points:
+            return {&quot;currency&quot;: code, &quot;base&quot;: &quot;EUR&quot;, &quot;count&quot;: 0, &quot;min&quot;: None, &quot;max&quot;: None, &quot;mean&quot;: None, &quot;points&quot;: []}
+        numeric = [(Decimal(row.rate), row.rate) for row in points]
+        mean = (sum((value for value, _ in numeric), Decimal(0)) / len(numeric)).quantize(Decimal(&quot;0.000001&quot;), rounding=ROUND_HALF_EVEN)
+        return {&quot;currency&quot;: code, &quot;base&quot;: &quot;EUR&quot;, &quot;count&quot;: len(points), &quot;min&quot;: min(numeric, key=lambda pair: pair[0])[1],
+                &quot;max&quot;: max(numeric, key=lambda pair: pair[0])[1], &quot;mean&quot;: f&quot;{mean:.6f}&quot;,
+                &quot;points&quot;: [{&quot;date&quot;: row.date, &quot;rate&quot;: row.rate} for row in points]}
+
+    return app
+
+
+app = create_app()
+</pre></article>
+</main>
+</body>
+</html>

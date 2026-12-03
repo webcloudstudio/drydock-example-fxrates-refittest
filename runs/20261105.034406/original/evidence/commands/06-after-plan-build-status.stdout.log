@@ -1,0 +1,35 @@
+Drydock 0.8.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Next: drydock build FxRates
+
+Blueprint: FxRates
+Target: /mnt/c/Users/barlo/projects/drydock/uat/FxRates/runs/20261105.034406/workspace/targets/FxRates
+Rows: <state> <type>  <Name>  [<id>]   — pass [<id>] to --step
+
+Block: Build Block 1 · Foundational  [block-1]   — 0/1 stories complete
+  [pending] story  Establish the Python application structure and FastAPI app factory.  [application-foundation]  <- next
+
+Block: Build Block 2 · Foundational  [block-2]   — 0/2 stories complete
+  [pending] story  Declare the rates schema and generated persistence operations.  [persistence-foundation]
+  [pending] story  Establish the fxrates executable and in-process CLI runner interface.  [cli-foundation]
+
+Block: Build Block 3 · Service  [block-3]   — 0/7 stories complete
+  [pending] story  Validate complete ECB CSV files and atomically replace stored rates.  [ecb-loader]
+  [pending] story  List currencies represented by stored rates.  [api-currencies]
+  [pending] story  Serve health and database statistics routes.  [api-foundation]
+  [pending] story  Return rates for an effective publication date or the latest publication.  [api-rates]
+  [pending] story  Convert amounts between currencies with exact decimal arithmetic.  [api-convert]
+  [pending] story  Return bounded currency history and exact summary statistics.  [api-history]
+  [pending] story  Initialize the selected database through the persistence initializer.  [init-command]
+
+Block: Build Block 4 · Service  [block-4]   — 0/2 stories complete
+  [pending] story  Fetch, extract, and load ECB history with download failures reported.  [fetch-command]
+  [pending] story  Expose validated ECB file loading through the CLI.  [load-command]
+
+Block: Build Block 5 · Service  [block-5]   — 0/1 stories complete
+  [pending] story  Provide an offline pytest suite and POSIX test runner.  [automated-tests]
+
+Block: Build Block 6 · Service  [block-6]   — 0/1 stories complete
+  [pending] story  Pass the supplied FxRates grader against a fresh initialized store.  [full-verification]
+
+Steps: 14 total — 0 done, 0 built (await verify), 0 in review, 14 pending, 0 blocked by questions, 0 failed (0% complete)
+Buildable now: block-1

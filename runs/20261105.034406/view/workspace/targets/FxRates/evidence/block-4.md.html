@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/evidence/block-4.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/evidence/block-4.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/FxRates/evidence/block-4.md">Raw file</a></div></header>
+<article class="doc"><h1>Evidence: Block 4 · Service (block-4)</h1>
+<ul><li>block type: block</li><li>date: 2026-11-04</li><li>resulting state: closed/verified</li><li>story points (combined assembled cost): 8751</li><li>execution id: 20261105.041500.277Z-40579edc</li></ul>
+<h2>Stories built</h2>
+<ul><li>Fetch, extract, and load ECB history with download failures reported. (fetch-command) [story]</li><li>Expose validated ECB file loading through the CLI. (load-command) [story]</li></ul>
+<h2>Acceptance tooling authorization</h2>
+<ul><li>FEATURE-ECB-Fetch.md#f6749703-49a1-5aea-a9f3-713ff834472b: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-ECB-Fetch.md#49953f0a-51ae-5d19-afb9-7ee2e86f5c44: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-ECB-Load-Command.md#7f32d4e4-52c3-5f60-8fc7-398c4e55b246: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-ECB-Load-Command.md#848378e1-5f81-5dcc-9c2b-a268d8152c28: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-ECB-Load-Command.md#bba898f7-2f95-54e6-bd73-859303c99400: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-ECB-Load-Command.md#9f4efd98-3d85-56a5-b333-4a410145f105: python-package=pytest; scope=test; authorization=existing Target environment</li></ul>
+<h2>Stacked context</h2>
+<ul><li>stack: python_compact.md (SP 812)</li><li>compass: COMPASS.md (SP 752)</li><li>implements: FEATURE-ECB-Fetch.md (SP 689)</li><li>context: ARCHITECTURE_compact.md (SP 177)</li><li>context: DATABASE_compact.md (SP 198)</li><li>stack: common_compact.md (SP 1079)</li><li>stack: sqlite_compact.md (SP 2451)</li><li>stack: cli.md (SP 1755)</li><li>implements: FEATURE-ECB-Load-Command.md (SP 714)</li></ul>
+<h2>Build directory changes</h2>
+<ul><li>cli/commands.py</li><li>cli/parser.py</li><li>data/app.db-shm</li><li>data/app.db-wal</li><li>services/ecb_fetch.py</li><li>tests/test_fetch_load_commands.py</li></ul>
+<h2>Pre-build acceptance observation</h2>
+<ul><li>RED: f6749703-49a1-5aea-a9f3-713ff834472b (FEATURE-ECB-Fetch.md)</li></ul>
+<p>intent: Fetch extracts the expected CSV member from a stubbed ZIP download and loads its rates. return code: 1 stderr: --- drydock: values at failure --- p = &#x27;ecb_fetch&#x27; --- drydock: end values --- Traceback (most recent call last): File &quot;f6749703-49a1-5aea-a9f3-713ff834472b.py&quot;, line 13, in &lt;module&gt; with patch(&quot;services.ecb_fetch.download_archive&quot;, return_value=payload): ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ File &quot;/home/barlo/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/unittest/mock.py&quot;, line 1451, in <strong>enter</strong> self.target = self.getter() ^^^^^^^^^^^^^ File &quot;/home/barlo/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/pkgutil.py&quot;, line 528, in resolve_name result = getattr(result, p) ^^^^^^^^^^^^^^^^^^<br>AttributeError: module &#x27;services&#x27; has no attribute &#x27;ecb_fetch&#x27;</p>
+<ul><li>RED: 49953f0a-51ae-5d19-afb9-7ee2e86f5c44 (FEATURE-ECB-Fetch.md)</li></ul>
+<p>intent: A failing stubbed download returns the operational failure exit code without writing rate data. return code: 1 stderr: --- drydock: values at failure --- p = &#x27;ecb_fetch&#x27; --- drydock: end values --- Traceback (most recent call last): File &quot;49953f0a-51ae-5d19-afb9-7ee2e86f5c44.py&quot;, line 4, in &lt;module&gt; with patch(&quot;services.ecb_fetch.download_archive&quot;, side_effect=OSError(&quot;offline&quot;)): ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ File &quot;/home/barlo/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/unittest/mock.py&quot;, line 1451, in <strong>enter</strong> self.target = self.getter() ^^^^^^^^^^^^^ File &quot;/home/barlo/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/pkgutil.py&quot;, line 528, in resolve_name result = getattr(result, p) ^^^^^^^^^^^^^^^^^^<br>AttributeError: module &#x27;services&#x27; has no attribute &#x27;ecb_fetch&#x27;</p>
+<ul><li>GREEN (prepassed): 7f32d4e4-52c3-5f60-8fc7-398c4e55b246 (FEATURE-ECB-Load-Command.md)</li></ul>
+<p>intent: A valid staged ECB file loads successfully and the command reports the number of dates with rates and stored rates in its CSV output. return code: 0</p>
+<ul><li>GREEN (prepassed): 848378e1-5f81-5dcc-9c2b-a268d8152c28 (FEATURE-ECB-Load-Command.md)</li></ul>
+<p>intent: The load command rejects a missing file argument with the source-defined usage exit code. return code: 0</p>
+<ul><li>GREEN (prepassed): bba898f7-2f95-54e6-bd73-859303c99400 (FEATURE-ECB-Load-Command.md)</li></ul>
+<p>intent: The load command reports an unreadable file with the source-defined operational exit code. return code: 0</p>
+<ul><li>GREEN (prepassed): 9f4efd98-3d85-56a5-b333-4a410145f105 (FEATURE-ECB-Load-Command.md)</li></ul>
+<p>intent: A file with an invalid rate is rejected with the source-defined rejected-file exit code. return code: 0</p>
+<h2>Post-build programmatic acceptance</h2>
+<ul><li>PASS: f6749703-49a1-5aea-a9f3-713ff834472b (FEATURE-ECB-Fetch.md)</li></ul>
+<p>intent: Fetch extracts the expected CSV member from a stubbed ZIP download and loads its rates. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/FxRates/.git/drydock-candidates/951d9b17-aadd-442a-9ed4-20803b6bad14/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: 49953f0a-51ae-5d19-afb9-7ee2e86f5c44 (FEATURE-ECB-Fetch.md)</li></ul>
+<p>intent: A failing stubbed download returns the operational failure exit code without writing rate data. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/FxRates/.git/drydock-candidates/951d9b17-aadd-442a-9ed4-20803b6bad14/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: 7f32d4e4-52c3-5f60-8fc7-398c4e55b246 (FEATURE-ECB-Load-Command.md)</li></ul>
+<p>intent: A valid staged ECB file loads successfully and the command reports the number of dates with rates and stored rates in its CSV output. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/FxRates/.git/drydock-candidates/951d9b17-aadd-442a-9ed4-20803b6bad14/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: 848378e1-5f81-5dcc-9c2b-a268d8152c28 (FEATURE-ECB-Load-Command.md)</li></ul>
+<p>intent: The load command rejects a missing file argument with the source-defined usage exit code. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/FxRates/.git/drydock-candidates/951d9b17-aadd-442a-9ed4-20803b6bad14/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: bba898f7-2f95-54e6-bd73-859303c99400 (FEATURE-ECB-Load-Command.md)</li></ul>
+<p>intent: The load command reports an unreadable file with the source-defined operational exit code. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/FxRates/.git/drydock-candidates/951d9b17-aadd-442a-9ed4-20803b6bad14/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: 9f4efd98-3d85-56a5-b333-4a410145f105 (FEATURE-ECB-Load-Command.md)</li></ul>
+<p>intent: A file with an invalid rate is rejected with the source-defined rejected-file exit code. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/FxRates/.git/drydock-candidates/951d9b17-aadd-442a-9ed4-20803b6bad14/application/.venv/bin/python provisioning: not required return code: 0</p>
+<h2>Build summary</h2>
+<p>RESULT: SUCCESS</p>
+<p>FILES CHANGED:</p>
+<ul><li><code>cli/commands.py</code></li><li><code>cli/parser.py</code></li><li><code>services/ecb_fetch.py</code></li><li><code>tests/test_fetch_load_commands.py</code></li></ul>
+<p>SUMMARY: Added <code>fxrates fetch</code> to download the ECB archive, extract its CSV, and use the existing loader. Added load argument-count handling and tests for successful loads, invalid inputs, download failures, and missing archive members. <code>pytest -q</code> passed: 24 tests. Restart required — run the start script or equivalent.</p>
+<p>BLOCKERS:</p>
+<ul><li>None.</li></ul></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/blueprint/FEATURE-API-Currencies.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/blueprint/FEATURE-API-Currencies.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/FxRates/blueprint/FEATURE-API-Currencies.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: 377b9beb-0a65-405d-86c7-8cdc50bff783 drydock_core_id: 377b9beb-0a65-405d-86c7-8cdc50bff783</p>
+<hr>
+<h1>FEATURE: API Currencies</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261105 V1</td></tr><tr><td>Description</td><td>Lists currencies represented by stored rates.</td></tr><tr><td>Depends On</td><td>ARCHITECTURE.md, DATABASE.md</td></tr><tr><td>Provides</td><td>GET /currencies</td></tr><tr><td>Consumes</td><td>app_server.create_app, rates.list</td></tr></tbody></table></div>
+<h2>Purpose</h2>
+<p>List currencies with at least one stored rate, sorted by currency code, and identify EUR as the base currency.</p>
+<h2>Behavior</h2>
+<ul><li><code>GET /currencies</code> returns status 200.</li><li>The response includes base <code>EUR</code> and the ascending set of currencies present in stored rates.</li><li>EUR is not added to the available-currency list unless it has a stored rate.</li></ul>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC currencies-endpoint ===<br>Intent: The currencies route is reachable and returns the base currency alongside the sorted currencies represented in the store.<br>Requires: python-package=pytest; scope=test<br>Requires: python-package=fastapi; scope=test<br>Requires: python-package=httpx2; scope=test</p>
+<p>from app_server.testing import web_client from persistence.testing import db_session</p>
+<p>stored = [ (&quot;2099-01-02&quot;, &quot;ZZZ&quot;, &quot;0.943&quot;), (&quot;2099-01-02&quot;, &quot;YYY&quot;, &quot;1.5&quot;), (&quot;2099-01-03&quot;, &quot;ZZZ&quot;, &quot;7.45&quot;), ] with db_session() as db: for date, currency, rate in stored: db.rates.upsert(date=date, currency=currency, rate=rate)</p>
+<p>client = web_client() response = client.get(&quot;/currencies&quot;) assert response.status_code == 200 body = response.json() assert body[&quot;base&quot;] == &quot;EUR&quot; assert body[&quot;currencies&quot;] == sorted({currency for date, currency, rate in stored}) === END AC currencies-endpoint ===</p>
+<p>=== AC currencies-empty-store ===<br>Intent: An empty rates store produces an empty currency list while retaining EUR as the base.<br>Requires: python-package=pytest; scope=test<br>Requires: python-package=fastapi; scope=test<br>Requires: python-package=httpx2; scope=test</p>
+<p>from app_server.testing import web_client</p>
+<p>client = web_client() response = client.get(&quot;/currencies&quot;) assert response.status_code == 200 body = response.json() assert body[&quot;base&quot;] == &quot;EUR&quot; assert body[&quot;currencies&quot;] == [] === END AC currencies-empty-store ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>Include only currencies with at least one stored rate.</li><li>Sort currency codes in ascending order and use EUR as the base.</li><li>Do not access the database outside the generated persistence library.</li></ul></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/logs/20261105.043459.337Z_fxrates_score.log</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/logs/20261105.043459.337Z_fxrates_score.log</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../workspace/logs/20261105.043459.337Z_fxrates_score.log">Raw file</a></div></header>
+<article class="doc"><pre>Drydock 0.8.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+
+Build report: FxRates
+  evidence: /mnt/c/Users/barlo/projects/drydock/uat/FxRates/runs/20261105.034406/workspace/targets/FxRates/evidence
+  usage:    /mnt/c/Users/barlo/projects/drydock/uat/FxRates/runs/20261105.034406/workspace/logs/llm.jsonl
+
+  Blueprint acceptance (last `score ac`): PASS 32  FAIL 0  UNVERIFIED 0  PREPASSED 0  (32 AC)
+
+  Block                     Build AC  Calls     Cached  Uncached    Hit  Output     Time
+  ──────────────────────────────────────────────────────────────────────────────────────
+  ✓ Block 1 · Foundational       2/2      1    243,072    56,657  81.1%   2,421   2m 25s
+  ✓ Block 2 · Foundational       5/5      1    169,856    38,948  81.3%   2,983   1m 20s
+  ✓ Block 3 · Service          17/17      1    875,008    54,389  94.1%   7,756   3m 53s
+  ✓ Block 4 · Service            6/6      1    186,368    30,817  85.8%   2,669   1m 03s
+  ✓ Block 5 · Service            1/1      2    589,440    92,707  86.4%   9,117   3m 52s
+  ✓ Block 6 · Service            1/1      1    105,856    28,273  78.9%     362      20s
+  ──────────────────────────────────────────────────────────────────────────────────────
+  TOTAL                        32/32      7  2,169,600   301,791  87.8%  25,308  12m 55s
+
+  Blocks: 6/6 verified · 5 on first call · 1 repaired
+  Model:  gpt-6-luna
+  Tokens: 2,169,600 cached · 301,791 uncached · 25,308 out
+
+  Repairs
+    Block 5 · Service [block-5]
+      initial build  incomplete 0/1 AC · 43/45 cases · 416,382 in · 84.6% hit · 1m 57s
+                     not yet passing: abe60271-cc2b-50c6-bcd3-51e07fde9de3
+      repair 1       built      1/1 AC · 265,765 in · 89.3% hit · 1m 54s
+
+</pre></article>
+</main>
+</body>
+</html>

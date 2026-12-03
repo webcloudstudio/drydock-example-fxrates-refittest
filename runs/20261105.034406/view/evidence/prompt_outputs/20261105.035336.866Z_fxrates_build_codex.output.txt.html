@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261105.035336.866Z_fxrates_build_codex.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261105.035336.866Z_fxrates_build_codex.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261105.035336.866Z_fxrates_build_codex.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>&lt;reusable-compact filename=&quot;ARCHITECTURE.md&quot;&gt;
+- `app_server.main` exposes `create_app() -&gt; FastAPI` and a module-level `app`; feature routes belong to their owning stories.
+- `app_server.testing.web_client()` returns `TestClient(create_app())`.
+- The app and CLI use the configured SQLite database through the shipped persistence package. Database location precedence: `DATABASE_URL`, `DATABASE_PATH`, then `data/app.db`; ordinary opens do not initialize the schema.
+- Python 3.11+; use FastAPI, Uvicorn, pytest, and the root `fxrates` executable. Do not access a database driver outside `persistence`.
+&lt;/reusable-compact&gt;
+
+RESULT: SUCCESS
+
+FILES CHANGED:
+- pyproject.toml
+- uv.lock
+- app_server/__init__.py
+- app_server/main.py
+- app_server/testing.py
+- tests/test_app_factory.py
+
+SUMMARY:
+Added the FastAPI factory, module-level app, and TestClient helper, with tests for both declared acceptance contracts. `uv run pytest -q` passed: 5 tests. Dependencies were resolved together through `uv`.
+
+BLOCKERS:
+- None</pre></article>
+</main>
+</body>
+</html>

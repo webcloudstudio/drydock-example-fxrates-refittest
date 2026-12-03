@@ -1,0 +1,32 @@
+Drydock 0.8.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+
+Build report: FxRates
+  evidence: /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/workspace/targets/FxRates/evidence
+  usage:    /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/workspace/logs/llm.jsonl
+
+  Blueprint acceptance (last `score ac`): PASS 37  FAIL 0  UNVERIFIED 0  PREPASSED 1  (38 AC)
+
+  Block                     Build AC  Calls   Cached  Uncached    Hit  Output    Time
+  ───────────────────────────────────────────────────────────────────────────────────
+  ✓ Block 2 · Foundational       3/3      1        0         0      —       0      0s
+  ✓ Block 1 · Foundational       2/2      1        0         0      —       0      0s
+  ✓ Block 4 · Service            6/6      1        0         0      —       0      0s
+  ✓ Block 5 · Service            1/1      2        0         0      —       0      0s
+  ✓ Block 6 · Service            1/1      1        0         0      —       0      0s
+  ✓ Block 3 · Service            4/4      1  257,920    38,854  86.9%   2,434  1m 01s
+  ✓ Block 7 · Service          11/11      1  295,168    35,331  89.3%   4,180  1m 32s
+  ───────────────────────────────────────────────────────────────────────────────────
+  TOTAL                        28/28      8  553,088    74,185  88.2%   6,614  2m 33s
+
+  Blocks: 7/7 verified · 6 on first call · 1 repaired
+  Model:  gpt-5.6-luna, gpt-6-luna
+  Tokens: 553,088 cached · 74,185 uncached · 6,614 out
+
+  Repairs
+    Block 5 · Service [block-5]
+      initial build  incomplete 0/1 AC · 43/45 cases · 0 in · — hit · 0s
+                     not yet passing: abe60271-cc2b-50c6-bcd3-51e07fde9de3
+      repair 1       built      1/1 AC · 0 in · — hit · 0s
+
+  Note: 6 execution(s) have no usage record; their tokens read as zero.
+

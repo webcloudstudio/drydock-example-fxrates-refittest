@@ -1,0 +1,15 @@
+RESULT: SUCCESS
+
+FILES CHANGED:
+- bin/test.sh
+- conftest.py
+- tests/test_api_contract.py
+- tests/test_cli_foundation.py
+- tests/test_init_command.py
+- tests/test_loader_validation.py
+
+SUMMARY:
+Added a POSIX pytest runner, isolated-store setup for local runs, and coverage for CLI behavior, loader validation and atomic rejection, API responses and errors, and initialization preservation. `sh bin/test.sh` passed: **45 tests**.
+
+BLOCKERS:
+- None

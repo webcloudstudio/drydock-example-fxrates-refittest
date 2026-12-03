@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/FxRates/tests/test_loader_validation.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/FxRates/tests/test_loader_validation.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/FxRates/tests/test_loader_validation.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Complete-file validation and storage behavior for ECB CSV input.&quot;&quot;&quot;
+
+import pytest
+
+from persistence.testing import committed_session
+from services.ecb_loader import load_ecb_file
+
+
+@pytest.mark.parametrize(&quot;content&quot;, [
+    &quot;&quot;,
+    &quot;Date\n2099-01-01\n&quot;,
+    &quot;Date,not-a-code\n2099-01-01,1\n&quot;,
+    &quot;Date,ZZZ,ZZZ\n2099-01-01,1,2\n&quot;,
+    &quot;Day,ZZZ\n2099-01-01,1\n&quot;,
+    &quot;Date,ZZZ\n2099-02-30,1\n&quot;,
+    &quot;Date,ZZZ\n2099-01-01,1\n2099-01-01,2\n&quot;,
+    &quot;Date,ZZZ\n2099-01-01\n&quot;,
+    &quot;Date,ZZZ\n2099-01-01,1x\n&quot;,
+    &quot;Date,ZZZ\n2099-01-01,-1\n&quot;,
+    &quot;Date,ZZZ\n2099-01-01,0\n&quot;,
+])
+def test_invalid_csv_is_rejected_without_partial_writes(tmp_path, content):
+    path = tmp_path / &quot;invalid.csv&quot;
+    path.write_text(content, encoding=&quot;utf-8&quot;)
+    with pytest.raises(ValueError):
+        load_ecb_file(path)
+    with committed_session() as db:
+        assert db.rates.get(date=&quot;2099-01-01&quot;, currency=&quot;ZZZ&quot;) is None
+
+
+def test_na_values_do_not_create_rows_and_blank_trailing_column_is_accepted(tmp_path):
+    path = tmp_path / &quot;na.csv&quot;
+    path.write_text(&quot;Date,ZZZ,YYY,\n2099-01-05,N/A,1.2500,\n&quot;, encoding=&quot;utf-8&quot;)
+    assert load_ecb_file(path) == (1, 1)
+    with committed_session() as db:
+        assert db.rates.get(date=&quot;2099-01-05&quot;, currency=&quot;ZZZ&quot;) is None
+        assert db.rates.get(date=&quot;2099-01-05&quot;, currency=&quot;YYY&quot;).rate == &quot;1.2500&quot;
+</pre></article>
+</main>
+</body>
+</html>

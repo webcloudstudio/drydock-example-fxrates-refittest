@@ -1,0 +1,51 @@
+.........................................FF..                            [100%]
+=================================== FAILURES ===================================
+_________________ test_foundation_routes_and_currency_listing __________________
+
+    def test_foundation_routes_and_currency_listing():
+        with committed_session() as db:
+            db.rates.upsert(date="2099-01-02", currency="ZZZ", rate="0.943")
+            db.rates.upsert(date="2099-01-02", currency="YYY", rate="1.5")
+        client = web_client()
+        assert client.get("/health").json() == {"status": "ok"}
+>       assert client.get("/currencies").json() == {"base": "EUR", "currencies": ["YYY", "ZZZ"]}
+E       AssertionError: assert {'base': 'EUR..., 'JPY', ...]} == {'base': 'EUR...'YYY', 'ZZZ']}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'currencies': ['AUD', 'CAD', 'CHF', 'CNY', 'GBP', 'JPY', ...]} != {'currencies': ['YYY', 'ZZZ']}
+E         Use -v to get more diff
+
+tests/test_service_block.py:34: AssertionError
+_________________ test_effective_rates_and_decimal_conversion __________________
+
+    def test_effective_rates_and_decimal_conversion():
+        with committed_session() as db:
+            db.rates.upsert(date="2099-01-02", currency="ZZZ", rate="2")
+            db.rates.upsert(date="2099-01-02", currency="YYY", rate="5")
+        client = web_client()
+        body = client.get("/rates/2099-01-03").json()
+        assert (body["date"], body["requested"], body["rates"]["ZZZ"]) == ("2099-01-02", "2099-01-03", "2")
+        converted = client.get("/convert", params={"from": "ZZZ", "to": "YYY", "amount": "2.00"}).json()
+>       assert converted["rate"] == "2.500000" and converted["result"] == "5.00"
+               ^^^^^^^^^^^^^^^^^
+E       KeyError: 'rate'
+
+tests/test_service_block.py:48: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_service_block.py::test_foundation_routes_and_currency_listing
+FAILED tests/test_service_block.py::test_effective_rates_and_decimal_conversion
+2 failed, 43 passed in 16.49s
+
+--- stderr ---
+--- drydock: progress ---
+cases: pass=43 fail=2 total=45 from=result.stdout
+--- drydock: end progress ---
+--- drydock: values at failure ---
+  result = CompletedProcess(args=['sh', 'bin/test.sh'], returncode=1, stdout='.........................................FF..                            [100%]\n=================================== FAILURES ===================================\n_________________ test_foundation_routes_and_currency_listing __________________\n\n    def test_foundation_routes_and_currency_listing():\n        with committed_session… (+1883 chars)
+--- drydock: end values ---
+Traceback (most recent call last):
+  File "abe60271-cc2b-50c6-bcd3-51e07fde9de3.py", line 6, in <module>
+    assert result.returncode == 0
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

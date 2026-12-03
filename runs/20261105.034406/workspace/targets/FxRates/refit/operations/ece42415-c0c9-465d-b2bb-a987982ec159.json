@@ -1,0 +1,113 @@
+{
+  "events": [
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "77903acf-e43a-4627-a14b-2f312530ced1",
+        "core_id": "77903acf-e43a-4627-a14b-2f312530ced1",
+        "criteria": [
+          {
+            "criterion_id": "7f32d4e4-52c3-5f60-8fc7-398c4e55b246",
+            "local_id": "load-command-summary",
+            "revision_sha256": "d6093d9400494dc0ea7647a960d86d76cda3b78e4ed316ad8b17a58394501ecc"
+          },
+          {
+            "criterion_id": "848378e1-5f81-5dcc-9c2b-a268d8152c28",
+            "local_id": "load-command-usage",
+            "revision_sha256": "32c20658e38596e81f7c59c4aee4049c612dd24bd48875e9f27f5e6b86aaf1a5"
+          },
+          {
+            "criterion_id": "bba898f7-2f95-54e6-bd73-859303c99400",
+            "local_id": "load-command-operational-error",
+            "revision_sha256": "12dd24d6a58e7a322c99ba1d292590b8c15a4874ecbb49c4ac0b0e514a63d407"
+          },
+          {
+            "criterion_id": "9f4efd98-3d85-56a5-b333-4a410145f105",
+            "local_id": "load-command-rejected-file",
+            "revision_sha256": "aef10e346f6014d18191604fa499d44dd78b2c8eba84d6e480e8642defcfb0d2"
+          },
+          {
+            "criterion_id": "8388e9a9-e6b3-54b4-821a-80d0619189e2",
+            "local_id": "integrated-8388e9a9-e6b3-54b4-821a-80d0619189e2",
+            "origin_blueprint_id": "41c17409-8257-4a84-841c-65520d1b9cdd",
+            "revision_sha256": "263b8d6cb7934de0134e78b36d4f72aa23e4dcbd47e49cf34e7f58f28be7d102"
+          },
+          {
+            "criterion_id": "5d329c3e-8ab3-5075-92e8-652191b2808c",
+            "local_id": "integrated-5d329c3e-8ab3-5075-92e8-652191b2808c",
+            "origin_blueprint_id": "41c17409-8257-4a84-841c-65520d1b9cdd",
+            "revision_sha256": "37c5e015bdb7046acd1bb799c82e6b5dd55dfb20bd47d6ab45c4b30434a48de3"
+          },
+          {
+            "criterion_id": "d1696129-c193-530b-8fe3-ebcc2f415765",
+            "local_id": "integrated-d1696129-c193-530b-8fe3-ebcc2f415765",
+            "origin_blueprint_id": "41c17409-8257-4a84-841c-65520d1b9cdd",
+            "revision_sha256": "e761de58b577c20139379a64eb9d41ce6ffcb9eafb17ed2ab34e80b9290fe6a9"
+          },
+          {
+            "criterion_id": "f4321828-510a-5074-a428-ba35607a8aa3",
+            "local_id": "integrated-f4321828-510a-5074-a428-ba35607a8aa3",
+            "origin_blueprint_id": "41c17409-8257-4a84-841c-65520d1b9cdd",
+            "revision_sha256": "8b5edc339cd84b8b62e4eeaf1df1e5c95bfcecac30ba3098d03a0a05990ab8de"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "ece42415-c0c9-465d-b2bb-a987982ec159:0",
+        "integration_base": 1,
+        "integration_parents": {
+          "41c17409-8257-4a84-841c-65520d1b9cdd": 1
+        },
+        "operation_id": "ece42415-c0c9-465d-b2bb-a987982ec159",
+        "parent_revision": 1,
+        "pure_integration": true,
+        "request_id": null,
+        "retired_criteria": [],
+        "revision": 2,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/FEATURE-ECB-Load-Command.md",
+        "source_sha256": "dc29c3032f664953b438883688f3f922f540674f2faf56dd041bf59d56cfeb88"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "41c17409-8257-4a84-841c-65520d1b9cdd",
+        "core_id": "77903acf-e43a-4627-a14b-2f312530ced1",
+        "core_revision": 2,
+        "event": "integrated",
+        "event_id": "ece42415-c0c9-465d-b2bb-a987982ec159:1",
+        "operation_id": "ece42415-c0c9-465d-b2bb-a987982ec159",
+        "reason": "explicit ticket integration",
+        "recorded_at": "2026-11-15T01:21:05.727367+00:00",
+        "revision": 1,
+        "schema_version": 1,
+        "source_commit": null
+      }
+    }
+  ],
+  "expected_head": "da0190dd7cea081265078568ed33b4d525dd61e2",
+  "kind": "integration",
+  "message": "Integrate selected Refit tickets",
+  "operation_id": "ece42415-c0c9-465d-b2bb-a987982ec159",
+  "payload": {},
+  "phase": "complete",
+  "schema_version": 1,
+  "source_commit": "a75e9c33d9d8e975b6b8e9a9c023190e14d7ffcf",
+  "writes": {
+    "MANIFEST.md": {
+      "post_sha256": "833a5e5d9642f7513e7c35b1a1baf9243b01fc4a4b53d5edbd459e2a96055bb0",
+      "pre_sha256": "352ec18b4bb0c48336980cbb6977e8a59692f94ff368d3eac5a24422c4d1c8cc"
+    },
+    "blueprint/FEATURE-ECB-Load-Command.md": {
+      "post_sha256": "f90420dbed23b169208f91d99cb633eab10f14448b4464965045d755bff0f264",
+      "pre_sha256": "3528eb8dbc565625b166b0cc6233ce3897e2e0f602ca04a020f0afc292f5f9b6"
+    },
+    "blueprint/FEATURE-ECB-Load-Command_refit_001.md": {
+      "post_sha256": "faa1679ab4f6ed354d412e5b513b194b6c27d9b53725ff4f58b007d8a3cc8e4b",
+      "pre_sha256": "faa1679ab4f6ed354d412e5b513b194b6c27d9b53725ff4f58b007d8a3cc8e4b"
+    }
+  }
+}

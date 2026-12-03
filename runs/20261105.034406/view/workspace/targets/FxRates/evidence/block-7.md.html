@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/FxRates/evidence/block-7.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/FxRates/evidence/block-7.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/FxRates/evidence/block-7.md">Raw file</a></div></header>
+<article class="doc"><h1>Evidence: Block 7 · Service (block-7)</h1>
+<ul><li>block type: block</li><li>date: 2026-11-14</li><li>resulting state: closed/verified</li><li>story points (combined assembled cost): 10748</li><li>execution id: 20261115.011924.503Z-e34e9a7a</li></ul>
+<h2>Stories built</h2>
+<ul><li>Read-only CSV validator (feature-ecb-load-command-refit-001) [story]</li><li>Filter currencies by prefix (ticket-001-filter-currencies-by-prefix) [story]</li></ul>
+<h2>Acceptance tooling authorization</h2>
+<ul><li>FEATURE-API-Currencies.md#3e9da123-2d89-5b81-bc17-7a593843df30: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Currencies.md#3e9da123-2d89-5b81-bc17-7a593843df30: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Currencies.md#3e9da123-2d89-5b81-bc17-7a593843df30: python-package=httpx2; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Currencies.md#a70daa55-007a-538d-b4b1-3477bf87d066: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Currencies.md#a70daa55-007a-538d-b4b1-3477bf87d066: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>FEATURE-API-Currencies.md#a70daa55-007a-538d-b4b1-3477bf87d066: python-package=httpx2; scope=test; authorization=existing Target environment</li><li>FEATURE-ECB-Load-Command_refit_001.md#8388e9a9-e6b3-54b4-821a-80d0619189e2: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-ECB-Load-Command_refit_001.md#5d329c3e-8ab3-5075-92e8-652191b2808c: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-ECB-Load-Command_refit_001.md#d1696129-c193-530b-8fe3-ebcc2f415765: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-ECB-Load-Command_refit_001.md#f4321828-510a-5074-a428-ba35607a8aa3: python-package=pytest; scope=test; authorization=existing Target environment</li><li>changes/TICKET-001-Uat-Currencies-Prefix.md#b51f53d3-64b7-552f-be95-34bd1bcd899e: python-package=fastapi; scope=test; authorization=existing Target environment</li><li>changes/TICKET-001-Uat-Currencies-Prefix.md#b51f53d3-64b7-552f-be95-34bd1bcd899e: python-package=httpx2; scope=test; authorization=existing Target environment</li><li>FEATURE-ECB-Load-Command.md#7f32d4e4-52c3-5f60-8fc7-398c4e55b246: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-ECB-Load-Command.md#848378e1-5f81-5dcc-9c2b-a268d8152c28: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-ECB-Load-Command.md#bba898f7-2f95-54e6-bd73-859303c99400: python-package=pytest; scope=test; authorization=existing Target environment</li><li>FEATURE-ECB-Load-Command.md#9f4efd98-3d85-56a5-b333-4a410145f105: python-package=pytest; scope=test; authorization=existing Target environment</li></ul>
+<h2>Stacked context</h2>
+<ul><li>stack: python_compact.md (SP 812)</li><li>compass: COMPASS.md (SP 757)</li><li>implements: FEATURE-ECB-Load-Command_refit_001.md (SP 719)</li><li>context: FEATURE-ECB-Load-Command.md (SP 714)</li><li>context: ARCHITECTURE_compact.md (SP 177)</li><li>context: DATABASE_compact.md (SP 198)</li><li>stack: common_compact.md (SP 1079)</li><li>stack: sqlite_compact.md (SP 2502)</li><li>stack: cli.md (SP 1755)</li><li>implements: changes/TICKET-001-Uat-Currencies-Prefix.md (SP 584)</li><li>context: FEATURE-API-Currencies.md (SP 610)</li><li>stack: fastapi_compact.md (SP 732)</li></ul>
+<h2>Build directory changes</h2>
+<ul><li>app_server/main.py</li><li>cli/commands.py</li><li>data/app.db-shm</li><li>data/app.db-wal</li><li>services/ecb_loader.py</li><li>tests/test_refit_features.py</li></ul>
+<h2>Pre-build acceptance observation</h2>
+<ul><li>GREEN (prepassed): 3e9da123-2d89-5b81-bc17-7a593843df30 (FEATURE-API-Currencies.md)</li></ul>
+<p>intent: The currencies route is reachable and returns the base currency alongside the sorted currencies represented in the store. return code: 0</p>
+<ul><li>GREEN (prepassed): a70daa55-007a-538d-b4b1-3477bf87d066 (FEATURE-API-Currencies.md)</li></ul>
+<p>intent: An empty rates store produces an empty currency list while retaining EUR as the base. return code: 0</p>
+<ul><li>RED: 8388e9a9-e6b3-54b4-821a-80d0619189e2 (FEATURE-ECB-Load-Command_refit_001.md)</li></ul>
+<p>intent: A valid ECB CSV validates with load&#x27;s counts and exits 0. return code: 1 stderr: --- drydock: values at failure --- code = 2 --- drydock: end values --- Traceback (most recent call last): File &quot;8388e9a9-e6b3-54b4-821a-80d0619189e2.py&quot;, line 9, in &lt;module&gt; assert code == 0 ^^^^^^^^^ AssertionError</p>
+<ul><li>RED: 5d329c3e-8ab3-5075-92e8-652191b2808c (FEATURE-ECB-Load-Command_refit_001.md)</li></ul>
+<p>intent: An invalid later row exits 3 with empty stdout and a diagnostic naming physical row 3. return code: 1 stderr: --- drydock: values at failure --- code = 2 --- drydock: end values --- Traceback (most recent call last): File &quot;5d329c3e-8ab3-5075-92e8-652191b2808c.py&quot;, line 9, in &lt;module&gt; assert code == 3 ^^^^^^^^^ AssertionError</p>
+<ul><li>RED: d1696129-c193-530b-8fe3-ebcc2f415765 (FEATURE-ECB-Load-Command_refit_001.md)</li></ul>
+<p>intent: A missing input file exits 1 with empty stdout. return code: 1 stderr: --- drydock: values at failure --- code = 2 --- drydock: end values --- Traceback (most recent call last): File &quot;d1696129-c193-530b-8fe3-ebcc2f415765.py&quot;, line 7, in &lt;module&gt; assert code == 1 ^^^^^^^^^ AssertionError</p>
+<ul><li>GREEN (prepassed): f4321828-510a-5074-a428-ba35607a8aa3 (FEATURE-ECB-Load-Command_refit_001.md)</li></ul>
+<p>intent: validate without a file argument exits 2. return code: 0</p>
+<ul><li>RED: b51f53d3-64b7-552f-be95-34bd1bcd899e (changes/TICKET-001-Uat-Currencies-Prefix.md)</li></ul>
+<p>intent: The prefix query parameter filters the currency list; without it the list is unchanged. return code: 1 stderr: --- drydock: values at failure --- body = {&#x27;base&#x27;: &#x27;EUR&#x27;, &#x27;currencies&#x27;: [&#x27;QQA&#x27;, &#x27;QQB&#x27;, &#x27;QXA&#x27;]} --- drydock: end values --- Traceback (most recent call last): File &quot;b51f53d3-64b7-552f-be95-34bd1bcd899e.py&quot;, line 10, in &lt;module&gt; assert body[&quot;currencies&quot;] == [&quot;QQA&quot;, &quot;QQB&quot;] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ AssertionError</p>
+<ul><li>GREEN (prepassed): 7f32d4e4-52c3-5f60-8fc7-398c4e55b246 (FEATURE-ECB-Load-Command.md)</li></ul>
+<p>intent: A valid staged ECB file loads successfully and the command reports the number of dates with rates and stored rates in its CSV output. return code: 0</p>
+<ul><li>GREEN (prepassed): 848378e1-5f81-5dcc-9c2b-a268d8152c28 (FEATURE-ECB-Load-Command.md)</li></ul>
+<p>intent: The load command rejects a missing file argument with the source-defined usage exit code. return code: 0</p>
+<ul><li>GREEN (prepassed): bba898f7-2f95-54e6-bd73-859303c99400 (FEATURE-ECB-Load-Command.md)</li></ul>
+<p>intent: The load command reports an unreadable file with the source-defined operational exit code. return code: 0</p>
+<ul><li>GREEN (prepassed): 9f4efd98-3d85-56a5-b333-4a410145f105 (FEATURE-ECB-Load-Command.md)</li></ul>
+<p>intent: A file with an invalid rate is rejected with the source-defined rejected-file exit code. return code: 0</p>
+<h2>Post-build programmatic acceptance</h2>
+<ul><li>PASS: 3e9da123-2d89-5b81-bc17-7a593843df30 (FEATURE-API-Currencies.md)</li></ul>
+<p>intent: The currencies route is reachable and returns the base currency alongside the sorted currencies represented in the store. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/3f6e31b8-f9d3-495c-a845-eba422e82790/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: a70daa55-007a-538d-b4b1-3477bf87d066 (FEATURE-API-Currencies.md)</li></ul>
+<p>intent: An empty rates store produces an empty currency list while retaining EUR as the base. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/3f6e31b8-f9d3-495c-a845-eba422e82790/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: 8388e9a9-e6b3-54b4-821a-80d0619189e2 (FEATURE-ECB-Load-Command_refit_001.md)</li></ul>
+<p>intent: A valid ECB CSV validates with load&#x27;s counts and exits 0. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/3f6e31b8-f9d3-495c-a845-eba422e82790/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: 5d329c3e-8ab3-5075-92e8-652191b2808c (FEATURE-ECB-Load-Command_refit_001.md)</li></ul>
+<p>intent: An invalid later row exits 3 with empty stdout and a diagnostic naming physical row 3. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/3f6e31b8-f9d3-495c-a845-eba422e82790/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: d1696129-c193-530b-8fe3-ebcc2f415765 (FEATURE-ECB-Load-Command_refit_001.md)</li></ul>
+<p>intent: A missing input file exits 1 with empty stdout. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/3f6e31b8-f9d3-495c-a845-eba422e82790/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: f4321828-510a-5074-a428-ba35607a8aa3 (FEATURE-ECB-Load-Command_refit_001.md)</li></ul>
+<p>intent: validate without a file argument exits 2. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/3f6e31b8-f9d3-495c-a845-eba422e82790/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: b51f53d3-64b7-552f-be95-34bd1bcd899e (changes/TICKET-001-Uat-Currencies-Prefix.md)</li></ul>
+<p>intent: The prefix query parameter filters the currency list; without it the list is unchanged. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/3f6e31b8-f9d3-495c-a845-eba422e82790/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: 7f32d4e4-52c3-5f60-8fc7-398c4e55b246 (FEATURE-ECB-Load-Command.md)</li></ul>
+<p>intent: A valid staged ECB file loads successfully and the command reports the number of dates with rates and stored rates in its CSV output. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/3f6e31b8-f9d3-495c-a845-eba422e82790/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: 848378e1-5f81-5dcc-9c2b-a268d8152c28 (FEATURE-ECB-Load-Command.md)</li></ul>
+<p>intent: The load command rejects a missing file argument with the source-defined usage exit code. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/3f6e31b8-f9d3-495c-a845-eba422e82790/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: bba898f7-2f95-54e6-bd73-859303c99400 (FEATURE-ECB-Load-Command.md)</li></ul>
+<p>intent: The load command reports an unreadable file with the source-defined operational exit code. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/3f6e31b8-f9d3-495c-a845-eba422e82790/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: 9f4efd98-3d85-56a5-b333-4a410145f105 (FEATURE-ECB-Load-Command.md)</li></ul>
+<p>intent: A file with an invalid rate is rejected with the source-defined rejected-file exit code. target interpreter: /home/barlo/projects/drydock/uat/FxRates_RefitTest/runs/20261105.034406/build/.drydock-candidates/add4d0fb-b23d-4a1c-a75e-ef857904a3a2/3f6e31b8-f9d3-495c-a845-eba422e82790/application/.venv/bin/python provisioning: not required return code: 0</p>
+<h2>Build summary</h2>
+<p>Implemented both requested stories.</p>
+<p>Tests passed:</p>
+<ul><li><code>sh bin/test.sh</code> — 47 passed</li><li><code>sh sources/run.sh</code> — 35 passed</li></ul>
+<p>FILES CHANGED:</p>
+<ul><li><code>services/ecb_loader.py</code></li><li><code>cli/commands.py</code></li><li><code>app_server/main.py</code></li><li><code>tests/test_refit_features.py</code></li></ul>
+<p>SUMMARY: Added read-only <code>validate</code> command and optional <code>/currencies?prefix=</code> filtering with regression coverage.</p>
+<p>BLOCKERS:</p>
+<ul><li>None</li></ul>
+<p>Restart required — Python server changes are included.</p></article>
+</main>
+</body>
+</html>

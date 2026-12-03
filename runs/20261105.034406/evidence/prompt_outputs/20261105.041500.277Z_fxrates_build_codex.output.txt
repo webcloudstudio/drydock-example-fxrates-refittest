@@ -1,0 +1,13 @@
+RESULT: SUCCESS
+
+FILES CHANGED:
+- `cli/commands.py`
+- `cli/parser.py`
+- `services/ecb_fetch.py`
+- `tests/test_fetch_load_commands.py`
+
+SUMMARY:
+Added `fxrates fetch` to download the ECB archive, extract its CSV, and use the existing loader. Added load argument-count handling and tests for successful loads, invalid inputs, download failures, and missing archive members. `pytest -q` passed: 24 tests. Restart required — run the start script or equivalent.
+
+BLOCKERS:
+- None.

@@ -1,0 +1,166 @@
+{
+  "events": [
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "279bb521-d2f0-4273-841f-0f4bedaeffcf",
+        "core_id": "279bb521-d2f0-4273-841f-0f4bedaeffcf",
+        "criteria": [
+          {
+            "criterion_id": "1069cd83-46a9-57ee-bf2c-cabd95f6224b",
+            "local_id": "rates-get-roundtrip",
+            "revision_sha256": "1eb9afc074566d1beaeed223c55566716f1dd800ae2b1ac9529bbbb3c4c38208"
+          },
+          {
+            "criterion_id": "f3c2280c-7f06-59ec-a20d-f4cd8239d9e8",
+            "local_id": "rates-list-roundtrip",
+            "revision_sha256": "c019f9bba2fe242a02c71ea14b720131fc338d16b96b1c2116cfb8c2229411e7"
+          },
+          {
+            "criterion_id": "a100fd53-fbda-5ce9-a542-fd2e84d7d5d9",
+            "local_id": "rates-upsert-replaces",
+            "revision_sha256": "071ab31592241f485c9445c2cd4a7bb4b776f27252a3b6f785371293ae4cb862"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "24fdc47e-b56b-42a4-9085-9add1f3c4cec:0",
+        "operation_id": "24fdc47e-b56b-42a4-9085-9add1f3c4cec",
+        "parent_revision": 1,
+        "pure_integration": false,
+        "request_id": null,
+        "revision": 2,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/DATABASE.md",
+        "source_sha256": "0a318bf8ec0d132556d45d360f85b40535623c5e55f7e0233f1f70c15e52c2f6"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "99293ea3-3d76-4af6-a9b5-599a9e42a1d5",
+        "core_id": "99293ea3-3d76-4af6-a9b5-599a9e42a1d5",
+        "criteria": [
+          {
+            "criterion_id": "f8f78590-20e1-5eff-9af5-be7950bc494b",
+            "local_id": "history-range",
+            "revision_sha256": "63eb14dbbf7bba54222050af4152d344ec91428ba46f7131b86960227063ef66"
+          },
+          {
+            "criterion_id": "34b66b3a-4b9a-5288-8e7d-50bb446b3b9c",
+            "local_id": "history-empty-range",
+            "revision_sha256": "81c3775cff3bbc8cdd0986cc5aed2df3eb25078565e3686d07bd9922dc454d45"
+          },
+          {
+            "criterion_id": "35f32569-dd92-5888-b737-0c4fecf5e524",
+            "local_id": "history-errors",
+            "revision_sha256": "834d9f6604168ff1546257618085448b61c64569a85eed4596b72ba44a8fde43"
+          },
+          {
+            "criterion_id": "c874874c-c77f-5efe-81d8-ac351ff500f6",
+            "local_id": "uat-history-default-100",
+            "revision_sha256": "784c5823e994fa0b2ef5afb54f256a2f9f42ea26b44c6b1a4a839e129d6c67ee"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "24fdc47e-b56b-42a4-9085-9add1f3c4cec:1",
+        "operation_id": "24fdc47e-b56b-42a4-9085-9add1f3c4cec",
+        "parent_revision": 1,
+        "pure_integration": false,
+        "request_id": null,
+        "revision": 2,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/FEATURE-API-History.md",
+        "source_sha256": "b51639e22cd170672ac945ddea060ff6b4cefa9df5d7265e86033fb75c70b726"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "476c787a-b4fe-4dde-9c74-271f51639e7f",
+        "core_id": "377b9beb-0a65-405d-86c7-8cdc50bff783",
+        "criteria": [
+          {
+            "criterion_id": "b51f53d3-64b7-552f-be95-34bd1bcd899e",
+            "local_id": "uat-currencies-prefix",
+            "revision_sha256": "3272bab24aeec073f20f399f5c7abfd0113366c90a7f8197cb698177ec4a2fb5"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "24fdc47e-b56b-42a4-9085-9add1f3c4cec:2",
+        "operation_id": "24fdc47e-b56b-42a4-9085-9add1f3c4cec",
+        "parent_revision": null,
+        "request_id": "bb4cc59c-49bf-4e01-912d-c85087fecf1d",
+        "revision": 1,
+        "role": "ticket",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/changes/TICKET-001-Uat-Currencies-Prefix.md",
+        "source_sha256": "c0e880c6cd0e7bf85acf213a320e58a7abaf045b9940c7adc53b39bea555dd2f"
+      }
+    },
+    {
+      "file": "requests.jsonl",
+      "record": {
+        "core_id": "377b9beb-0a65-405d-86c7-8cdc50bff783",
+        "event": "request",
+        "event_id": "24fdc47e-b56b-42a4-9085-9add1f3c4cec:3",
+        "operation_id": "24fdc47e-b56b-42a4-9085-9add1f3c4cec",
+        "ordinal": 1,
+        "payload_sha256": "49753c16f72344d43d5ed07accaa13ab39e32e110953a246abdeacd2525f16d6",
+        "received_at": "2026-11-15T01:17:43.856178+00:00",
+        "request_id": "bb4cc59c-49bf-4e01-912d-c85087fecf1d",
+        "schema_version": 1,
+        "source_kind": "ticket-file",
+        "source_ref": "uat-currencies-prefix.md#ecf3fbc0d4e3",
+        "text": "---\ndrydock_id: TICKET-001\ndrydock_subject: Filter currencies by prefix\ndrydock_description: # Filter currencies by prefix Change GET /currencies: accept an optional `prefix` query parameter. When it is supplied, return only the currencies whose code starts with that prefix, still ascending. Without it the response is unchanged. `b\ndrydock_create_dtm: 2026-11-15T01:17:43.852735+00:00\ndrydock_source_dtm: 2026-11-15T01:17:43.852735+00:00\ndrydock_source: ticket-file\ndrydock_source_ref: uat-currencies-prefix.md#ecf3fbc0d4e3\ndrydock_amends: FEATURE-API-Currencies.md\ndrydock_kind: blueprint\ndrydock_operation: change\n---\n\n## Change\n\n# Filter currencies by prefix Change GET /currencies: accept an optional `prefix` query parameter. When it is supplied, return only the currencies whose code starts with that prefix, still ascending. Without it the response is unchanged. `b\n\n## Contract Delta\n\nTo be established from the source ticket and the amended Blueprint.\n\n## Source Evidence\n\n# Filter currencies by prefix\n\nChange GET /currencies: accept an optional `prefix` query parameter. When it is\nsupplied, return only the currencies whose code starts with that prefix, still ascending. Without\nit the response is unchanged. `base` is always `EUR`.\n\n=== AC uat-currencies-prefix ===\nIntent: The prefix query parameter filters the currency list; without it the list is unchanged.\nRequires: python-package=fastapi; scope=test\nRequires: python-package=httpx2; scope=test\n\nfrom app_server.testing import web_client\nfrom persistence.testing import db_session\n\nwith db_session() as db:\n    for currency in (\"QQA\", \"QQB\", \"QXA\"):\n        db.rates.upsert(date=\"2096-01-02\", currency=currency, rate=\"2\")\nclient = web_client()\nbody = client.get(\"/currencies?prefix=QQ\").json()\nassert body[\"base\"] == \"EUR\"\nassert body[\"currencies\"] == [\"QQA\", \"QQB\"]\neverything = client.get(\"/currencies\").json()[\"currencies\"]\nassert {\"QQA\", \"QQB\", \"QXA\"} <= set(everything)\nassert everything == sorted(everything)\n=== END AC uat-currencies-prefix ===\n\n## Acceptance Conditions\n\nTo be established during refit matching.\n\n## Impact\n\nOwner: FEATURE-API-Currencies.md\n",
+        "ticket_id": "476c787a-b4fe-4dde-9c74-271f51639e7f"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "476c787a-b4fe-4dde-9c74-271f51639e7f",
+        "event": "readiness",
+        "event_id": "24fdc47e-b56b-42a4-9085-9add1f3c4cec:4",
+        "operation_id": "24fdc47e-b56b-42a4-9085-9add1f3c4cec",
+        "reason": "revision awaiting verification",
+        "revision": 1,
+        "schema_version": 1,
+        "state": "PROPOSED"
+      }
+    }
+  ],
+  "expected_head": "e49ee60d0e36daba3c1fdbb6db89b18878c108e4",
+  "kind": "sync",
+  "message": "Record Refit source revisions",
+  "operation_id": "24fdc47e-b56b-42a4-9085-9add1f3c4cec",
+  "payload": {},
+  "phase": "complete",
+  "schema_version": 1,
+  "source_commit": "cc956ff3cb37766a0ea5ddd95348648b95ac4162",
+  "writes": {
+    "blueprint/DATABASE.md": {
+      "post_sha256": "6e8fe73fa40625c2f8ff5a9226c6f106d080ecab7b7bbb4e5dc433aaa7baa9df",
+      "pre_sha256": "6e8fe73fa40625c2f8ff5a9226c6f106d080ecab7b7bbb4e5dc433aaa7baa9df"
+    },
+    "blueprint/FEATURE-API-History.md": {
+      "post_sha256": "ea47330c8575c92835caec2dcd3abef4c46d696ab0938937b1943971276eccf0",
+      "pre_sha256": "ea47330c8575c92835caec2dcd3abef4c46d696ab0938937b1943971276eccf0"
+    },
+    "blueprint/changes/TICKET-001-Uat-Currencies-Prefix.md": {
+      "post_sha256": "c18c54cde4218c5f425e46839ee077f05dfffeda816c889edf27c092ed884143",
+      "pre_sha256": "91c3eed3f96b6c4517864d8f9409eea3dcfa902ecda4935533eda8e3d4dc211e"
+    },
+    "blueprint/changes/uat-currencies-prefix.md": {
+      "post_sha256": "ecf3fbc0d4e3bd158a6aafcacb5bd6881df19fb1a1388535b3459b29614c0012",
+      "pre_sha256": "ecf3fbc0d4e3bd158a6aafcacb5bd6881df19fb1a1388535b3459b29614c0012"
+    }
+  }
+}
